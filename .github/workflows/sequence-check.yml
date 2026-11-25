@@ -1,0 +1,59 @@
+name: sequence-check
+
+# The test suite is deliberately network-free, so it catches local
+# corruption but CANNOT catch UniProt revising an entry underneath us.
+# That is what this job is for. See data/sequences/README.md.
+#
+# It is scheduled rather than run on push because it depends on an
+# external service: a failure here is information about UniProt, not
+# about the commit that triggered it.
+
+on:
+  schedule:
+    - cron: "0 6 * * 1"   # Mondays, 06:00 UTC
+  workflow_dispatch:
+
+jobs:
+  uniprot-diff:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Human brevican (Q96GW7) still matches UniProt exactly
+        run: |
+          curl -sS --fail --max-time 30 \
+            https://rest.uniprot.org/uniprotkb/Q96GW7.fasta -o live.fasta
+          repo=$(grep -v '^>' data/sequences/Q96GW7_brevican_human.fasta | tr -d '\n\r')
+          live=$(grep -v '^>' live.fasta | tr -d '\n\r')
+          echo "repo length: ${#repo}"
+          echo "live length: ${#live}"
+          if [ "$repo" = "$live" ]; then
+            echo "IDENTICAL -- ${#repo} residues"
+          else
+            echo "::error::Q96GW7 no longer matches the committed sequence."
+            echo "UniProt may have revised the entry. Re-pull, diff by hand,"
+            echo "and check whether residue numbering shifted -- every claim"
+            echo "in this repo is a claim about residue numbers."
+            diff <(echo "$repo" | fold -w60) <(echo "$live" | fold -w60) || true
+            exit 1
+          fi
+
+      - name: Cross-species CS-site annotations are still present
+        run: |
+          # METHODS.md 6 and 7 rest on these three annotations. If UniProt
+          # withdraws one, the Ser418 claim weakens and we should know.
+          fail=0
+          check () {   # accession, expected position
+            txt=$(curl -sS --fail --max-time 30 "https://rest.uniprot.org/uniprotkb/$1.txt")
+            if echo "$txt" | grep -A1 "^FT   CARBOHYD        $2\$" \
+                 | grep -q "chondroitin sulfate"; then
+              echo "  $1: CS attachment site at $2 -- present"
+            else
+              echo "::warning::$1 no longer annotates a CS attachment site at $2"
+              fail=1
+            fi
+          }
+          check Q96GW7 418   # human
+          check P55068 413   # rat
+          check Q28062 418   # bovine
+          exit $fail

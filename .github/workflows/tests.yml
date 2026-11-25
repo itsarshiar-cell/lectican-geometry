@@ -1,0 +1,44 @@
+name: tests
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.9", "3.11", "3.13"]
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+
+      # No dependencies on purpose: the analysis is stdlib-only, and
+      # keeping it that way is a property worth enforcing. If a step here
+      # ever needs `pip install`, that is a design change, not a fix.
+
+      - name: Known-sites test (reproduces Yamada et al., incl. the over-call)
+        run: python tests/test_known_sites.py
+
+      - name: Verified-facts test (sequence integrity, d=18, sourced-range sweep)
+        run: python tests/test_verified_facts.py
+
+      - name: Analysis runs clean
+        run: python src/run_all.py
+
+      # The committed CSVs in results/ are snapshots of quoted claims
+      # (see results/README.md). If re-running the analysis changes them,
+      # a published number moved and the commit did not say so.
+      - name: Committed results still match what the code produces
+        run: |
+          if ! git diff --exit-code -- results/; then
+            echo "::error::results/ snapshots are stale. Run 'python3 src/run_all.py', read the diff, and commit it with an explanation."
+            exit 1
+          fi
