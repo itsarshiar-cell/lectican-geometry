@@ -58,7 +58,8 @@ src/
   run_all.py          runs everything, writes results/
 tests/
   test_known_sites.py asserts we recover Yamada et al.'s bovine sites
-results/               generated CSVs
+results/               generated CSVs; the two brevican snapshots are
+                       committed on purpose -- see results/README.md
 METHODS.md             provenance: every URL, every constant, every doubt
 ```
 
@@ -130,6 +131,24 @@ Everything else that was open has been closed: see METHODS.md sections
 1, 4, 5, 6 and 7. The rat/human numbering "conflict" was a
 precursor-versus-mature numbering artifact, and two of the six polymer
 constants were wrong -- both in the conservative direction.
+
+---
+
+## License
+
+Code and prose in this repository: **MIT** (see `LICENSE`).
+
+Two things in here are *not* ours to license, and MIT does not purport to
+cover them:
+
+- `data/sequences/` holds sequence data derived from **UniProt**, which
+  distributes under **CC-BY 4.0**. Attribution: UniProt Q96GW7 (human),
+  P55068 (rat), Q28062 (bovine).
+- METHODS.md cites published papers and one patent. Citing them is not
+  redistributing them; the quoted constants are facts, not expression.
+
+If you reuse this, the code is yours to take. The provenance trail in
+METHODS.md is the part worth citing.
 
 ---
 

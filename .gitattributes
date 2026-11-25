@@ -1,0 +1,9 @@
+# Normalise line endings in the repo to LF. Authored on Windows, CI runs
+# on Linux; without this, every file looks modified depending on who
+# checked it out, which buries the diffs that matter (see results/README.md
+# -- a clean `git diff results/` is load-bearing here).
+* text=auto eol=lf
+
+# FASTA and CSV are data whose exact bytes are the point.
+*.fasta text eol=lf
+*.csv   text eol=lf
