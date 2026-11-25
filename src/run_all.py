@@ -1,0 +1,105 @@
+"""Run the analysis for every target that has a sequence, write CSVs.
+
+    python3 src/run_all.py
+
+Prints a readable report and writes results/<target>_sites.csv.
+Targets without a FASTA are listed as skipped, not silently dropped.
+"""
+
+import csv
+import os
+import sys
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+ROOT = os.path.dirname(HERE)
+sys.path.insert(0, HERE)
+sys.path.insert(0, os.path.join(ROOT, "data"))
+
+from sequence_tools import read_fasta, check_cleavage_site, window
+from find_sites import find_candidates, strong_candidates, nearest_to, in_region
+from reach import shielding_verdict
+from targets import TARGETS
+
+# Chain sizes to test, in disaccharides. ~44 corresponds to the 22 kDa
+# chains reported for brevican. See METHODS.md before quoting these.
+CHAIN_SIZES = (20, 44, 60)
+
+
+def analyse(key, spec):
+    print("=" * 70)
+    print(spec["name"], f"({spec['accession']})")
+    print("=" * 70)
+
+    path = os.path.join(ROOT, spec["fasta"])
+    header, seq = read_fasta(path)
+    print(f"sequence length: {len(seq)}")
+
+    cut = spec["cleavage"]
+    if cut and spec["cleavage_expect"]:
+        check_cleavage_site(seq, cut[0], cut[1], spec["cleavage_expect"])
+        lo, hi, ctx = window(seq, cut[0])
+        print(f"cleavage {cut[0]}-{cut[1]} verified as {spec['cleavage_expect']}")
+        print(f"context {lo}..{hi}: {ctx}")
+    elif cut:
+        print(f"cleavage {cut[0]}-{cut[1]} NOT verified (expected pair unknown)")
+
+    all_cands = find_candidates(seq)
+    region = spec.get("central_domain")
+    cands = in_region(all_cands, region)
+    strong = strong_candidates(cands)
+    print(f"\n{len(all_cands)} Ser-Gly/Gly-Ser candidates in the whole protein")
+    if region:
+        print(f"{len(cands)} of them inside the central domain {region[0]}-{region[1]}")
+    for label, thresh in (("acidic >=2", 2), ("acidic >=3", 3)):
+        hits = [c["pos"] for c in strong_candidates(cands, thresh)]
+        print(f"  {label}: {hits}")
+
+    rows = []
+    for c in cands:
+        offset = c["pos"] - cut[0] if cut else None
+        rows.append({**c, "offset_from_cleavage": offset,
+                     "strong": c in strong})
+
+    if cut:
+        best, offset = nearest_to(strong_candidates(cands, 2), cut[0])
+        print(f"\nnearest STRONG candidate: Ser{best['pos']} "
+              f"({best['motif']}), offset {offset:+d}")
+        d = abs(offset)
+        print(f"\nseparation d = {d} residues")
+        print(f"{'chain (disacch)':>17}{'chain nm':>10}{'linker ext nm':>15}"
+              f"{'ratio':>8}{'covers?':>9}")
+        for n in CHAIN_SIZES:
+            v = shielding_verdict(d, n)
+            print(f"{n:>17}{v['chain_reach_nm']:>10.1f}"
+                  f"{v['linker_extended_nm']:>15.1f}"
+                  f"{v['ratio_vs_extended']:>8.1f}"
+                  f"{'yes' if v['covers_site'] else 'no':>9}")
+
+    out = os.path.join(ROOT, "results", f"{key}_sites.csv")
+    with open(out, "w", newline="") as fh:
+        writer = csv.DictWriter(fh, fieldnames=list(rows[0].keys()))
+        writer.writeheader()
+        writer.writerows(rows)
+    print(f"\nwrote {os.path.relpath(out, ROOT)}")
+
+
+def main():
+    os.makedirs(os.path.join(ROOT, "results"), exist_ok=True)
+    skipped = []
+    for key, spec in TARGETS.items():
+        if not spec["fasta"]:
+            skipped.append(spec["name"])
+            continue
+        analyse(key, spec)
+        print()
+    if skipped:
+        print("=" * 70)
+        print("skipped, no sequence file yet:")
+        for s in skipped:
+            print("  -", s)
+        print("\nTo add one: download the isoform FASTA from UniProt,")
+        print("save it under data/sequences/, and set 'fasta' in data/targets.py.")
+
+
+if __name__ == "__main__":
+    main()
