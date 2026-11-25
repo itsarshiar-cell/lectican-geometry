@@ -17,6 +17,7 @@ sys.path.insert(0, os.path.join(ROOT, "data"))
 
 from sequence_tools import read_fasta, check_cleavage_site, window
 from find_sites import find_candidates, strong_candidates, nearest_to, in_region
+import reach
 from reach import shielding_verdict
 from targets import TARGETS
 
@@ -76,11 +77,70 @@ def analyse(key, spec):
                   f"{'yes' if v['covers_site'] else 'no':>9}")
 
     out = os.path.join(ROOT, "results", f"{key}_sites.csv")
-    with open(out, "w", newline="") as fh:
-        writer = csv.DictWriter(fh, fieldnames=list(rows[0].keys()))
+    _write_csv(out, rows)
+    print(f"\nwrote {os.path.relpath(out, ROOT)}")
+
+    if cut:
+        _write_reach_csv(key, d)
+
+
+def _write_reach_csv(key, d):
+    """Persist the reach comparison, including the pessimistic corner.
+
+    The sites CSV records what the scan found; this records what the
+    polymer arithmetic concluded from it. Worth a file of its own because
+    these are the numbers that move when a constant is re-sourced -- the
+    44-disaccharide reach went 17.9 -> 25.2 nm when the persistence
+    length was corrected. A committed snapshot makes that a visible diff
+    instead of a silent change.
+    """
+    reach_rows = []
+    for n in CHAIN_SIZES:
+        v = shielding_verdict(d, n)
+        reach_rows.append({
+            "case": f"n={n}",
+            "separation_residues": d,
+            "n_disaccharides": n,
+            "persistence_nm": reach.CS_PERSISTENCE_NM,
+            "contour_per_disaccharide_nm": reach.CS_CONTOUR_PER_DISACCHARIDE_NM,
+            "chain_reach_nm": round(v["chain_reach_nm"], 2),
+            "linker_extended_nm": round(v["linker_extended_nm"], 2),
+            "ratio_vs_extended": round(v["ratio_vs_extended"], 2),
+            "covers_site": v["covers_site"],
+        })
+
+    worst = reach.sensitivity_sweep(d, n_disaccharides_range=CHAIN_SIZES)
+    reach_rows.append({
+        "case": "worst_corner_of_sourced_ranges",
+        "separation_residues": d,
+        "n_disaccharides": worst["n_disaccharides"],
+        "persistence_nm": worst["persistence_nm"],
+        "contour_per_disaccharide_nm": worst["contour_per_disaccharide_nm"],
+        "chain_reach_nm": round(worst["chain_reach_nm"], 2),
+        "linker_extended_nm": round(worst["linker_extended_nm"], 2),
+        "ratio_vs_extended": round(worst["ratio_vs_extended"], 2),
+        "covers_site": worst["covers_site"],
+    })
+
+    out = os.path.join(ROOT, "results", f"{key}_reach.csv")
+    _write_csv(out, reach_rows)
+    print(f"wrote {os.path.relpath(out, ROOT)}")
+
+
+def _write_csv(path, rows):
+    """Write a CSV with LF endings on every platform.
+
+    `csv` defaults to the excel dialect, whose lineterminator is CRLF
+    regardless of OS. These files are committed snapshots and CI asserts
+    that regenerating them leaves `git diff results/` empty, so the bytes
+    have to be identical whether the analysis ran on Windows or Linux.
+    Hence an explicit lineterminator rather than the default.
+    """
+    with open(path, "w", newline="") as fh:
+        writer = csv.DictWriter(fh, fieldnames=list(rows[0].keys()),
+                                lineterminator="\n")
         writer.writeheader()
         writer.writerows(rows)
-    print(f"\nwrote {os.path.relpath(out, ROOT)}")
 
 
 def main():

@@ -1,3 +1,9 @@
-results/*.csv
 __pycache__/
 *.pyc
+
+# results/ policy: generated CSVs are ignored by default, EXCEPT the
+# brevican reference snapshots, which are committed on purpose. See
+# results/README.md for the reasoning.
+results/*.csv
+!results/brevican_human_sites.csv
+!results/brevican_human_reach.csv
