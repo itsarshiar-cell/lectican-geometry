@@ -15,13 +15,14 @@ instead from the HMDB protein record **HMDBP02632**
 pasted into `data/sequences/`. Length checked as 911, matching UniProt's
 stated value.
 
-**Weak link.** This is a secondary database, transcribed by eye. Before
-any of this is submitted, re-pull from
+**RESOLVED (2026-11-25).** Re-pulled from
 
     https://rest.uniprot.org/uniprotkb/Q96GW7.fasta
 
-and diff against the file in this repo. Takes a minute and closes the
-only transcription risk in the project.
+and diffed character-by-character against `data/sequences/`. **Identical,
+all 911 residues.** The transcription risk is closed; the sequence is now
+effectively UniProt canonical (SV=2). Positions 400/401 read E/S and 418
+reads S in the authoritative record.
 
 ## 2. The cleavage site
 
@@ -71,67 +72,205 @@ Second, no single acidic threshold reproduces the published set exactly.
 The rule is a screen that recovers all three real sites at the looser
 cut-off while over-calling by one. Say that, not "3 for 3".
 
-The central domain is set to residues 353-645, taken from where the Link
-domain disulfides end (277-352) and where the EGF-like domain begins
-(~649). **Approximate** -- replace with exact UniProt domain boundaries.
+**Domain boundaries now exact (2026-11-25).** From the UniProt Q96GW7
+feature table:
+
+| Feature | Range |
+| --- | --- |
+| Ig-like V-type | 36-155 |
+| Link 1 | 157-252 |
+| Link 2 | 257-354 |
+| *(inter-domain central region)* | *355-645* |
+| EGF-like | 646-682 |
+| C-type lectin | 695-809 |
+| Sushi | 813-873 |
+| REGION "Disordered" | 391-641 |
+
+`central_domain` is therefore set to **(355, 645)**, read off the
+annotation rather than estimated. The previous approximation (353, 645)
+differed by two residues, both inside Link 2. Either bound -- and the
+tighter "Disordered" 391-641 -- returns the same candidate set
+[418, 575, 587, 615], so no result in this repo depends on the choice.
 
 None of this moves the headline number: Ser418 is the nearest candidate
 to Glu400 at every threshold tested, so d = 18 is insensitive to the
 cut-off. `tests/test_known_sites.py` now asserts the real behaviour,
 including the over-call, so the claim cannot quietly drift back.
 
-## 5. Polymer constants -- NOT YET SOURCED
+## 5. Polymer constants -- NOW SOURCED, two of them were wrong
 
-| Constant | Value | Status |
-| --- | --- | --- |
-| IDP scaling prefactor | 0.19 nm | unsourced |
-| IDP scaling exponent | 0.57 | unsourced |
-| CS persistence length | 4.0 nm | unsourced |
-| CS contour per disaccharide | 1.0 nm | unsourced |
-| Extended peptide per residue | 0.35 nm | unsourced |
-| Brevican chain size | ~44 disaccharides (~22 kDa) | from a secondary review |
-
-These came from background knowledge, not from papers that were opened
-and read. Until each has a citation, `reach.py` produces an
-order-of-magnitude argument and must be labelled as one.
-
-## 6. Numbering conflict -- OPEN
-
-Seidenbecher et al. report rat brevican GAG sites at Ser-391, Ser-524,
-Ser-528, Ser-539, and state bovine has three sites homologous to rat
-Ser-391, Ser-528, Ser-539.
-
-| | Nearest GAG site | Cleavage | Offset |
+| Constant | Was | Now | Source |
 | --- | --- | --- | --- |
-| Rat (Seidenbecher) | Ser391 | Glu395-Ser396 | 4 residues upstream |
-| Human (this repo) | Ser418 | Glu400-Ser401 | 18 residues downstream |
+| IDP scaling prefactor | 0.19 nm | **0.1927 nm** | Kohn et al. 2004 |
+| IDP scaling exponent | 0.57 | **0.598** | Kohn et al. 2004 |
+| CS persistence length | 4.0 nm | **10.3 nm** (range 8-12.7) | see below |
+| CS contour per disaccharide | 1.0 nm | **0.93 nm** (range 0.91-0.95) | X-ray diffraction |
+| Extended peptide per residue | 0.35 nm | 0.35 nm | textbook beta rise |
+| Brevican chain size | ~44 disaccharides | unchanged, still secondary | see caveat |
 
-The orientation flips. Bovine Ser418 is called homologous to rat Ser391
-(offset 27), but human Glu400 is called equivalent to rat Glu395 (offset
-5). Both cannot hold across under 30 residues without an indel between
-them -- possible in this non-homologous central domain, but it has to be
-shown.
+**IDP scaling.** Kohn et al. 2004 PNAS, "Random-coil behavior and the
+dimensions of chemically unfolded proteins": SAXS on 28 polypeptides,
+best-fit exponent **0.598 +/- 0.028** (r^2 = 0.988), 26 of 28 on the
+power law. https://pmc.ncbi.nlm.nih.gov/articles/PMC515087
+The old 0.57 was not a published value. Note a later refit of the same
+28 proteins gives nu = 0.62 +/- 0.01, R0 = 2.08 A, and argues denatured
+proteins are *not* well described as Flory random coils
+(https://pmc.ncbi.nlm.nih.gov/articles/PMC1544316). This only affects
+the coil estimate, which is not what the conclusion rests on.
 
-**Fix:** align rat (Q63351), bovine and human (Q96GW7) brevican over
-residues ~350-450 and read the correspondence off the alignment instead
-of trusting three papers' numbering. Not yet done.
+**CS persistence length -- the old value was badly wrong.** 4.0 nm is
+roughly the hyaluronan figure, not chondroitin sulfate. Published CS
+values cluster **8-13 nm**:
+- 10.3 +/- 3.2 nm, coarse-grained Martini 3 model of CS-A, from
+  orientation autocorrelation decay; earlier computational estimates
+  11.2-12.0 nm; SANS estimate 12.7 nm at 0.01 w/w.
+  https://pubs.acs.org/jctcce/article/22/5/2622/5071723/Coarse-Grained-Martini-3-Model-of-Chondroitin
+- ~80 A (8 nm), described as "a naturally stiff polymer", in a
+  mono/divalent salt-dependence study.
+  https://pmc.ncbi.nlm.nih.gov/articles/PMC3694629/
+- Ionic-strength- and length-dependent expressions, coarse-grained GAG
+  model covering chondroitin, CS and HA. https://pubmed.ncbi.nlm.nih.gov/15805173/
 
-The prediction survives either reading: d is 4 or 18, both far inside a
-chain's reach. Report a range until the alignment settles it.
+No direct single-molecule measurement of CS persistence length was
+found; all of the above are simulation or scattering. Persistence length
+is strongly ionic-strength dependent, so these are not strictly
+comparable. **Note the direction of the error: a stiffer chain reaches
+further, so the old 4.0 nm was the conservative mistake.** It is retained
+as the floor of the sweep range rather than discarded.
 
-## 7. Is Ser418 really a CS site? -- OPEN
+**Contour length per disaccharide.** Helical axial rise from X-ray
+fibre/crystal diffraction, not 1.0 nm:
+- 0.913 nm per disaccharide, chondroitin 4-sulfate calcium salt,
+  three-fold symmetry. https://pubmed.ncbi.nlm.nih.gov/624710/
+- 0.95 nm, three-fold helix of chondroitin 6-sulfate and dermatan
+  sulfate (two-fold: 0.93 and 0.96 nm).
+  https://www.sciencedirect.com/science/article/abs/pii/0006291X7391139X
+- 0.93 nm, eight-fold dermatan sulfate helix.
+  https://pmc.ncbi.nlm.nih.gov/articles/PMC1177740/
 
-GlyGen and UniProt annotate O-glycosylation at Ser418
-(https://research.bioinformatics.udel.edu/iptmnet/entry/Q96GW7). This is
-**not** evidence of GAG attachment: the large O-glycoproteomics surveys
-that feed such annotations map GalNAc-type O-glycosylation, initiated by
-a different sugar than the xylose that starts a CS chain
-(https://pmc.ncbi.nlm.nih.gov/articles/PMC3655468/).
+0.93 nm is used. This is a *crystallographic* rise; a solvated chain in
+a WLC model is the same contour by convention, but the two are not
+identical concepts and the ~7% shortening versus the old value is well
+inside the persistence-length uncertainty anyway.
 
-Support for Ser418 as a CS site therefore remains sequence prediction
-plus homology to rat Ser-391. No site-directed mutagenesis study of
-brevican's attachment sites was found, unlike biglycan or neuroglycan C
-where the sites were pinned down that way.
+**Chain size remains the weakest input.** ~44 disaccharides (~22 kDa)
+still traces only to a secondary review. This is why `reach.py` sweeps
+20-60 disaccharides rather than quoting one figure.
+
+### What changed in the answer
+
+Nothing qualitative, and the margin got larger:
+
+| | Old (unsourced) | Best-sourced | Worst case over full range |
+| --- | --- | --- | --- |
+| Chain reach, 44 disacch. | 17.9 nm | **25.2 nm** | -- |
+| Worst corner (lp 4.0, rise 0.91, n=20) | -- | -- | **10.7 nm** |
+| vs extended linker (d=18, 6.3 nm) | 2.8x | **4.0x** | **1.7x** |
+| Covers the site? | yes | yes | **yes** |
+
+`reach.sensitivity_sweep()` evaluates the corners of the sourced ranges.
+The chain clears a fully extended 18-residue linker at **every** corner,
+including the deliberately pessimistic one. The conclusion therefore does
+not depend on the constants -- which is the only reason it is safe to
+state it while the constants still carry this much uncertainty.
+
+## 6. Numbering conflict -- RESOLVED (2026-11-25)
+
+**It was a precursor-versus-mature numbering artifact. There is no
+biological conflict, and d = 18 in both species.**
+
+First, a bookkeeping correction: the rat accession cited in earlier
+drafts of this file, **Q63351, does not exist** -- the REST endpoint
+returns an empty record. Rat brevican is **P55068** (883 aa). Bovine is
+**Q28062** (912 aa).
+
+Seidenbecher et al. number from the **mature** protein, i.e. after the
+22-residue signal peptide. The cleavage-site papers number from the
+**precursor**. Adding 22 to every site Seidenbecher reports maps all four
+onto serines in the rat precursor, with contexts homologous to the human
+hits:
+
+| Seidenbecher (mature) | + 22 = rat precursor | Residue | Context | Human equivalent |
+| --- | --- | --- | --- | --- |
+| Ser-391 | 413 | **S** | `EDGGGGSSTPEDP` | **Ser418** (identical context) |
+| Ser-524 | 546 | **S** | `VGGETGSPELSGV` | -- |
+| Ser-528 | 550 | **S** | `TGSPELSGVPRER` | Ser575 (`TGGPELSGVPRGE`) |
+| Ser-539 | 561 | **S** | `EREEAGSSSLEDG` | Ser587 (`ESEETGSSEGAPS`) |
+
+Four for four. For comparison, rat precursor residue 391 -- the position
+the old reading assumed -- is **alanine**, not serine, which is what made
+the original interpretation impossible.
+
+UniProt independently confirms the mapping. All three species carry a
+curated CS attachment site at the homologous position:
+
+| Species | Accession | Length | CS site (`O-linked (Xyl...)`) | Cleavage | **d** |
+| --- | --- | --- | --- | --- | --- |
+| Human | Q96GW7 | 911 | **Ser418** | Glu400-Ser401 | **+18** |
+| Bovine | Q28062 | 912 | **Ser418** | -- | -- |
+| Rat | P55068 | 883 | **Ser413** | Glu395-Ser396 | **+18** |
+
+The offset between rat and human is a constant **5** across this whole
+region -- it holds for the cleavage bond (395 to 400), for the CS site
+(413 to 418), and for the annotated phosphoserine (413 to 418) alike.
+The attachment-site context `EDGGGGSSTPEDP` is **identical in all three
+species**, which is why the alignment needs no gap handling here.
+
+Yamada's bovine sites 418/576/588 likewise map to human 418/575/587;
+the one-residue drift in the latter two is the 912-versus-911 length
+difference.
+
+**So d = 18, not "4 or 18".** The earlier range was an artifact of the
+mixed conventions and should no longer be reported. The prediction was
+robust either way, but it is now a single number.
+
+## 7. Is Ser418 really a CS site? -- RESOLVED, yes
+
+**UniProt Q96GW7 annotates Ser418 directly as:**
+
+    FT   CARBOHYD        418
+    FT                   /note="O-linked (Xyl...) (chondroitin sulfate) serine"
+    FT                   /evidence="ECO:0000269|PubMed:37453717"
+
+Three things to read off that record. It specifies **Xyl**, the xylose
+that initiates a GAG chain -- not the GalNAc-type O-glycosylation that
+the earlier objection in this section correctly warned about. It names
+**chondroitin sulfate** explicitly. And `ECO:0000269` is the experimental
+evidence code: this is an experimental assertion from a specific paper
+(PubMed 37453717), not a sequence-similarity prediction.
+
+The earlier concern in this section was methodologically right -- an
+unqualified "O-glycosylation" annotation really is not evidence of GAG
+attachment -- but it was reading a weaker annotation than the one that
+now exists. Rat P55068 Ser413 carries the same `O-linked (Xyl...)
+(chondroitin sulfate)` annotation; bovine Q28062 Ser418 carries it by
+similarity to the human entry (`ECO:0000250`).
+
+Note separately that UniProt also annotates Ser418 as a **phosphoserine**
+(`MOD_RES 418`) in human, rat and bovine. The same residue is reported as
+both phosphorylated and xylosylated, which cannot both be true on one
+molecule at one time -- another reason occupancy (section 8) is the real
+cap on effect size.
+
+**What was actually verified, and what was not.** The annotation and its
+evidence code were read directly from the UniProt flat file
+(https://rest.uniprot.org/uniprotkb/Q96GW7.txt) -- that part is
+first-hand. **PubMed 37453717 itself has not been retrieved or read.**
+So the current standing of the claim is: UniProt's curators assert
+experimental evidence for CS attachment at Ser418, and we have confirmed
+that they assert it. We have not independently confirmed what the
+underlying experiment was, how many peptides supported the site, or
+whether it was a site-specific assignment or a chain-level one. Read that
+paper before the claim goes into a submission.
+
+**Remaining gap, narrower than before:** still no site-directed
+mutagenesis of brevican's attachment sites, unlike biglycan or
+neuroglycan C. The claim now rests on a curated experimental annotation
+plus cross-species conservation rather than on sequence prediction
+alone, which is a real strengthening, but mutagenesis would be the
+definitive test. The pattern-matching code in `find_sites.py` is now best
+understood as *reproducing* a known site, not predicting one -- which is
+what makes it usable as a screen for versican.
 
 ## 8. Occupancy caps the effect size
 

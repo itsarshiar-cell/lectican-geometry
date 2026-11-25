@@ -24,10 +24,16 @@ TARGETS = {
         "cleavage": (400, 401),
         "cleavage_expect": "ES",
         "numbering": "human precursor, incl. signal peptide 1-22",
-        "central_domain": (353, 645),  # approximate; see METHODS.md 4
+        # Exact: UniProt Q96GW7 has Link 2 ending at 354 and EGF-like
+        # starting at 646, so the inter-domain central region is 355-645.
+        # UniProt also annotates 391-641 as "Disordered"; both choices give
+        # the same candidate set. See METHODS.md 4.
+        "central_domain": (355, 645),
         "notes": (
-            "Single known ADAMTS-4 site. Rat equivalent is Glu395-Ser396. "
-            "Rat/human offset is disputed -- see METHODS.md, 'Numbering conflict'."
+            "Single known ADAMTS-4 site. Rat equivalent is Glu395-Ser396 "
+            "(P55068), a constant offset of 5 from human across this region. "
+            "Ser418 is annotated by UniProt as a genuine CS attachment site "
+            "(O-linked Xyl, PubMed 37453717). See METHODS.md 6 and 7."
         ),
     },
 

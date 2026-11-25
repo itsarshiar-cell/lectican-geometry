@@ -54,7 +54,7 @@ data/
 src/
   sequence_tools.py   read FASTA, 1-based residue lookup, verify a bond
   find_sites.py       the Ser-Gly / Gly-Ser scan
-  reach.py            polymer reach estimates  <-- constants NOT yet sourced
+  reach.py            polymer reach estimates + sensitivity sweep
   run_all.py          runs everything, writes results/
 tests/
   test_known_sites.py asserts we recover Yamada et al.'s bovine sites
@@ -82,8 +82,11 @@ and called Ser132 -- a serine sitting inside a disulfide-bonded globular
 domain where no lectican carries a chain. Sequence pattern alone is a
 screen, not an answer.
 
-Then `src/reach.py`. Read the warning at the top before using any number
-it returns.
+Then `src/reach.py`. Every constant is now sourced in METHODS.md section
+5, but they still carry real uncertainty -- so the function that matters
+is `sensitivity_sweep()`, which asks whether any defensible choice of
+constants overturns the conclusion. None does. Read that before quoting
+any single number the module returns.
 
 `src/run_all.py` is plumbing. It is the least interesting file.
 
@@ -93,25 +96,40 @@ it returns.
 
 | | |
 | --- | --- |
+| Sequence | UniProt Q96GW7, re-pulled and diffed -- identical, 911 aa |
 | Cleavage bond | Glu400-Ser401, verified in the sequence |
 | Ser-Gly/Gly-Ser candidates (whole protein) | 11 |
-| Inside the central domain | 4 -- Ser418, Ser575, Ser587, Ser615 |
+| Inside the central domain (355-645, exact UniProt bounds) | 4 -- Ser418, Ser575, Ser587, Ser615 |
 | Of those, with >=3 acidic nearby | 2 -- Ser418, Ser587 |
 | Nearest to the cut | Ser418, **+18 residues** |
+| Ser418 status | **experimentally annotated CS attachment site** (O-linked Xyl, PubMed 37453717) |
 | Linker span, fully extended | 6.3 nm |
-| CS chain reach (44 disaccharides) | 17.9 nm |
+| CS chain reach (44 disaccharides, sourced constants) | 25.2 nm |
+| Worst case over the whole sourced parameter range | 10.7 nm -- still 1.7x |
 
-The chain reaches about three times further than it needs to, even
-against a linker pulled completely straight. **Prediction: ChABC first
-should increase ADAMTS-4 cleavage of brevican.**
+The chain reaches about four times further than it needs to, even
+against a linker pulled completely straight -- and at least 1.7x further
+at the most pessimistic corner of every published constant. **Prediction:
+ChABC first should increase ADAMTS-4 cleavage of brevican.**
 
-Ser418 is the nearest candidate at either acidic threshold, so d = 18
-does not depend on where that cut-off is drawn.
+Three reasons d = 18 is solid. Ser418 is the nearest candidate at either
+acidic threshold, so it does not depend on where that cut-off is drawn.
+It is the nearest candidate under either domain bound, exact or
+approximate. And rat gives the *same* d = 18 independently
+(Ser413 vs Glu395-Ser396), with the attachment-site context
+`EDGGGGSSTPEDP` identical in human, rat and bovine.
 
-Two things cap that claim, both documented in METHODS.md: brevican is a
-"part-time" proteoglycan, so only the fraction of molecules actually
-bearing a chain at Ser418 can be shielded at all; and the rat and human
-numbering schemes do not currently reconcile.
+**The one remaining cap** is occupancy: brevican is a "part-time"
+proteoglycan, so only the fraction of molecules actually bearing a chain
+at Ser418 can be shielded at all, and no source found so far reports that
+fraction. Report the magnitude as a range. (UniProt also annotates
+Ser418 as a phosphoserine, which cannot coexist with xylosylation on the
+same molecule -- a second reason occupancy is the live question.)
+
+Everything else that was open has been closed: see METHODS.md sections
+1, 4, 5, 6 and 7. The rat/human numbering "conflict" was a
+precursor-versus-mature numbering artifact, and two of the six polymer
+constants were wrong -- both in the conservative direction.
 
 ---
 
