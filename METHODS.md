@@ -137,6 +137,16 @@ The motif-count agreement is the strongest single piece of validation in
 the project: an independent group counting Ser-Gly/Gly-Ser dipeptides in
 rat brevican got 13, and so does `find_sites.py`.
 
+**Caveat added 2026-11-28, and it is a serious one.** The recall figures
+above and in GAPS.md G2/G3 are measured against curated sites whose
+residue positions were, in many cases, assigned using a Ser-Gly motif
+preference in the first place. See **GAPS.md G10**. For versican, where
+peptide-level data is in hand, only **3 of 10** assignments are genuine
+independent observations. The rat test above is unaffected -- it tests
+the acidic threshold, not the motif -- but any claim of the form "the
+motif rule recovers N of M known sites" is inflated by an unknown
+amount.
+
 ## 5. Polymer constants -- NOW SOURCED, two of them were wrong
 
 | Constant | Was | Now | Source |

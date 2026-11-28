@@ -606,3 +606,126 @@ Note that the same structural data would also help **G7**: aggrecan's
 folded G2 domain could be modelled as a rigid spacer of known length
 between two flexible segments, instead of forcing a refusal to produce
 any verdict. So one input unblocks two entries.
+
+---
+
+## G10 -- The curated site assignments were themselves made using a motif rule
+
+**Status: discovered 2026-11-28 by reading the source papers' methods.
+This is the deepest circularity found in the project so far.**
+
+Both papers UniProt cites for brevican Ser418 are from the same group:
+
+- **PubMed 25326458** -- Noborn F, Gomez Toledo A, Sihlbom C, Lengqvist
+  J, Fries E, Kjellen L, Nilsson J, Larson G. "Identification of
+  chondroitin sulfate linkage region glycopeptides reveals prohormones
+  as a novel class of proteoglycans." Mol Cell Proteomics 2015;14:41-49.
+  PMC4288262.
+- **PubMed 37453717** -- Noborn F, Nilsson J, Sihlbom C, Nikpour M,
+  Kjellen L, Larson G. "Mapping the Human Chondroitin Sulfate
+  Glycoproteome Reveals an Unexpected Correlation Between Glycan
+  Sulfation and Attachment Site Characteristics." Mol Cell Proteomics
+  2023;22:100617. PMC10424144.
+
+### The problem, in the 2023 paper's own words
+
+From its Methods:
+
+> "For sequences containing more than one serine residue, which implies
+> some ambiguity of the exact attachment site, the most probable serine
+> residue was assigned based on the general notion of GAG attachment
+> motifs."
+
+The stated preference order was **GSG > SG > GS/SA/AS > other variants**.
+
+So whenever a glycopeptide contained more than one serine, **the site was
+assigned by preferring the Ser-Gly motif.** Those assignments therefore
+cannot test a Ser-Gly rule. Our rule "recovers" them because the motif
+chose them.
+
+This is worse than the Yamada circularity in METHODS.md 4. There, a
+*threshold* was tuned on a validation set. Here the validation set's own
+residue positions were partly determined by the thing being validated.
+
+### How much of the evidence is affected
+
+Quantified from the Toledo et al. supplemental data decoded in G2, by
+counting serines per identified peptide. A single-serine peptide needs no
+assignment rule, so it is a genuine independent observation; a
+multi-serine peptide had its site picked by motif preference.
+
+| Site | Serines in peptide | Independent? |
+| --- | --- | --- |
+| 659 | 1 | **yes** |
+| 1935 | 1 | **yes** |
+| 1959 | 1 | **yes** |
+| 1548 | 3 | no -- motif chose |
+| 1557 | 3 | no -- motif chose |
+| 1633 | 2 | no -- motif chose |
+| 2254 | 2 | no -- motif chose |
+| 2723 | 2 | no -- motif chose |
+| 2726 | 3 | no -- motif chose |
+| 2767 | 3 | no -- motif chose |
+
+**3 of 10 are independent. 7 of 10 are circular.**
+
+### What this does to the recall numbers
+
+The headline figures in METHODS.md 4 and G2/G3 -- 14/17 and 15/17 across
+the four lecticans -- are inflated by an unknown amount, because an
+unknown fraction of those 17 sites came from multi-serine peptides.
+Peptide-level data is only in hand for versican, so the fraction cannot
+be computed for the rest.
+
+What survives for versican: **3 genuinely independent assignments, all
+three Ser-Gly compliant** (659 `Y-S-G`, 1935 `F-S-G`, 1959 `G-S-G`).
+That is consistent with the motif being real and common. It is also only
+three observations -- by the binomial reasoning in METHODS.md 4, 3/3
+establishes a true recall above roughly **37%** at 95% confidence, which
+is close to no constraint at all.
+
+### Three things that are NOT undermined
+
+- **The rat test.** Seidenbecher et al. scored Ser-Gly/Gly-Ser dipeptides
+  directly rather than disambiguating MS hits, so their sites are
+  motif-derived by construction and were never independent evidence
+  *about the motif*. They remain a valid test of the **acidic threshold**,
+  which is what that test was for.
+- **G2's conclusion that the motif is not necessary.** Sites like 1557
+  (`E-S-Q`) and 2726 (`L-S-D`) were assigned *despite* lacking the motif,
+  i.e. against the preference order. An assignment rule biased toward
+  Ser-Gly producing non-Ser-Gly sites anyway is evidence those sites are
+  real.
+- **Ser2247 being a UniProt error.** That finding is about one
+  annotation disagreeing with its own cited source, independent of all
+  of this. If anything the preference order strengthens it: the paper's
+  own rule would never have chosen `E-S-D` over `F-S-G` in the same
+  peptide.
+
+### What would close it
+
+Per-site localisation evidence rather than rule-based assignment:
+site-directed mutagenesis, or MS/MS with fragment ions that place the
+glycan unambiguously. Failing that, restricting all recall claims to
+single-serine peptides -- which means obtaining peptide-level data for
+brevican, aggrecan and neurocan, currently unavailable (see G5).
+
+### Status of G5 after this
+
+**G5 is not closed, and is now better specified.** Both papers were read
+in full text. **Neither reports brevican or versican in its text at
+all** -- the site assignments are in supplementary tables. For the 2023
+paper those are Supplemental Table S1 (`mmc2.xlsx`) and Table S3
+(`mmc4.xlsx`) at
+https://pmc.ncbi.nlm.nih.gov/articles/PMC10424144/, and PMC serves a
+download interstitial rather than the file to non-browser clients, so
+they could not be retrieved here. The raw data is deposited at PRIDE as
+**PXD037990**.
+
+So brevican Ser418's experimental support remains **unverified at the
+primary level**, and the open question is now precise: *is Ser418's
+assignment in those tables from a single-serine peptide, or was it
+chosen by the motif preference?* If the latter, the one site this whole
+project is built on is a motif-derived assignment, and the geometry
+rests on it.
+
