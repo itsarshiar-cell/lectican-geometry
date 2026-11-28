@@ -37,15 +37,19 @@ TARGETS = {
         ),
     },
 
-    # ---- not yet fetched. Drop the FASTA in and set `fasta` to run these. ----
+    # ---- versican isoforms, all four wired up 2026-11-28 ----
 
     "versican_v1_human": {
         "name": "Versican V1, human (GAG-beta only)",
         "accession": "P13611-2",
-        "fasta": None,
+        "fasta": "data/sequences/P13611-2_versican_v1_human.fasta",
         "cleavage": (441, 442),
         "cleavage_expect": "EA",
         "numbering": "V1 isoform enumeration",
+        # GAG-beta. Canonical (V0) 1336-3089 converted into V1 numbering
+        # by src/isoforms.py, NOT by hand: isoforms.from_canonical(
+        # "versican_human", "V1", 1336) == 349 and (..., 3089) == 2102.
+        "central_domain": (349, 2102),
         "notes": (
             "Glu441-Ala442 in the GAG-beta domain; generates the DPEAAE "
             "neoepitope. THE IMPORTANT ONE: ADAMTS5 is reported to dock onto "
@@ -57,19 +61,25 @@ TARGETS = {
     "versican_v0_human": {
         "name": "Versican V0, human (GAG-alpha + GAG-beta)",
         "accession": "P13611-1",
-        "fasta": None,
+        "fasta": "data/sequences/P13611-1_versican_v0_human.fasta",
         "cleavage": (1428, 1429),
         "cleavage_expect": "EA",
         "numbering": "V0 isoform enumeration",
+        # Both GAG domains: GAG-alpha 348-1335 + GAG-beta 1336-3089 are
+        # contiguous in V0, so the combined span is 348-3089.
+        "central_domain": (348, 3089),
         "notes": "Same bond as V1's Glu441-Ala442, renumbered for the longer isoform.",
     },
     "versican_v2_human": {
         "name": "Versican V2, human (GAG-alpha only)",
         "accession": "P13611-3",
-        "fasta": None,
+        "fasta": "data/sequences/P13611-3_versican_v2_human.fasta",
         "cleavage": (405, 406),
         "cleavage_expect": "EQ",   # RESOLVED 2026-11-28, see METHODS.md 9
         "numbering": "V2/V0 enumeration (they coincide below 1336)",
+        # GAG-alpha. V2's only deletion starts at 1336, so positions up to
+        # 1335 are identical to V0 and need no conversion.
+        "central_domain": (348, 1335),
         "notes": (
             "Two reviews disagreed on P1': 'Glu405-Gln406' vs 'E405-A406'. "
             "The sequence settles it -- positions 405/406 read Glu-Gln in "
@@ -80,7 +90,7 @@ TARGETS = {
     "versican_v3_human": {
         "name": "Versican V3, human (no GAG domains)",
         "accession": "P13611-4",
-        "fasta": None,
+        "fasta": "data/sequences/P13611-4_versican_v3_human.fasta",
         "cleavage": None,
         "cleavage_expect": None,
         "numbering": None,

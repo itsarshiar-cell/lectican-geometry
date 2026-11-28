@@ -1,0 +1,5 @@
+pos,motif,context,acidic,offset_from_cleavage,strong
+35,GS,SPPVRGSLSGKVS,0,,False
+37,SG,PVRGSLSGKVSLP,0,,False
+379,SG,TCVPGYSGDQCEL,2,,False
+502,GS,FRWTDGSTLQYEN,2,,False

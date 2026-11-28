@@ -113,6 +113,9 @@ def main():
             "behaviour than recorded -- update the docstring and METHODS.md 4."
         )
 
+    vfails, vinfo = versican_check()
+    fails.extend(vfails)
+
     if fails:
         print("FAIL")
         for f in fails:
@@ -126,7 +129,80 @@ def main():
     print(f"  acidic>=3: {got3} -- misses {missed3}, so 2 is the right choice")
     print(f"  precision: 4 of {len(got)} called in rat vs 3 of 4 in human")
     print("  -> threshold generalises out of sample; expect over-calling")
+    print()
+    print(f"  versican V0, curated sites: recovered {len(vinfo['recovered'])}/7 "
+          f"{vinfo['recovered']}")
+    print(f"    missed {vinfo['missed']} -- 1631 has acidic=1, 2247 has NO "
+          f"adjacent glycine (GAPS.md G2)")
+    print(f"    {vinfo['called']} called for 7 known -> heavy over-call (GAPS.md G3)")
+    print(f"    nearest predicted d={vinfo['pred_d']} vs nearest curated "
+          f"d={vinfo['curated_d']} -- over-calling shrinks d")
     return 0
+
+
+
+
+# ---------------------------------------------------------------------
+# Second independent test set: UniProt's curated CS sites on versican.
+# Different protein, different literature, and in no way used to choose
+# the threshold. Locks in the two failure modes found on 2026-11-28.
+# ---------------------------------------------------------------------
+
+VERSICAN_V0_FASTA = "data/sequences/P13611-1_versican_v0_human.fasta"
+VERSICAN_GAG_SPAN = (348, 3089)
+# UniProt P13611 CARBOHYD "O-linked (Xyl...) (chondroitin sulfate) serine"
+VERSICAN_CURATED = [659, 1548, 1631, 1935, 1959, 2247, 2254]
+VERSICAN_CLEAVAGE_V0 = 1428
+
+
+def versican_check():
+    """Recall against curated versican sites, and the known misses."""
+    fails = []
+    _h, v0 = read_fasta(os.path.join(ROOT, VERSICAN_V0_FASTA))
+    allc = find_candidates(v0)
+    motif_positions = {c["pos"] for c in allc}
+    inr = in_region(allc, VERSICAN_GAG_SPAN)
+    called = {c["pos"] for c in strong_candidates(inr, FITTED_THRESHOLD)}
+
+    recovered = [a for a in VERSICAN_CURATED if a in called]
+    missed = [a for a in VERSICAN_CURATED if a not in called]
+
+    if sorted(missed) != [1631, 2247]:
+        fails.append(
+            f"versican misses changed: now {missed}, recorded [1631, 2247]. "
+            "GAPS.md G2/G3 describe the recorded behaviour and need updating."
+        )
+
+    # G2: Ser2247 is a curated CS site with NO adjacent glycine. The motif
+    # scan cannot reach it at any threshold. This is a false-negative mode
+    # no parameter change can fix -- assert it stays visible.
+    if 2247 in motif_positions:
+        fails.append(
+            "Ser2247 now matches the motif scan. If find_sites.py gained a "
+            "motif-independent path, GAPS.md G2 is stale -- rewrite it."
+        )
+
+    # G3: the nearest PREDICTED site is closer than the nearest CURATED
+    # one, which shrinks d and biases toward shielding. Assert the gap.
+    pred_near = min((p for p in called if p > VERSICAN_CLEAVAGE_V0),
+                    key=lambda p: p - VERSICAN_CLEAVAGE_V0)
+    curated_near = min((a for a in VERSICAN_CURATED if a > VERSICAN_CLEAVAGE_V0),
+                       key=lambda a: a - VERSICAN_CLEAVAGE_V0)
+    if pred_near in VERSICAN_CURATED:
+        fails.append(
+            f"nearest predicted site {pred_near} is now curated -- the "
+            "d=66 vs d=120 discrepancy in GAPS.md G3 has resolved"
+        )
+    if curated_near - VERSICAN_CLEAVAGE_V0 != 120:
+        fails.append(f"curated d is now {curated_near - VERSICAN_CLEAVAGE_V0}, recorded 120")
+
+    if fails:
+        return fails, None
+    return [], {
+        "recovered": recovered, "missed": missed, "called": len(called),
+        "pred_d": pred_near - VERSICAN_CLEAVAGE_V0,
+        "curated_d": curated_near - VERSICAN_CLEAVAGE_V0,
+    }
 
 
 if __name__ == "__main__":

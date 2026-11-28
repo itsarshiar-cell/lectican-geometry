@@ -7,3 +7,10 @@ __pycache__/
 results/*.csv
 !results/brevican_human_sites.csv
 !results/brevican_human_reach.csv
+!results/versican_v0_human_sites.csv
+!results/versican_v0_human_reach.csv
+!results/versican_v1_human_sites.csv
+!results/versican_v1_human_reach.csv
+!results/versican_v2_human_sites.csv
+!results/versican_v2_human_reach.csv
+!results/versican_v3_human_sites.csv

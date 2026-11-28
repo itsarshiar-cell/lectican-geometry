@@ -61,6 +61,8 @@ tests/
 results/               generated CSVs; the two brevican snapshots are
                        committed on purpose -- see results/README.md
 METHODS.md             provenance: every URL, every constant, every doubt
+HYPOTHESES.md          competing claims (H0-H3) and the constraints (C1-C2)
+GAPS.md                what is missing, and what was already searched for
 ```
 
 Adding a protein means adding a dict entry and a FASTA file. No code
