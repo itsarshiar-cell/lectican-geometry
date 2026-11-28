@@ -7,6 +7,31 @@ says so plainly.
 
 Nothing here has been tested at a bench. These are designs, not results.
 
+## Index
+
+**Hypotheses** -- competing, mutually exclusive claims about what the CS
+chains actually do. One experiment discriminates H0/H1/H2.
+
+| | Claim | Status |
+| --- | --- | --- |
+| **H0** | Additive combination -- no shielding, order irrelevant | the null; needs no geometry |
+| **H1** | Steric shielding -- chains obstruct cleavage | this repo's hypothesis |
+| **H2** | Chain-assisted cleavage -- chains are required | opposite sign to H1 |
+| **H3** | Regulated occupancy via phosphorylation | speculative, parked |
+
+**Constraints** -- not hypotheses. These bound what any result can mean,
+and hold regardless of which hypothesis wins. They are numbered
+separately because there is nothing to test: C1 follows from substrate
+specificity, C2 from a limitation of this model.
+
+| | |
+| --- | --- |
+| **C1** | ADAMTS-4 cannot reach most scar CSPG, so the therapy has a structural ceiling |
+| **C2** | Substrate composition is time-dependent; this model is static |
+
+Earlier drafts numbered C1 and C2 as "H4" and "H5", which wrongly implied
+they were testable alternatives to H0-H2. They are not.
+
 ---
 
 ## H0 -- Additive combination (the null that needs no geometry)
@@ -197,15 +222,18 @@ timepoint**. Treat this as a qualitative reordering, not a measurement.
 
 ### Three consequences
 
-**H4 -- the therapy has a ceiling set by substrate coverage.** NG2
+The first two are **constraints**, not hypotheses -- see the index.
+
+**C1 -- the therapy has a ceiling set by substrate coverage.** NG2
 dominates the scar and ADAMTS-4 cannot cleave it, because ADAMTS-4
 recognises lectican architecture and NG2 is a transmembrane proteoglycan
 with no G1/G3 domains. Whatever the lectican geometry turns out to be, it
 applies to a minority of scar CSPG. This bounds the achievable effect
-independently of every other hypothesis here, and should be stated
-before, not after, the geometry results.
+independently of every hypothesis above, and should be stated before,
+not after, the geometry results. Nothing about it is testable -- it
+follows from ADAMTS-4's substrate specificity.
 
-**H5 -- substrate composition is time-dependent, and the model is not.**
+**C2 -- substrate composition is time-dependent, and this model is not.**
 Every number in this repository is static, but brevican may be falling
 at 48 h while neurocan peaks at 8-14 d. "Which substrate dominates" has
 no single answer; it has a time course. That makes **timing of
