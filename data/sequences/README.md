@@ -12,14 +12,20 @@ Cite as: The UniProt Consortium, https://www.uniprot.org/
 | File | Accession | Length | Status |
 | --- | --- | --- | --- |
 | `Q96GW7_brevican_human.fasta` | Q96GW7 (SV=2) | 911 aa | **diffed against UniProt 2026-11-25 -- identical** |
+| `P55068_brevican_rat.fasta` | P55068 (SV=2) | 883 aa | added 2026-11-28 for the out-of-sample rule test |
 
-That is the only sequence file in the repo. Two others are cited in
-METHODS.md but deliberately not stored:
+Rat was originally cited but not stored, on the grounds that METHODS.md 6
+is residue arithmetic rather than sequence processing. That changed when
+`tests/test_rule_generalisation.py` began scanning the rat sequence
+directly -- a test cannot depend on a file that is not in the repo. It
+also closes the gap noted earlier: the identical `EDGGGGSSTPEDP` context
+across species is now re-derivable from committed data.
+
+One accession is still cited but not stored:
 
 | Accession | Species | Length | Why it is not here |
 | --- | --- | --- | --- |
-| P55068 | Rat | 883 aa | Used only for the numbering mapping in METHODS.md 6, which is a residue-arithmetic claim, not a sequence-processing one |
-| Q28062 | Bovine | 912 aa | Same -- used to confirm Yamada's bovine sites map to human 418/575/587 |
+| Q28062 | Bovine | 912 aa | Used only to confirm Yamada's bovine sites map to human 418/575/587 -- no code reads it |
 
 Note that **Q63351**, cited as rat brevican in earlier drafts of
 METHODS.md, does not exist -- the REST endpoint returns an empty record.

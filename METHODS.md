@@ -97,6 +97,46 @@ to Glu400 at every threshold tested, so d = 18 is insensitive to the
 cut-off. `tests/test_known_sites.py` now asserts the real behaviour,
 including the over-call, so the claim cannot quietly drift back.
 
+### The threshold was fitted -- and now independently tested (2026-11-28)
+
+`min_acidic=2` was adopted *because* it recovered Yamada's three sites.
+That makes Yamada's set training data, and `test_known_sites.py` an
+in-sample check, not evidence the rule works.
+
+An independent test set existed and has now been used. Seidenbecher et
+al. identified rat brevican sites using the **motif alone**, no acidic
+criterion, different species, different group -- so their sites are
+blind to the threshold. Running the fitted threshold on rat P55068
+(central domain 354-621, from Link 2 ending at 353 and EGF-like starting
+at 622):
+
+| Scan | Result | vs Seidenbecher's [413, 546, 550, 561] |
+| --- | --- | --- |
+| motif only, whole sequence | **13 candidates** | they independently report **13** -- exact agreement |
+| central domain, acidic >=2 | 413, 440, 529, 546, 550, 561, 591 | **4/4 recovered**, over-calls 3 |
+| central domain, acidic >=3 | 413, 440, 561 | 2/4 -- loses Ser546 and Ser550 |
+
+Three things follow.
+
+**The threshold generalises.** `min_acidic=2` recovers every site in a
+dataset it was not fitted to. It is not a brevican-human-specific fudge,
+and it is defensible to carry to another protein.
+
+**The choice of 2 over 3 is now independently supported.** Previously the
+only argument for 2 was that it fitted Yamada's set. It now also beats 3
+on data neither value was tuned on, where 3 loses two of four sites.
+
+**Precision degrades out of sample.** 4 real of 7 called in rat (57%)
+against 3 of 4 in human (75%). The rule is a screen, and on an untested
+protein the over-call rate should be assumed worse than brevican's, not
+equal to it. `tests/test_rule_generalisation.py` asserts all of the
+above, including the over-call count, so an improvement or a regression
+both show up as a failure demanding the docs be updated.
+
+The motif-count agreement is the strongest single piece of validation in
+the project: an independent group counting Ser-Gly/Gly-Ser dipeptides in
+rat brevican got 13, and so does `find_sites.py`.
+
 ## 5. Polymer constants -- NOW SOURCED, two of them were wrong
 
 | Constant | Was | Now | Source |

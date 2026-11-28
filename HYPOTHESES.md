@@ -175,6 +175,61 @@ the same brain material used for the cleavage assay.
 
 ---
 
+## Substrate priority -- and why scar tissue reorders it
+
+The therapeutic target is **glial scar**, not healthy brain, and the
+abundance ranking is not the same in the two.
+
+In healthy adult brain, brevican is described as the most abundant CSPG.
+In the injured CNS the picture changes:
+
+| Molecule | In the scar | ADAMTS-4 substrate? |
+| --- | --- | --- |
+| **NG2 / CSPG4** | strongest; "massive production", still present 6 months post-lesion | **No** -- not a lectican |
+| **Neurocan** | major astrocyte-derived scar component; onset 3-4 d, peaks 8-14 d | listed as one, **site unmapped** |
+| **Versican** | moderately up at 2 weeks | yes (Glu441-Ala442 / Glu405-Gln406) |
+| **Brevican** | moderately up; one report has it falling to a trough at 48 h then rising; a 2003 review says brevican and versican are absent from the **chronic** scar | yes (Glu400-Ser401) |
+| **Phosphacan** | conflicting -- down at 7 d in one study, peaking at 2 months in another | **No** -- not a lectican |
+
+Mostly rodent contusion/compression models; human and chronic-phase data
+are thinner, and **no study quantifies all of them in one tissue at one
+timepoint**. Treat this as a qualitative reordering, not a measurement.
+
+### Three consequences
+
+**H4 -- the therapy has a ceiling set by substrate coverage.** NG2
+dominates the scar and ADAMTS-4 cannot cleave it, because ADAMTS-4
+recognises lectican architecture and NG2 is a transmembrane proteoglycan
+with no G1/G3 domains. Whatever the lectican geometry turns out to be, it
+applies to a minority of scar CSPG. This bounds the achievable effect
+independently of every other hypothesis here, and should be stated
+before, not after, the geometry results.
+
+**H5 -- substrate composition is time-dependent, and the model is not.**
+Every number in this repository is static, but brevican may be falling
+at 48 h while neurocan peaks at 8-14 d. "Which substrate dominates" has
+no single answer; it has a time course. That makes **timing of
+administration** a design parameter, not a detail -- and a prediction
+this project could make if the per-substrate geometry were known.
+
+**Neurocan is the highest-value addition, and is blocked.** It is a
+lectican, a major scar component, and reviews list ADAMTS-4 among its
+proteases -- but **no residue-level ADAMTS-4 cleavage site was found.**
+The well-characterised neurocan cut is MMP-2's, at Met638-Leu639, which
+is a different enzyme and cannot stand in. Without a mapped site there is
+no `d` to compute, so neurocan cannot enter the geometry analysis at all.
+
+Human neurocan is UniProt **O14594** (gene CSPG3). The blocking question
+for whoever picks this up: *has any study mapped an ADAMTS-4 cleavage
+site on neurocan?* The review to check first is "Hyalectanase Activities
+by the ADAMTS Metalloproteases"
+(https://pmc.ncbi.nlm.nih.gov/articles/PMC8000579/), which has a
+dedicated neurocan section. If the answer is no, that is a publishable
+gap rather than a dead end -- the geometry method is ready and waiting
+on one number.
+
+---
+
 ## Validating the attachment-site rule without circularity
 
 `find_sites.py` scores Ser-Gly/Gly-Ser dipeptides with an acidic-flank
@@ -183,14 +238,21 @@ requirement. The acidic requirement came from Yamada et al., and
 the threshold was tuned on the data it is tested against. METHODS.md 4
 says so, but the repo should not lean on that test as independent.
 
-**A genuinely held-out test exists and has not been run.** Seidenbecher
-et al. scored rat brevican on the **motif alone** -- "Ser-Gly or Gly-Ser
-dipeptides" -- with no acidic criterion. Their four sites are therefore
-independent of the fitted parameter. Running the rule on rat P55068 with
-the brevican-fitted threshold and asking whether it recovers precursor
-positions 413, 546, 550 and 561 is a real out-of-sample test, costs
-almost nothing, and is the next thing that should happen to this module.
+**DONE (2026-11-28).** Seidenbecher et al. scored rat brevican on the
+**motif alone** -- no acidic criterion, different species, different
+group -- so their sites are blind to the fitted threshold. Running the
+rule on rat P55068 is therefore a real out-of-sample test. Results in
+METHODS.md 4 and `tests/test_rule_generalisation.py`:
+
+- motif-only scan finds **13** candidates; Seidenbecher independently
+  report **13**. Exact agreement.
+- `min_acidic=2` recovers **4/4** of their sites, over-calling 3.
+- `min_acidic=3` recovers only 2/4.
+
+So the threshold generalises, and the choice of 2 over 3 is now supported
+by data neither value was tuned on. Precision is worse out of sample
+(57% vs 75%), so on a new protein expect over-calling.
 
 Curated CS attachment sites in the other lecticans (aggrecan, versican,
-neurocan) are a second independent set, annotated from different
-literature.
+neurocan) remain a second independent set, annotated from different
+literature, and have not been used.

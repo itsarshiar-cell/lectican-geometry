@@ -33,6 +33,9 @@ jobs:
       - name: Isoform numbering test (V1 441 <-> V0 1428, off-by-one guard)
         run: python tests/test_isoform_numbering.py
 
+      - name: Rule generalisation test (out-of-sample, rat brevican)
+        run: python tests/test_rule_generalisation.py
+
       - name: Analysis runs clean
         run: python src/run_all.py
 
