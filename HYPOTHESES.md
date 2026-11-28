@@ -16,7 +16,7 @@ chains actually do. One experiment discriminates H0/H1/H2.
 | --- | --- | --- |
 | **H0** | Additive combination -- no shielding, order irrelevant | the null; needs no geometry |
 | **H1** | Steric shielding -- chains obstruct cleavage | this repo's hypothesis |
-| **H2** | Chain-assisted cleavage -- chains are required | opposite sign to H1 |
+| **H2** | Chain-assisted cleavage -- chains are required | opposite sign to H1; partly modellable, see below |
 | **H3** | Regulated occupancy via phosphorylation | speculative, parked |
 
 **Constraints** -- not hypotheses. These bound what any result can mean,
@@ -90,6 +90,88 @@ opposite to H1, with the same geometry as input.
 distinguished by any calculation in this repository. Geometry establishes
 that the chain is close enough to interact; it cannot say whether
 "close" means blocking or holding on. Only an experiment separates them.
+
+### Could H2 be modelled after all? Threshold versus window
+
+Geometry cannot separate H1 from H2 **on proximity**, because both
+require a chain near the bond. But the two hypotheses differ in the
+SHAPE of what they predict, and shape is computable.
+
+| | H1 -- blocking | H2 -- docking |
+| --- | --- | --- |
+| Prediction vs separation `d` | **monotonic** -- any chain that reaches obstructs; nearer is worse for cleavage | **a window** -- cleavage is best at some intermediate `d` |
+| Chains required | **one** is enough to shield | possibly **two**, per the ADAMTS5 result |
+| Signature | threshold | **non-monotonic optimum** |
+
+The docking mechanism is geometrically fussier than blocking. The
+protease has to place its catalytic site on the scissile bond *while*
+its ancillary domain grips a chain. That is satisfiable only over a
+range of anchor distances: too near and the chain cannot span from its
+anchor to the ancillary domain; too far and it cannot reach at all.
+Blocking has no such upper limit -- it only gets easier as the chain
+gets closer.
+
+**So H2 predicts a non-monotonic optimum in `d`, and H1 predicts a
+monotonic threshold.** That is falsifiable without ever resolving what
+the chains "do" directly.
+
+**Second signature, from the source finding itself.** The ADAMTS5 result
+is specifically that docking required **two** N-terminal GAG chains
+(https://pmc.ncbi.nlm.nih.gov/articles/PMC4183820/). If that
+stoichiometry carries to ADAMTS-4, H2 needs **two** chains within range
+of one bond while H1 needs only one. Chain count per bond is therefore a
+second discriminator, and it is computable from the site lists this repo
+already produces -- though it runs straight into the occupancy problem,
+since two chains within range requires two sites both actually occupied.
+
+### What it would take
+
+**One new input: the spacing between ADAMTS-4's catalytic site and its
+ancillary (spacer) domain.** With that distance, the window's bounds
+follow from the same worm-like chain machinery already here -- a chain
+of contour `Lc` anchored `d` residues away can reach an annulus, not a
+disc, and the question becomes whether the ancillary domain's position
+falls inside it.
+
+**The honest objection.** That is structural information, and this
+repository's stated position is that it contains no three-dimensional
+coordinates and does no structural modelling. Taking enzyme dimensions
+as an input would be a real change in kind, not a small extension, and
+the README's description of the work would have to change with it. Worth
+doing only deliberately.
+
+### Can the substrates in hand test it?
+
+Partly, and the limitation matters. The scan has produced a natural
+spread of separations:
+
+| Substrate | d |
+| --- | --- |
+| Brevican | 18 |
+| Versican V1 / V0 (predicted) | 66 |
+| Versican V1 / V0 (curated) | 120 |
+| Versican V2 | 161 |
+
+If H2 held, cleavage efficiency across that series should be
+**non-monotonic**; under H1 it should fall off monotonically as `d`
+grows. Tempting -- but **confounded**. These substrates differ in
+sequence, chain number, chain length, occupancy and isoform context, not
+only in `d`. A non-monotonic result across them would have many
+explanations besides a docking window.
+
+**The clean version** is a linker-length series within a single scaffold:
+one substrate, one bond, one attachment site, with the intervening
+linker lengthened or shortened by engineering. That varies `d` and holds
+everything else fixed, which is what makes a window interpretable. It is
+a construct-design experiment, not an analysis -- but it is the
+experiment the geometry argues for, and worth stating because it is
+cheaper to design than to discover later.
+
+**Status: logged, not pursued.** Nothing here is implemented. It is
+recorded because H2 was previously written off as purely experimental,
+and that was too strong -- the monotonic/window distinction is a real
+computational handle, blocked on one structural number and on a decision
+about whether this project is willing to use one.
 
 ---
 
