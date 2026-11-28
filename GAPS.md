@@ -723,9 +723,104 @@ they could not be retrieved here. The raw data is deposited at PRIDE as
 **PXD037990**.
 
 So brevican Ser418's experimental support remains **unverified at the
-primary level**, and the open question is now precise: *is Ser418's
-assignment in those tables from a single-serine peptide, or was it
-chosen by the motif preference?* If the latter, the one site this whole
-project is built on is a motif-derived assignment, and the geometry
-rests on it.
+primary level**.
+
+### Ser418's assignment is motif-derived -- answered 2026-11-28
+
+The question of whether Ser418 came from a single-serine peptide can be
+settled without the supplementary tables, by computing the tryptic
+peptide that contains it. Both papers use trypsin.
+
+    Ser418 tryptic peptide, residues 403-429 (27 aa):
+
+        GAIYSIPIMEDGGGGSSTPEDPAEAPR
+
+    serines in it: 407, 418, 419   -- THREE
+
+So the peptide is **ambiguous**, and by the 2023 paper's stated rule
+(GSG > SG > GS/SA/AS > other) the site would have been chosen by motif
+preference:
+
+| Serine | Context | Tier in the preference order |
+| --- | --- | --- |
+| 407 | `Y`-S-`I` | other -- last |
+| **418** | `G`-S-`S` | GS -- 3rd |
+| 419 | `S`-S-`T` | SA/AS -- 3rd |
+
+**Ser418 and Ser419 are in the same tier**, so the paper's own rule does
+not even break the tie between them. Ser407 would be deprioritised.
+
+**Conclusion: the keystone site of this project is a motif-derived
+assignment.** G10 applies to it directly, and the project's recall
+validation cannot use Ser418 as independent evidence about the motif
+rule.
+
+### But the geometry survives, and that is the point
+
+The ambiguity spans only three candidate serines, so `d` is bounded:
+
+| If the glycan is on | d | Regime | Covers? |
+| --- | --- | --- | --- |
+| Ser407 | **7** | extended | yes, 10.3x |
+| Ser418 | **18** | extended | yes, 4.0x |
+| Ser419 | **19** | extended | yes, 3.8x |
+
+All three sit in the **conservative** regime -- below the crossover at
+every sourced constant -- and the worst sourced corner at the largest of
+them (d = 19) still gives 10.7 nm of reach against a 6.6 nm extended
+linker. Ser407 would make shielding *easier*, not harder.
+
+So the correct statement is: **the site assignment is circular, the
+geometric conclusion is not.** Those are different claims and the
+write-up must keep them apart. What cannot be claimed is that Ser418
+validates the motif rule -- the motif chose Ser418.
+
+---
+
+## G11 -- Only one curated site in the project has a conservative verdict
+
+`src/d_profile.py` evaluates every attachment site against its cleavage
+bond rather than only the nearest. Across **193 site/bond pairs** on five
+targets:
+
+| Regime | Pairs |
+| --- | --- |
+| `NO_VERDICT` (folded domain between -- all aggrecan) | **123** |
+| `coil` (model-dependent) | **67** |
+| `extended` (conservative) | **3** |
+
+Every one of the 70 pairs that got a verdict says `covers_site = True`.
+So geometrically the chains can reach, everywhere the question is well
+posed. But the *strength* of that answer collapses under inspection:
+
+Of the three conservative-regime rows, two are **uncurated predictions**
+on versican at d = 66, with a ratio of only 1.09 -- barely over the line,
+and resting on sites UniProt does not annotate (G3).
+
+**That leaves exactly one: brevican Ser418, d = 18, ratio 4.0x.**
+
+So the single result in this project that rests on the conservative bound
+AND on an experimentally annotated site is brevican Ser418 -- and per the
+G5 section above, even that site's assignment was chosen by motif
+preference rather than localised experimentally.
+
+Every other curated site is model-dependent or refused:
+
+| Target | Curated sites and their d | Regime |
+| --- | --- | --- |
+| Brevican | 418 (18) | **extended** |
+| Versican V0 | 1548 (120), 1631 (203), 1935 (507), 1959 (531), 659 (769), 2247 (819), 2254 (826) | all coil |
+| Versican V2 | 659 (254) | coil |
+| Aggrecan | 1530 (1138) ... 1703 (1311) | all refused |
+
+**Why this entry exists.** Reporting only the nearest site per substrate
+made the evidential base look broader than it is. The honest version is
+that this project has one conservative data point and a larger set of
+model-dependent ones, and a write-up should say so in those terms.
+
+Note also what the profile *does* supply: versican V0's curated sites
+span d = 120 to 826, which is a genuine separation series within a single
+protein. That is the x-axis the H1-vs-H2 shape question needs
+(HYPOTHESES.md H2). The y-axis -- cleavage efficiency at each `d` -- is
+not computable and does not exist in this repository.
 

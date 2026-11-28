@@ -1,0 +1,194 @@
+target,cleavage_p1,site,site_source,signed_offset,d,same_flexible_region,linker_extended_nm,linker_coil_nm,chain_reach_nm,regime,verdict_strength,ratio,covers_site
+brevican_human,400,418,curated+predicted,18,18,True,6.3,2.17,25.19,extended,conservative,4.0,True
+brevican_human,400,575,predicted_only,175,175,True,61.25,6.98,25.19,coil,model-dependent,3.61,True
+brevican_human,400,587,predicted_only,187,187,True,65.45,7.21,25.19,coil,model-dependent,3.49,True
+brevican_human,400,615,predicted_only,215,215,True,75.25,7.74,25.19,coil,model-dependent,3.26,True
+versican_v1_human,441,507,predicted_only,66,66,True,23.1,4.26,25.19,extended,conservative,1.09,True
+versican_v1_human,441,525,predicted_only,84,84,True,29.4,4.82,25.19,coil,model-dependent,5.23,True
+versican_v1_human,441,561,curated+predicted,120,120,True,42.0,5.77,25.19,coil,model-dependent,4.37,True
+versican_v1_human,441,644,curated_only,203,203,True,71.05,7.52,25.19,coil,model-dependent,3.35,True
+versican_v1_human,441,655,predicted_only,214,214,True,74.9,7.72,25.19,coil,model-dependent,3.26,True
+versican_v1_human,441,850,predicted_only,409,409,True,143.15,10.69,25.19,coil,model-dependent,2.36,True
+versican_v1_human,441,948,curated+predicted,507,507,True,177.45,11.9,25.19,coil,model-dependent,2.12,True
+versican_v1_human,441,972,curated+predicted,531,531,True,185.85,12.18,25.19,coil,model-dependent,2.07,True
+versican_v1_human,441,1024,predicted_only,583,583,True,204.05,12.76,25.19,coil,model-dependent,1.97,True
+versican_v1_human,441,1094,predicted_only,653,653,True,228.55,13.51,25.19,coil,model-dependent,1.86,True
+versican_v1_human,441,1260,curated_only,819,819,True,286.65,15.13,25.19,coil,model-dependent,1.66,True
+versican_v1_human,441,1267,curated+predicted,826,826,True,289.1,15.2,25.19,coil,model-dependent,1.66,True
+versican_v1_human,441,1271,predicted_only,830,830,True,290.5,15.23,25.19,coil,model-dependent,1.65,True
+versican_v1_human,441,1337,predicted_only,896,896,True,313.6,15.83,25.19,coil,model-dependent,1.59,True
+versican_v1_human,441,1442,predicted_only,1001,1001,True,350.35,16.73,25.19,coil,model-dependent,1.51,True
+versican_v1_human,441,1446,predicted_only,1005,1005,True,351.75,16.77,25.19,coil,model-dependent,1.5,True
+versican_v1_human,441,1477,predicted_only,1036,1036,True,362.6,17.02,25.19,coil,model-dependent,1.48,True
+versican_v1_human,441,1532,predicted_only,1091,1091,True,381.85,17.47,25.19,coil,model-dependent,1.44,True
+versican_v1_human,441,1652,predicted_only,1211,1211,True,423.85,18.41,25.19,coil,model-dependent,1.37,True
+versican_v1_human,441,1780,predicted_only,1339,1339,True,468.65,19.35,25.19,coil,model-dependent,1.3,True
+versican_v1_human,441,1815,predicted_only,1374,1374,True,480.9,19.61,25.19,coil,model-dependent,1.29,True
+versican_v1_human,441,1851,predicted_only,1410,1410,True,493.5,19.86,25.19,coil,model-dependent,1.27,True
+versican_v1_human,441,1954,predicted_only,1513,1513,True,529.55,20.57,25.19,coil,model-dependent,1.22,True
+versican_v0_human,1428,566,predicted_only,-862,862,True,301.7,15.53,25.19,coil,model-dependent,1.62,True
+versican_v0_human,1428,617,predicted_only,-811,811,True,283.85,15.06,25.19,coil,model-dependent,1.67,True
+versican_v0_human,1428,628,predicted_only,-800,800,True,280.0,14.96,25.19,coil,model-dependent,1.68,True
+versican_v0_human,1428,659,curated+predicted,-769,769,True,269.15,14.66,25.19,coil,model-dependent,1.72,True
+versican_v0_human,1428,722,predicted_only,-706,706,True,247.1,14.05,25.19,coil,model-dependent,1.79,True
+versican_v0_human,1428,923,predicted_only,-505,505,True,176.75,11.88,25.19,coil,model-dependent,2.12,True
+versican_v0_human,1428,1071,predicted_only,-357,357,True,124.95,9.98,25.19,coil,model-dependent,2.52,True
+versican_v0_human,1428,1084,predicted_only,-344,344,True,120.4,9.8,25.19,coil,model-dependent,2.57,True
+versican_v0_human,1428,1145,predicted_only,-283,283,True,99.05,8.88,25.19,coil,model-dependent,2.84,True
+versican_v0_human,1428,1182,predicted_only,-246,246,True,86.1,8.28,25.19,coil,model-dependent,3.04,True
+versican_v0_human,1428,1494,predicted_only,66,66,True,23.1,4.26,25.19,extended,conservative,1.09,True
+versican_v0_human,1428,1512,predicted_only,84,84,True,29.4,4.82,25.19,coil,model-dependent,5.23,True
+versican_v0_human,1428,1548,curated+predicted,120,120,True,42.0,5.77,25.19,coil,model-dependent,4.37,True
+versican_v0_human,1428,1631,curated_only,203,203,True,71.05,7.52,25.19,coil,model-dependent,3.35,True
+versican_v0_human,1428,1642,predicted_only,214,214,True,74.9,7.72,25.19,coil,model-dependent,3.26,True
+versican_v0_human,1428,1837,predicted_only,409,409,True,143.15,10.69,25.19,coil,model-dependent,2.36,True
+versican_v0_human,1428,1935,curated+predicted,507,507,True,177.45,11.9,25.19,coil,model-dependent,2.12,True
+versican_v0_human,1428,1959,curated+predicted,531,531,True,185.85,12.18,25.19,coil,model-dependent,2.07,True
+versican_v0_human,1428,2011,predicted_only,583,583,True,204.05,12.76,25.19,coil,model-dependent,1.97,True
+versican_v0_human,1428,2081,predicted_only,653,653,True,228.55,13.51,25.19,coil,model-dependent,1.86,True
+versican_v0_human,1428,2247,curated_only,819,819,True,286.65,15.13,25.19,coil,model-dependent,1.66,True
+versican_v0_human,1428,2254,curated+predicted,826,826,True,289.1,15.2,25.19,coil,model-dependent,1.66,True
+versican_v0_human,1428,2258,predicted_only,830,830,True,290.5,15.23,25.19,coil,model-dependent,1.65,True
+versican_v0_human,1428,2324,predicted_only,896,896,True,313.6,15.83,25.19,coil,model-dependent,1.59,True
+versican_v0_human,1428,2429,predicted_only,1001,1001,True,350.35,16.73,25.19,coil,model-dependent,1.51,True
+versican_v0_human,1428,2433,predicted_only,1005,1005,True,351.75,16.77,25.19,coil,model-dependent,1.5,True
+versican_v0_human,1428,2464,predicted_only,1036,1036,True,362.6,17.02,25.19,coil,model-dependent,1.48,True
+versican_v0_human,1428,2519,predicted_only,1091,1091,True,381.85,17.47,25.19,coil,model-dependent,1.44,True
+versican_v0_human,1428,2639,predicted_only,1211,1211,True,423.85,18.41,25.19,coil,model-dependent,1.37,True
+versican_v0_human,1428,2767,predicted_only,1339,1339,True,468.65,19.35,25.19,coil,model-dependent,1.3,True
+versican_v0_human,1428,2802,predicted_only,1374,1374,True,480.9,19.61,25.19,coil,model-dependent,1.29,True
+versican_v0_human,1428,2838,predicted_only,1410,1410,True,493.5,19.86,25.19,coil,model-dependent,1.27,True
+versican_v0_human,1428,2941,predicted_only,1513,1513,True,529.55,20.57,25.19,coil,model-dependent,1.22,True
+versican_v2_human,405,566,predicted_only,161,161,True,56.35,6.69,25.19,coil,model-dependent,3.77,True
+versican_v2_human,405,617,predicted_only,212,212,True,74.2,7.68,25.19,coil,model-dependent,3.28,True
+versican_v2_human,405,628,predicted_only,223,223,True,78.05,7.88,25.19,coil,model-dependent,3.2,True
+versican_v2_human,405,659,curated+predicted,254,254,True,88.9,8.41,25.19,coil,model-dependent,2.99,True
+versican_v2_human,405,722,predicted_only,317,317,True,110.95,9.4,25.19,coil,model-dependent,2.68,True
+versican_v2_human,405,923,predicted_only,518,518,True,181.3,12.03,25.19,coil,model-dependent,2.09,True
+versican_v2_human,405,1071,predicted_only,666,666,True,233.1,13.64,25.19,coil,model-dependent,1.85,True
+versican_v2_human,405,1084,predicted_only,679,679,True,237.65,13.78,25.19,coil,model-dependent,1.83,True
+versican_v2_human,405,1145,predicted_only,740,740,True,259.0,14.38,25.19,coil,model-dependent,1.75,True
+versican_v2_human,405,1182,predicted_only,777,777,True,271.95,14.74,25.19,coil,model-dependent,1.71,True
+aggrecan_human,392,695,predicted_only,303,303,False,,,,NO_VERDICT,folded domain between cut and site,,
+aggrecan_human,392,723,predicted_only,331,331,False,,,,NO_VERDICT,folded domain between cut and site,,
+aggrecan_human,392,857,predicted_only,465,465,False,,,,NO_VERDICT,folded domain between cut and site,,
+aggrecan_human,392,861,predicted_only,469,469,False,,,,NO_VERDICT,folded domain between cut and site,,
+aggrecan_human,392,867,predicted_only,475,475,False,,,,NO_VERDICT,folded domain between cut and site,,
+aggrecan_human,392,873,predicted_only,481,481,False,,,,NO_VERDICT,folded domain between cut and site,,
+aggrecan_human,392,877,predicted_only,485,485,False,,,,NO_VERDICT,folded domain between cut and site,,
+aggrecan_human,392,883,predicted_only,491,491,False,,,,NO_VERDICT,folded domain between cut and site,,
+aggrecan_human,392,887,predicted_only,495,495,False,,,,NO_VERDICT,folded domain between cut and site,,
+aggrecan_human,392,892,predicted_only,500,500,False,,,,NO_VERDICT,folded domain between cut and site,,
+aggrecan_human,392,896,predicted_only,504,504,False,,,,NO_VERDICT,folded domain between cut and site,,
+aggrecan_human,392,902,predicted_only,510,510,False,,,,NO_VERDICT,folded domain between cut and site,,
+aggrecan_human,392,916,predicted_only,524,524,False,,,,NO_VERDICT,folded domain between cut and site,,
+aggrecan_human,392,920,predicted_only,528,528,False,,,,NO_VERDICT,folded domain between cut and site,,
+aggrecan_human,392,939,predicted_only,547,547,False,,,,NO_VERDICT,folded domain between cut and site,,
+aggrecan_human,392,947,predicted_only,555,555,False,,,,NO_VERDICT,folded domain between cut and site,,
+aggrecan_human,392,949,predicted_only,557,557,False,,,,NO_VERDICT,folded domain between cut and site,,
+aggrecan_human,392,955,predicted_only,563,563,False,,,,NO_VERDICT,folded domain between cut and site,,
+aggrecan_human,392,959,predicted_only,567,567,False,,,,NO_VERDICT,folded domain between cut and site,,
+aggrecan_human,392,968,predicted_only,576,576,False,,,,NO_VERDICT,folded domain between cut and site,,
+aggrecan_human,392,974,predicted_only,582,582,False,,,,NO_VERDICT,folded domain between cut and site,,
+aggrecan_human,392,978,predicted_only,586,586,False,,,,NO_VERDICT,folded domain between cut and site,,
+aggrecan_human,392,993,predicted_only,601,601,False,,,,NO_VERDICT,folded domain between cut and site,,
+aggrecan_human,392,997,predicted_only,605,605,False,,,,NO_VERDICT,folded domain between cut and site,,
+aggrecan_human,392,1012,predicted_only,620,620,False,,,,NO_VERDICT,folded domain between cut and site,,
+aggrecan_human,392,1016,predicted_only,624,624,False,,,,NO_VERDICT,folded domain between cut and site,,
+aggrecan_human,392,1031,predicted_only,639,639,False,,,,NO_VERDICT,folded domain between cut and site,,
+aggrecan_human,392,1035,predicted_only,643,643,False,,,,NO_VERDICT,folded domain between cut and site,,
+aggrecan_human,392,1050,predicted_only,658,658,False,,,,NO_VERDICT,folded domain between cut and site,,
+aggrecan_human,392,1054,predicted_only,662,662,False,,,,NO_VERDICT,folded domain between cut and site,,
+aggrecan_human,392,1069,predicted_only,677,677,False,,,,NO_VERDICT,folded domain between cut and site,,
+aggrecan_human,392,1073,predicted_only,681,681,False,,,,NO_VERDICT,folded domain between cut and site,,
+aggrecan_human,392,1088,predicted_only,696,696,False,,,,NO_VERDICT,folded domain between cut and site,,
+aggrecan_human,392,1092,predicted_only,700,700,False,,,,NO_VERDICT,folded domain between cut and site,,
+aggrecan_human,392,1107,predicted_only,715,715,False,,,,NO_VERDICT,folded domain between cut and site,,
+aggrecan_human,392,1111,predicted_only,719,719,False,,,,NO_VERDICT,folded domain between cut and site,,
+aggrecan_human,392,1126,predicted_only,734,734,False,,,,NO_VERDICT,folded domain between cut and site,,
+aggrecan_human,392,1130,predicted_only,738,738,False,,,,NO_VERDICT,folded domain between cut and site,,
+aggrecan_human,392,1145,predicted_only,753,753,False,,,,NO_VERDICT,folded domain between cut and site,,
+aggrecan_human,392,1149,predicted_only,757,757,False,,,,NO_VERDICT,folded domain between cut and site,,
+aggrecan_human,392,1164,predicted_only,772,772,False,,,,NO_VERDICT,folded domain between cut and site,,
+aggrecan_human,392,1168,predicted_only,776,776,False,,,,NO_VERDICT,folded domain between cut and site,,
+aggrecan_human,392,1183,predicted_only,791,791,False,,,,NO_VERDICT,folded domain between cut and site,,
+aggrecan_human,392,1187,predicted_only,795,795,False,,,,NO_VERDICT,folded domain between cut and site,,
+aggrecan_human,392,1202,predicted_only,810,810,False,,,,NO_VERDICT,folded domain between cut and site,,
+aggrecan_human,392,1206,predicted_only,814,814,False,,,,NO_VERDICT,folded domain between cut and site,,
+aggrecan_human,392,1221,predicted_only,829,829,False,,,,NO_VERDICT,folded domain between cut and site,,
+aggrecan_human,392,1225,predicted_only,833,833,False,,,,NO_VERDICT,folded domain between cut and site,,
+aggrecan_human,392,1240,predicted_only,848,848,False,,,,NO_VERDICT,folded domain between cut and site,,
+aggrecan_human,392,1244,predicted_only,852,852,False,,,,NO_VERDICT,folded domain between cut and site,,
+aggrecan_human,392,1259,predicted_only,867,867,False,,,,NO_VERDICT,folded domain between cut and site,,
+aggrecan_human,392,1263,predicted_only,871,871,False,,,,NO_VERDICT,folded domain between cut and site,,
+aggrecan_human,392,1278,predicted_only,886,886,False,,,,NO_VERDICT,folded domain between cut and site,,
+aggrecan_human,392,1282,predicted_only,890,890,False,,,,NO_VERDICT,folded domain between cut and site,,
+aggrecan_human,392,1297,predicted_only,905,905,False,,,,NO_VERDICT,folded domain between cut and site,,
+aggrecan_human,392,1301,predicted_only,909,909,False,,,,NO_VERDICT,folded domain between cut and site,,
+aggrecan_human,392,1316,predicted_only,924,924,False,,,,NO_VERDICT,folded domain between cut and site,,
+aggrecan_human,392,1320,predicted_only,928,928,False,,,,NO_VERDICT,folded domain between cut and site,,
+aggrecan_human,392,1335,predicted_only,943,943,False,,,,NO_VERDICT,folded domain between cut and site,,
+aggrecan_human,392,1339,predicted_only,947,947,False,,,,NO_VERDICT,folded domain between cut and site,,
+aggrecan_human,392,1354,predicted_only,962,962,False,,,,NO_VERDICT,folded domain between cut and site,,
+aggrecan_human,392,1358,predicted_only,966,966,False,,,,NO_VERDICT,folded domain between cut and site,,
+aggrecan_human,392,1373,predicted_only,981,981,False,,,,NO_VERDICT,folded domain between cut and site,,
+aggrecan_human,392,1377,predicted_only,985,985,False,,,,NO_VERDICT,folded domain between cut and site,,
+aggrecan_human,392,1392,predicted_only,1000,1000,False,,,,NO_VERDICT,folded domain between cut and site,,
+aggrecan_human,392,1396,predicted_only,1004,1004,False,,,,NO_VERDICT,folded domain between cut and site,,
+aggrecan_human,392,1411,predicted_only,1019,1019,False,,,,NO_VERDICT,folded domain between cut and site,,
+aggrecan_human,392,1415,predicted_only,1023,1023,False,,,,NO_VERDICT,folded domain between cut and site,,
+aggrecan_human,392,1430,predicted_only,1038,1038,False,,,,NO_VERDICT,folded domain between cut and site,,
+aggrecan_human,392,1434,predicted_only,1042,1042,False,,,,NO_VERDICT,folded domain between cut and site,,
+aggrecan_human,392,1449,predicted_only,1057,1057,False,,,,NO_VERDICT,folded domain between cut and site,,
+aggrecan_human,392,1453,predicted_only,1061,1061,False,,,,NO_VERDICT,folded domain between cut and site,,
+aggrecan_human,392,1472,predicted_only,1080,1080,False,,,,NO_VERDICT,folded domain between cut and site,,
+aggrecan_human,392,1482,predicted_only,1090,1090,False,,,,NO_VERDICT,folded domain between cut and site,,
+aggrecan_human,392,1488,predicted_only,1096,1096,False,,,,NO_VERDICT,folded domain between cut and site,,
+aggrecan_human,392,1492,predicted_only,1100,1100,False,,,,NO_VERDICT,folded domain between cut and site,,
+aggrecan_human,392,1501,predicted_only,1109,1109,False,,,,NO_VERDICT,folded domain between cut and site,,
+aggrecan_human,392,1511,predicted_only,1119,1119,False,,,,NO_VERDICT,folded domain between cut and site,,
+aggrecan_human,392,1520,predicted_only,1128,1128,False,,,,NO_VERDICT,folded domain between cut and site,,
+aggrecan_human,392,1530,curated+predicted,1138,1138,False,,,,NO_VERDICT,folded domain between cut and site,,
+aggrecan_human,392,1540,predicted_only,1148,1148,False,,,,NO_VERDICT,folded domain between cut and site,,
+aggrecan_human,392,1550,predicted_only,1158,1158,False,,,,NO_VERDICT,folded domain between cut and site,,
+aggrecan_human,392,1567,curated+predicted,1175,1175,False,,,,NO_VERDICT,folded domain between cut and site,,
+aggrecan_human,392,1571,predicted_only,1179,1179,False,,,,NO_VERDICT,folded domain between cut and site,,
+aggrecan_human,392,1581,curated+predicted,1189,1189,False,,,,NO_VERDICT,folded domain between cut and site,,
+aggrecan_human,392,1587,curated+predicted,1195,1195,False,,,,NO_VERDICT,folded domain between cut and site,,
+aggrecan_human,392,1591,curated+predicted,1199,1199,False,,,,NO_VERDICT,folded domain between cut and site,,
+aggrecan_human,392,1599,predicted_only,1207,1207,False,,,,NO_VERDICT,folded domain between cut and site,,
+aggrecan_human,392,1601,curated+predicted,1209,1209,False,,,,NO_VERDICT,folded domain between cut and site,,
+aggrecan_human,392,1627,predicted_only,1235,1235,False,,,,NO_VERDICT,folded domain between cut and site,,
+aggrecan_human,392,1634,predicted_only,1242,1242,False,,,,NO_VERDICT,folded domain between cut and site,,
+aggrecan_human,392,1693,predicted_only,1301,1301,False,,,,NO_VERDICT,folded domain between cut and site,,
+aggrecan_human,392,1703,curated+predicted,1311,1311,False,,,,NO_VERDICT,folded domain between cut and site,,
+aggrecan_human,392,1720,predicted_only,1328,1328,False,,,,NO_VERDICT,folded domain between cut and site,,
+aggrecan_human,392,1722,predicted_only,1330,1330,False,,,,NO_VERDICT,folded domain between cut and site,,
+aggrecan_human,392,1726,predicted_only,1334,1334,False,,,,NO_VERDICT,folded domain between cut and site,,
+aggrecan_human,392,1746,predicted_only,1354,1354,False,,,,NO_VERDICT,folded domain between cut and site,,
+aggrecan_human,392,1750,predicted_only,1358,1358,False,,,,NO_VERDICT,folded domain between cut and site,,
+aggrecan_human,392,1786,predicted_only,1394,1394,False,,,,NO_VERDICT,folded domain between cut and site,,
+aggrecan_human,392,1790,predicted_only,1398,1398,False,,,,NO_VERDICT,folded domain between cut and site,,
+aggrecan_human,392,1827,predicted_only,1435,1435,False,,,,NO_VERDICT,folded domain between cut and site,,
+aggrecan_human,392,1852,predicted_only,1460,1460,False,,,,NO_VERDICT,folded domain between cut and site,,
+aggrecan_human,392,1856,predicted_only,1464,1464,False,,,,NO_VERDICT,folded domain between cut and site,,
+aggrecan_human,392,1860,predicted_only,1468,1468,False,,,,NO_VERDICT,folded domain between cut and site,,
+aggrecan_human,392,1866,predicted_only,1474,1474,False,,,,NO_VERDICT,folded domain between cut and site,,
+aggrecan_human,392,1869,predicted_only,1477,1477,False,,,,NO_VERDICT,folded domain between cut and site,,
+aggrecan_human,392,1879,predicted_only,1487,1487,False,,,,NO_VERDICT,folded domain between cut and site,,
+aggrecan_human,392,1899,predicted_only,1507,1507,False,,,,NO_VERDICT,folded domain between cut and site,,
+aggrecan_human,392,1905,predicted_only,1513,1513,False,,,,NO_VERDICT,folded domain between cut and site,,
+aggrecan_human,392,1959,predicted_only,1567,1567,False,,,,NO_VERDICT,folded domain between cut and site,,
+aggrecan_human,392,1969,predicted_only,1577,1577,False,,,,NO_VERDICT,folded domain between cut and site,,
+aggrecan_human,392,1975,predicted_only,1583,1583,False,,,,NO_VERDICT,folded domain between cut and site,,
+aggrecan_human,392,1979,predicted_only,1587,1587,False,,,,NO_VERDICT,folded domain between cut and site,,
+aggrecan_human,392,1989,predicted_only,1597,1597,False,,,,NO_VERDICT,folded domain between cut and site,,
+aggrecan_human,392,1995,predicted_only,1603,1603,False,,,,NO_VERDICT,folded domain between cut and site,,
+aggrecan_human,392,2029,predicted_only,1637,1637,False,,,,NO_VERDICT,folded domain between cut and site,,
+aggrecan_human,392,2124,predicted_only,1732,1732,False,,,,NO_VERDICT,folded domain between cut and site,,
+aggrecan_human,392,2126,predicted_only,1734,1734,False,,,,NO_VERDICT,folded domain between cut and site,,
+aggrecan_human,392,2168,predicted_only,1776,1776,False,,,,NO_VERDICT,folded domain between cut and site,,
+aggrecan_human,392,2192,predicted_only,1800,1800,False,,,,NO_VERDICT,folded domain between cut and site,,
+aggrecan_human,392,2199,predicted_only,1807,1807,False,,,,NO_VERDICT,folded domain between cut and site,,
+aggrecan_human,392,2203,predicted_only,1811,1811,False,,,,NO_VERDICT,folded domain between cut and site,,
+aggrecan_human,392,2244,predicted_only,1852,1852,False,,,,NO_VERDICT,folded domain between cut and site,,

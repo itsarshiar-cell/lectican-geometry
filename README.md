@@ -67,6 +67,7 @@ src/
   find_sites.py       the attachment-site scan
   isoforms.py         convert residue positions between isoform numberings
   reach.py            polymer reach estimates + sensitivity sweep
+  d_profile.py        every site vs every bond, not just the nearest
   run_all.py          runs everything, writes results/
 tests/                four suites, all offline and deterministic
 results/              generated CSVs; the committed snapshots are
@@ -175,6 +176,27 @@ Versican's `d` should be quoted as a **range of roughly 18-120**, not a
 point. The predicted nearest site is not curated, and curated lists are
 themselves incomplete (GAPS.md G8), so the true value is bounded from
 both sides and known to be neither.
+
+### The evidential base, stated plainly
+
+`src/d_profile.py` evaluates every site against its bond rather than
+only the nearest. Across **193 site/bond pairs**:
+
+| Regime | Pairs |
+| --- | --- |
+| no verdict (folded domain between -- all aggrecan) | 123 |
+| coil (model-dependent) | 67 |
+| **extended (conservative)** | **3** |
+
+All 70 pairs that got a verdict say the chain covers the site. But two of
+the three conservative rows are *uncurated* versican predictions scraping
+over the line at ratio 1.09. **Exactly one row is both conservative and
+experimentally annotated: brevican Ser418, d = 18, 4.0x.**
+
+That is the whole conservative base of this project -- one site. See
+GAPS.md G11, and G5 for the further caveat that even Ser418's residue
+assignment was chosen by a motif preference rather than localised
+experimentally.
 
 ### What versican was for
 
