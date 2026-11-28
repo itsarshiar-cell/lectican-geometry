@@ -1,5 +1,5 @@
-case,separation_residues,n_disaccharides,persistence_nm,contour_per_disaccharide_nm,chain_reach_nm,linker_extended_nm,ratio_vs_extended,covers_site
-n=20,18,20,10.3,0.93,14.35,6.3,2.28,True
-n=44,18,44,10.3,0.93,25.19,6.3,4.0,True
-n=60,18,60,10.3,0.93,30.63,6.3,4.86,True
-worst_corner_of_sourced_ranges,18,20,4.0,0.91,10.67,6.3,1.69,True
+case,separation_residues,n_disaccharides,persistence_nm,contour_per_disaccharide_nm,chain_reach_nm,linker_extended_nm,linker_coil_nm,regime,verdict_strength,ratio_vs_extended,ratio_vs_coil,covers_site,covers_site_vs_extended,covers_site_vs_coil
+n=20,18,20,10.3,0.93,14.35,6.3,2.17,extended,conservative,2.28,6.6,True,True,True
+n=44,18,44,10.3,0.93,25.19,6.3,2.17,extended,conservative,4.0,11.6,True,True,True
+n=60,18,60,10.3,0.93,30.63,6.3,2.17,extended,conservative,4.86,14.1,True,True,True
+worst_corner_of_sourced_ranges,18,20,4.0,0.91,10.67,6.3,2.17,extended,conservative,1.69,4.91,True,True,True

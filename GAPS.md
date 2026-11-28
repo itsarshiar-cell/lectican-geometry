@@ -207,9 +207,25 @@ clears comfortably:
 than after.** Had the Kohn-based formula still been in place, the one
 number versican actually depends on would have been the broken one.
 
-**The open part.** `run_all.py` still reports `covers_site` from the
-extended comparison alone, which is now misleading for versican. It
-should defer to the coil figure past the crossover, or refuse to report
-a verdict and say which regime it is in. Until then, read
-`reach.extended_bound_is_informative()` before quoting any versican
-`covers_site` value.
+**FIXED 2026-11-28.** `shielding_verdict()` now reports a `regime`
+("extended" or "coil"), picks the appropriate comparison for
+`covers_site`, and carries `verdict_strength` plus both raw comparisons
+(`covers_site_vs_extended`, `covers_site_vs_coil`) so nothing is hidden
+by the choice. `run_all.py` prints the regime per row and states what
+the verdict rests on.
+
+**The part that remains open is interpretive, not computational.** A
+coil-regime verdict is weaker IN KIND than an extended-regime one:
+
+| Target | d | Regime | What the verdict depends on |
+| --- | --- | --- | --- |
+| Brevican | 18 | extended | almost nothing -- clears a straight linker, so clears every conformation |
+| Versican V1 / V0 | 66 | **mixed** | conservative at n=44/60, model-dependent at n=20 |
+| Versican V2 | 161 | **coil** | the WLC model and the 0.4 nm peptide persistence length |
+
+So brevican and versican results must not be quoted as carrying equal
+evidential weight. Versican's "yes" is a statement about a model;
+brevican's is close to a statement about arithmetic. Any write-up
+comparing the two substrates has to say so -- that asymmetry is
+currently recorded only here and in the runner's output, not in the
+README's result table.

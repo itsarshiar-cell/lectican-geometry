@@ -159,23 +159,60 @@ def extended_bound_is_informative(separation_residues, n_disaccharides):
 def shielding_verdict(separation_residues, n_disaccharides):
     """Can a chain anchored `separation_residues` away cover the site?
 
-    Compares chain reach against the HARDEST case for the hypothesis --
-    a fully extended peptide linker. Returns a dict, not a bare yes/no,
-    because the ratio is the interesting part.
+    TWO REGIMES, AND THE VERDICT MEANS DIFFERENT THINGS IN EACH
+    -----------------------------------------------------------
+    The preferred comparison is against a FULLY EXTENDED linker, because
+    that is the hardest case for the hypothesis: any real conformation is
+    shorter, so clearing the extended length clears every arrangement of
+    the backbone. A verdict reached that way is conservative and depends
+    on almost nothing.
+
+    That logic only holds while the extended linker is SHORTER than the
+    chain's reach. Past the crossover (~30 residues at the pessimistic
+    corner, ~72 at the central estimate) the extended linker exceeds the
+    chain, and comparing against it would report "no" for a long linker
+    that is simply never straight -- an arithmetic artifact, not biology.
+
+    So past the crossover the verdict switches to the COIL estimate, and
+    `regime` says which comparison was used. A coil-regime verdict is
+    weaker IN KIND, not merely in margin: it depends on the worm-like
+    chain model and the 0.4 nm peptide persistence length, where an
+    extended-regime verdict does not.
+
+    Brevican (d = 18) is extended-regime. Versican (d = 66 and 161) is
+    coil-regime. Quoting them as if they carried the same evidential
+    weight would be wrong, which is what this split exists to prevent.
     """
     chain = cs_chain_reach(n_disaccharides)
     extended = peptide_extended_reach(separation_residues)
     coil = peptide_coil_reach(separation_residues)
+    extended_usable = extended < chain
+
+    if extended_usable:
+        regime = "extended"
+        covers = chain > extended
+        strength = "conservative"
+    else:
+        regime = "coil"
+        covers = chain > coil
+        strength = "model-dependent"
+
     return {
         "separation_residues": separation_residues,
         "chain_reach_nm": chain,
         "linker_extended_nm": extended,
         "linker_coil_nm": coil,
         "ratio_vs_extended": chain / extended if extended else float("inf"),
-        "covers_site": chain > extended,
-        # False means the extended bound has stopped being informative at
-        # this separation and the coil figure is the one to read.
-        "extended_bound_usable": extended < chain,
+        "ratio_vs_coil": chain / coil if coil else float("inf"),
+        # Which comparison the verdict below actually used.
+        "regime": regime,
+        "verdict_strength": strength,
+        "extended_bound_usable": extended_usable,
+        # Regime-appropriate. Read `regime` before quoting this.
+        "covers_site": covers,
+        # Both raw comparisons, so nothing is hidden by the choice above.
+        "covers_site_vs_extended": chain > extended,
+        "covers_site_vs_coil": chain > coil,
     }
 
 

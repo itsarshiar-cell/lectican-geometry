@@ -67,14 +67,36 @@ def analyse(key, spec):
               f"({best['motif']}), offset {offset:+d}")
         d = abs(offset)
         print(f"\nseparation d = {d} residues")
-        print(f"{'chain (disacch)':>17}{'chain nm':>10}{'linker ext nm':>15}"
-              f"{'ratio':>8}{'covers?':>9}")
+        print(f"  linker fully extended:    {reach.peptide_extended_reach(d):.1f} nm")
+        print(f"  linker as worm-like coil: {reach.peptide_coil_reach(d):.1f} nm")
+        print(f"{'chain (disacch)':>17}{'chain nm':>10}{'regime':>10}"
+              f"{'vs linker':>11}{'ratio':>8}{'covers?':>9}")
+        regimes = set()
         for n in CHAIN_SIZES:
             v = shielding_verdict(d, n)
-            print(f"{n:>17}{v['chain_reach_nm']:>10.1f}"
-                  f"{v['linker_extended_nm']:>15.1f}"
-                  f"{v['ratio_vs_extended']:>8.1f}"
+            regimes.add(v["regime"])
+            extended = v["regime"] == "extended"
+            vs = v["linker_extended_nm"] if extended else v["linker_coil_nm"]
+            ratio = v["ratio_vs_extended"] if extended else v["ratio_vs_coil"]
+            print(f"{n:>17}{v['chain_reach_nm']:>10.1f}{v['regime']:>10}"
+                  f"{vs:>11.1f}{ratio:>8.1f}"
                   f"{'yes' if v['covers_site'] else 'no':>9}")
+
+        # State plainly what the verdict rests on. A coil-regime verdict is
+        # weaker in kind than an extended-regime one, not just in margin.
+        if regimes == {"extended"}:
+            print("\n  verdict basis: CONSERVATIVE -- the chain clears a fully")
+            print("  extended linker, so it clears every backbone arrangement.")
+        elif regimes == {"coil"}:
+            print("\n  verdict basis: MODEL-DEPENDENT -- d is past the crossover, so")
+            print("  a fully extended linker exceeds the chain's reach and is no")
+            print("  longer an informative bound (a linker this long is never")
+            print("  straight). The verdict uses the worm-like coil estimate and")
+            print("  depends on the 0.4 nm peptide persistence length. GAPS.md G6.")
+        else:
+            print("\n  verdict basis: MIXED across chain sizes -- conservative for the")
+            print("  larger chains, model-dependent for the smaller. Read the regime")
+            print("  column per row. GAPS.md G6.")
 
     out = os.path.join(ROOT, "results", f"{key}_sites.csv")
     _write_csv(out, rows)
@@ -105,11 +127,19 @@ def _write_reach_csv(key, d):
             "contour_per_disaccharide_nm": reach.CS_CONTOUR_PER_DISACCHARIDE_NM,
             "chain_reach_nm": round(v["chain_reach_nm"], 2),
             "linker_extended_nm": round(v["linker_extended_nm"], 2),
+            "linker_coil_nm": round(v["linker_coil_nm"], 2),
+            "regime": v["regime"],
+            "verdict_strength": v["verdict_strength"],
             "ratio_vs_extended": round(v["ratio_vs_extended"], 2),
+            "ratio_vs_coil": round(v["ratio_vs_coil"], 2),
             "covers_site": v["covers_site"],
+            "covers_site_vs_extended": v["covers_site_vs_extended"],
+            "covers_site_vs_coil": v["covers_site_vs_coil"],
         })
 
     worst = reach.sensitivity_sweep(d, n_disaccharides_range=CHAIN_SIZES)
+    _coil = reach.peptide_coil_reach(d)
+    _ext_ok = worst["linker_extended_nm"] < worst["chain_reach_nm"]
     reach_rows.append({
         "case": "worst_corner_of_sourced_ranges",
         "separation_residues": d,
@@ -118,8 +148,15 @@ def _write_reach_csv(key, d):
         "contour_per_disaccharide_nm": worst["contour_per_disaccharide_nm"],
         "chain_reach_nm": round(worst["chain_reach_nm"], 2),
         "linker_extended_nm": round(worst["linker_extended_nm"], 2),
+        "linker_coil_nm": round(_coil, 2),
+        "regime": "extended" if _ext_ok else "coil",
+        "verdict_strength": "conservative" if _ext_ok else "model-dependent",
         "ratio_vs_extended": round(worst["ratio_vs_extended"], 2),
-        "covers_site": worst["covers_site"],
+        "ratio_vs_coil": round(worst["chain_reach_nm"] / _coil, 2),
+        "covers_site": (worst["covers_site"] if _ext_ok
+                        else worst["chain_reach_nm"] > _coil),
+        "covers_site_vs_extended": worst["covers_site"],
+        "covers_site_vs_coil": worst["chain_reach_nm"] > _coil,
     })
 
     out = os.path.join(ROOT, "results", f"{key}_reach.csv")
