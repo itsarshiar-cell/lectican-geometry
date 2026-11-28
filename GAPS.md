@@ -138,11 +138,77 @@ explicitly noting site-assignment ambiguity for another protein (LAMC2
 S803 vs S805). So Ser2247 may be genuinely exotic or may be a
 localisation artifact.
 
-**A separate discrepancy worth recording.** UniProt cites this paper as
-the sole evidence for versican **Ser659**, which lies in GAG-alpha
-(348-1335). The paper states its versican sites were "all of them
-exclusively derived from the GAG-beta domain". Those cannot both be
-right. Supplemental File 1 would settle it.
+### Supplemental File 1 retrieved and decoded (2026-11-28)
+
+Supplemental File 1 was obtained and parsed directly (xlsx is a zip of
+XML; no dependencies needed). Sheet 1 holds 546 rows of glycopeptide
+identifications, 108 of them versican, with columns for accession,
+`start res`, `end res`, `peptide`, and a Mascot-style `mod positions`
+string carrying one character per residue.
+
+Decoding that string gives the modified residue per peptide. **The
+decoding independently reproduces 5 of UniProt's 7 versican sites exactly
+-- 659, 1548, 1935, 1959, 2254 -- so it is sound.** The two it does not
+reproduce are the two this entry was about.
+
+**Ser2247 is very probably a UniProt annotation error.**
+
+The relevant peptide is `GMRPTIQESDTELLFSGL`, residues 2239-2256. Its
+modification string places the glycan at peptide position **16**, which
+is protein residue **2254** -- and peptide position 9, which is Ser2247,
+is explicitly **unmodified**:
+
+    peptide   G  M  R  P  T  I  Q  E  S  D  T  E  L  L  F  S  G  L
+    position  1  2  3  4  5  6  7  8  9 10 11 12 13 14 15 16 17 18
+    protein                        2247                    2254
+    modified  0  0  0  0  0  0  0  0  0  0  0  0  0  0  0  3  0  0
+                                    ^^^^                    ^^^^
+                                 UniProt says             paper says
+
+Ser2254 is `F`-**S**-`G` -- fully motif-compliant. UniProt cites **only
+this paper** as evidence for Ser2247, and this paper's own data does not
+support it. Ser1631 is a smaller discrepancy (the paper's data gives
+1633) but UniProt also cites PubMed 36213313 for it, so that one may come
+from the other source.
+
+**So the specific example this entry was built on was wrong.** Ser2247,
+the site presented as a curated CS attachment point lacking an adjacent
+glycine, appears not to be a site at all.
+
+### But the conclusion survives, on better evidence
+
+The paper's data contains **other** sites that are genuinely
+non-canonical and that UniProt did not curate:
+
+| Site | Context | Ser-Gly? | Ser + small? |
+| --- | --- | --- | --- |
+| 1557 | `E`-S-`Q` | no | **no** |
+| 2723 | `S`-S-`T` | no | yes |
+| 2726 | `L`-S-`D` | no | **no** |
+| 2767 | `S`-S-`G` | yes | yes |
+
+Together with **neurocan Ser381** (`L`-S-`A`, a different protein from a
+different paper), the motif is **not necessary** -- and now on three
+independent examples rather than one mistaken one.
+
+Caveat in the other direction: UniProt's curators chose not to annotate
+1557, 2723 and 2726, possibly for good reason. This decoding is primary
+data read by a third party, not curation, and should not be treated as
+outranking UniProt's judgement. What it does establish firmly is the
+narrow claim about Ser2247, where UniProt's sole cited source
+disagrees with the annotation.
+
+**Also resolved: the Ser659 question.** The paper's data *does* contain
+Ser659 -- peptide `TEIELFPYSGDK`, residues 651-662 -- and 659 lies in
+GAG-alpha (348-1335). So UniProt transcribed it correctly, and the
+**paper's own prose is wrong** where it says its versican sites were "all
+of them exclusively derived from the GAG-beta domain". Annotation right,
+text loose.
+
+**Action taken.** `targets.py` is NOT being changed to drop Ser2247. The
+curated lists in this repository mirror UniProt, and silently diverging
+from the source of record would be worse than carrying a flagged
+discrepancy. The flag lives here.
 
 **Evidence per site**, read from the flat file:
 
@@ -426,3 +492,50 @@ verifying one would make aggrecan the maximally-glycanated test case
 curated sites, but calls **125** at acidic >= 2 -- the worst precision of
 any target so far, consistent with G3's pattern of precision degrading
 as protein size grows.
+
+---
+
+## G8 -- Curated site lists are incomplete, so "precision" is unmeasurable
+
+Split out of G3, because it affects more than one entry.
+
+| Protein | CS chains reported in the literature | UniProt curated sites |
+| --- | --- | --- |
+| Brevican | 1-3 | 1 |
+| Versican V1 | ~15-23 | 7 |
+| **Aggrecan** | **~100** | **7** |
+
+Aggrecan's curated list is short by more than an order of magnitude.
+Decoding one paper's supplemental data (see G2) immediately turned up
+four versican sites UniProt has not annotated, which is direct evidence
+that the gap is annotation coverage rather than biology.
+
+**Consequences.**
+
+- **Precision cannot be computed** against curated lists, and any
+  "over-calling rate" measured that way is an artifact. G3 previously
+  made exactly that error.
+- **"Nearest curated site" is an upper bound on d**, not the true
+  nearest. An unannotated site could be closer. So `d` is bounded from
+  both sides -- the predicted nearest is optimistic, the curated nearest
+  is pessimistic -- and the honest form is a range.
+- **Recall is still measurable**, because curated sites are real.
+
+**How chain counts were known without site maps.** Worth stating because
+it explains the asymmetry. Total chain number comes from **bulk
+stoichiometry**: measure the proteoglycan's mass against its core
+protein's mass, or quantify uronic acid colorimetrically, or digest
+exhaustively with chondroitinase and count released disaccharides per
+mole of protein, or read the SDS-PAGE mobility shift before and after
+digestion. All of those give *how much sugar per molecule* without
+identifying a single serine. Site mapping needs glycopeptide
+MS/MS, which is far harder -- hence decades of reliable chain counts
+alongside sparse site lists.
+
+Note this also bears on G4: bulk methods give average chains per
+molecule, which is related to but not the same as per-site occupancy.
+
+**What would close it.** Mining the published glycoproteomics datasets
+systematically rather than one paper at a time. The G2 exercise shows
+the data exists and is machine-readable; nobody has aggregated it into a
+per-lectican site list.
