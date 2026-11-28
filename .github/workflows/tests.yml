@@ -11,12 +11,17 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        python-version: ["3.9", "3.11", "3.13"]
+        # 3.9 was here and broke every run from the first commit onwards:
+        # ubuntu-latest moved to Ubuntu 26.04, and actions/python-versions
+        # has no 3.9 build for 26.04 (builds stop at 24.04). Python 3.9 has
+        # been EOL since October 2025, so the fix is to drop it rather than
+        # pin an older runner. All four below have 26.04 builds.
+        python-version: ["3.11", "3.12", "3.13", "3.14"]
 
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
 
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v6
         with:
           python-version: ${{ matrix.python-version }}
 

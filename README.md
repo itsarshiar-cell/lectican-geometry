@@ -43,7 +43,9 @@ with it.
 
 ## Running it
 
-Needs Python 3 and nothing else.
+Needs Python 3 and nothing else. CI covers 3.11 through 3.14; the
+code uses no version-specific syntax, but 3.9 and 3.10 are no longer
+tested because the GitHub runner image stopped shipping them.
 
 ```
 python3 tests/test_known_sites.py          # reproduces Yamada et al., including the over-call
