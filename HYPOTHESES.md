@@ -140,6 +140,14 @@ as an input would be a real change in kind, not a small extension, and
 the README's description of the work would have to change with it. Worth
 doing only deliberately.
 
+**And the number does not currently exist.** Checked 2026-11-28: there
+is no full-length ADAMTS-4 structure. The available one (PDB 3b2z)
+covers the catalytic and disintegrin domains only, and the arrangement
+of the ancillary domains relative to the catalytic site is unreported.
+So this route is blocked on missing data rather than on the scope
+decision -- **see GAPS.md G9**, which records what would unblock it and
+why the README rewrite was deferred.
+
 ### Can the substrates in hand test it?
 
 Partly, and the limitation matters. The scan has produced a natural

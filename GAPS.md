@@ -539,3 +539,70 @@ molecule, which is related to but not the same as per-site occupancy.
 systematically rather than one paper at a time. The G2 exercise shows
 the data exists and is machine-readable; nobody has aggregated it into a
 per-lectican site list.
+
+---
+
+## G9 -- No full-length ADAMTS-4 structure, so the H2 window model cannot be parameterised
+
+**Status: blocked on missing data, not rejected. Checked 2026-11-28.**
+
+HYPOTHESES.md H2 records a way to make chain-assisted cleavage
+computationally distinguishable from steric shielding: H1 (blocking)
+predicts a **monotonic** relationship with separation `d`, while H2
+(docking) predicts a **window** -- an optimum at intermediate `d`,
+because the protease must place its catalytic site on the scissile bond
+*while* its ancillary domain grips a chain. Too near and the chain
+cannot span to the ancillary domain; too far and it cannot reach at all.
+
+That model needs exactly **one number: the distance between ADAMTS-4's
+catalytic site and its ancillary (cysteine-rich/spacer) domain.** With
+it, the window's bounds follow from the worm-like chain machinery already
+in `reach.py`.
+
+**The number does not exist in the literature.**
+
+| | |
+| --- | --- |
+| Best available structure | **PDB 3b2z**, Mosyak et al. 2008, Protein Science |
+| What it covers | **catalytic + disintegrin-like domains only** (catalytic domain residues 214-428) |
+| What is missing | the cysteine-rich and spacer domains -- the ancillary region the model needs |
+| Also unresolved | a thrombospondin-like segment (residues 557-628) had **no supporting electron density**, presumably disordered |
+| Inter-domain distance reported? | **No.** One source states explicitly that having only catalytic+disintegrin makes it hard to infer how the remaining domains are arranged relative to the catalytic domain |
+
+https://onlinelibrary.wiley.com/doi/10.1110/ps.073287008
+https://www.ebi.ac.uk/pdbe/entry/pdb/3b2z/index
+
+**Why this gap is worth keeping open rather than dropping.** There is
+independent functional evidence that the ancillary region really does
+participate in substrate engagement, which is what H2 requires: removing
+the cysteine-rich/spacer domain reduces ADAMTS-4's activity against
+aggrecan **while leaving its proteolytic activity intact**
+(https://pmc.ncbi.nlm.nih.gov/articles/PMC2517500/). So the mechanism H2
+proposes is plausible on biochemical grounds; only its geometry is
+unmeasurable at present.
+
+**What would close it.**
+
+- A full-length ADAMTS-4 structure (cryo-EM, or a crystal form including
+  the ancillary domains).
+- A predicted full-length model, with the usual caveat that a predicted
+  inter-domain distance in a flexible multidomain protein is weak
+  evidence -- the domains may not have one fixed arrangement at all,
+  which would itself be an answer.
+- Crosslinking mass spectrometry distance constraints between the
+  catalytic and spacer domains.
+- Small-angle scattering on full-length enzyme, giving an overall
+  dimension even without atomic detail.
+
+**The scope decision this implies, recorded so it is made deliberately.**
+Using enzyme dimensions would make this repository's README false where
+it says the work contains no three-dimensional coordinates and does no
+structural modelling. That rewrite was considered and **deferred**, on
+the grounds that changing the project's self-description to enable a
+model that cannot currently be parameterised buys nothing. Revisit if
+any of the four items above appears.
+
+Note that the same structural data would also help **G7**: aggrecan's
+folded G2 domain could be modelled as a rigid spacer of known length
+between two flexible segments, instead of forcing a refusal to produce
+any verdict. So one input unblocks two entries.
