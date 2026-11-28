@@ -230,27 +230,47 @@ robust either way, but it is now a single number.
 
     FT   CARBOHYD        418
     FT                   /note="O-linked (Xyl...) (chondroitin sulfate) serine"
-    FT                   /evidence="ECO:0000269|PubMed:37453717"
+    FT                   /evidence="ECO:0000269|PubMed:25326458,
+    FT                   ECO:0000269|PubMed:37453717"
 
 Three things to read off that record. It specifies **Xyl**, the xylose
 that initiates a GAG chain -- not the GalNAc-type O-glycosylation that
 the earlier objection in this section correctly warned about. It names
 **chondroitin sulfate** explicitly. And `ECO:0000269` is the experimental
-evidence code: this is an experimental assertion from a specific paper
-(PubMed 37453717), not a sequence-similarity prediction.
+evidence code, cited to **two independent papers** (PubMed 25326458 and
+37453717), not a sequence-similarity prediction.
 
 The earlier concern in this section was methodologically right -- an
 unqualified "O-glycosylation" annotation really is not evidence of GAG
 attachment -- but it was reading a weaker annotation than the one that
-now exists. Rat P55068 Ser413 carries the same `O-linked (Xyl...)
-(chondroitin sulfate)` annotation; bovine Q28062 Ser418 carries it by
-similarity to the human entry (`ECO:0000250`).
+now exists.
 
-Note separately that UniProt also annotates Ser418 as a **phosphoserine**
-(`MOD_RES 418`) in human, rat and bovine. The same residue is reported as
-both phosphorylated and xylosylated, which cannot both be true on one
-molecule at one time -- another reason occupancy (section 8) is the real
-cap on effect size.
+### Which species the evidence is actually in
+
+An earlier version of this section implied rat Ser413 carried independent
+experimental evidence for CS attachment. **It does not.** The evidence
+codes, read from the flat files:
+
+| Annotation | Human Q96GW7 | Rat P55068 | Bovine Q28062 |
+| --- | --- | --- | --- |
+| CS attachment (`CARBOHYD`) | **ECO:0000269** -- experimental, 2 papers | ECO:0000250 -- by similarity to human | ECO:0000250 -- by similarity to human |
+| Phosphoserine (`MOD_RES`) | ECO:0000250 -- by similarity to rat | **ECO:0007744** -- high-throughput MS, PubMed 22673903 | by similarity |
+
+So the CS attachment site is experimentally supported **in human only**,
+and propagated to rat and bovine by homology. The phosphorylation is
+experimentally supported **in rat only** (and by a large-scale
+phosphoproteomics screen, a class of data with known per-site
+false-positive rates), propagated to human by homology.
+
+**Consequence for the "competing modification" idea.** Ser418 has one
+hydroxyl, so a phosphate and a xylose cannot occupy it simultaneously on
+the same molecule -- that part is simple chemistry. But the two
+modifications have **never been experimentally observed in the same
+species**, let alone the same sample. Any claim that phosphorylation
+regulates CS occupancy at this residue is therefore a cross-species
+inference stacked on a high-throughput screen, and should be labelled
+speculation, not a finding. It remains a reason to doubt that occupancy
+is 100%, which is all section 8 needs from it.
 
 **What was actually verified, and what was not.** The annotation and its
 evidence code were read directly from the UniProt flat file
