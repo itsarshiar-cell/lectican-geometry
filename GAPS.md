@@ -84,10 +84,33 @@ unmatched. That direction of error is **not** conservative for the
 shielding hypothesis in general, and must be stated whenever `d` is
 quoted.
 
-**What closes it.** Either a motif-independent scoring approach (see
-G3), or an explicit statement of the recall limit measured against
-curated sites, every time `d` is reported. The second is cheap and
-should happen now.
+**How strong is the annotation?** All seven versican CS sites carry
+`ECO:0000269` (experimental). Evidence per site, read from the flat
+file:
+
+| Site | Papers |
+| --- | --- |
+| 659 | 32337544 |
+| 1548 | 25326458, 32337544, 36213313 |
+| 1631 | 32337544, 36213313 |
+| 1935 | 36213313 |
+| 1959 | 32337544, 36213313 |
+| **2247** | **32337544 only** |
+| 2254 | 36213313 |
+
+So this gap rests on **one experimental paper**, PubMed 32337544, which
+has not been read -- same class of caveat as G5. Two readings are open:
+the motif really is not necessary, or that single annotation is wrong.
+Both are worth knowing, and only reading the paper distinguishes them.
+Note the motif rule is independently known to be **insufficient** (31
+candidates called for 7 curated sites on V0), which does not depend on
+Ser2247 at all.
+
+**What closes it.** Read PubMed 32337544 to confirm Ser2247. Then either
+a motif-independent scoring approach (see G3), or an explicit statement
+of the recall limit measured against curated sites, every time `d` is
+reported. The last is cheap and is now done -- `run_all.py` prints
+recovered and missed curated sites per target.
 
 ---
 
