@@ -61,11 +61,41 @@ def analyse(key, spec):
         rows.append({**c, "offset_from_cleavage": offset,
                      "strong": c in strong})
 
+    curated = spec.get("curated_cs_sites")
+    if curated is not None:
+        print(f"\n{len(curated)} UniProt-curated CS attachment site(s): {curated}")
+        called = {c["pos"] for c in strong_candidates(cands, 2)}
+        found = [a for a in curated if a in called]
+        missed = [a for a in curated if a not in called]
+        if curated:
+            print(f"  recovered by the scan: {len(found)}/{len(curated)} {found}")
+            if missed:
+                print(f"  MISSED by the scan: {missed}  (see GAPS.md G2/G3)")
+
     if cut:
         best, offset = nearest_to(strong_candidates(cands, 2), cut[0])
         print(f"\nnearest STRONG candidate: Ser{best['pos']} "
               f"({best['motif']}), offset {offset:+d}")
         d = abs(offset)
+
+        # Report d a second way, against experimentally-backed sites only.
+        # The predicted nearest site can be closer than the nearest curated
+        # one, which shrinks d and makes shielding look MORE likely --
+        # over-calling biases this project toward its own hypothesis.
+        # GAPS.md G3. Quoting both bounds the answer honestly.
+        d_curated = None
+        if curated:
+            nearest_curated = min(curated, key=lambda a: abs(a - cut[0]))
+            d_curated = abs(nearest_curated - cut[0])
+            print(f"nearest CURATED site: Ser{nearest_curated}, "
+                  f"offset {nearest_curated - cut[0]:+d}")
+            if d_curated != d:
+                print(f"  NOTE: predicted d={d} but curated d={d_curated}. "
+                      f"Ser{best['pos']} is "
+                      f"{'' if best['pos'] in curated else 'NOT '}curated.")
+                if d < d_curated:
+                    print("  The predicted site is CLOSER, so the predicted d is")
+                    print("  the optimistic one. Treat d as a range, not a point.")
         print(f"\nseparation d = {d} residues")
         print(f"  linker fully extended:    {reach.peptide_extended_reach(d):.1f} nm")
         print(f"  linker as worm-like coil: {reach.peptide_coil_reach(d):.1f} nm")
@@ -97,6 +127,17 @@ def analyse(key, spec):
             print("\n  verdict basis: MIXED across chain sizes -- conservative for the")
             print("  larger chains, model-dependent for the smaller. Read the regime")
             print("  column per row. GAPS.md G6.")
+
+        # Same comparison at the curated separation, so the conclusion can
+        # be read without relying on an uncurated prediction at all.
+        if d_curated is not None and d_curated != d:
+            print(f"\n  at the CURATED separation d = {d_curated}:")
+            for n in CHAIN_SIZES:
+                vc = shielding_verdict(d_curated, n)
+                ext = vc["regime"] == "extended"
+                ratio = vc["ratio_vs_extended"] if ext else vc["ratio_vs_coil"]
+                print(f"    n={n:<3} {vc['regime']:>8}  ratio {ratio:>5.1f}  "
+                      f"covers: {'yes' if vc['covers_site'] else 'no'}")
 
     out = os.path.join(ROOT, "results", f"{key}_sites.csv")
     _write_csv(out, rows)

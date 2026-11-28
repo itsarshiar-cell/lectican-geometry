@@ -26,6 +26,7 @@ import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, "src"))
+sys.path.insert(0, os.path.join(ROOT, "data"))
 sys.path.insert(0, ROOT)
 
 import reach
@@ -95,6 +96,8 @@ def main():
     if rat_d != 18:
         fails.append(f"rat d = {rat_d}, expected 18 (same as human)")
 
+    fails.extend(curated_check())
+
     if fails:
         print("FAIL")
         for f in fails:
@@ -112,7 +115,58 @@ def main():
         f"n={worst['n_disaccharides']} -> {worst['chain_reach_nm']:.1f} nm "
         f"= {worst['ratio_vs_extended']:.1f}x the extended linker"
     )
+    print("  curated CS sites per isoform match isoforms.py conversions")
+    print("  versican V3 derives ZERO curated sites -- negative control confirmed")
     return 0
+
+
+
+
+# ---------------------------------------------------------------------
+# Curated-site filter (GAPS.md G3). Locks in the conversions and the
+# negative control, both derived through src/isoforms.py rather than by
+# hand.
+# ---------------------------------------------------------------------
+
+CURATED_V0 = [659, 1548, 1631, 1935, 1959, 2247, 2254]
+EXPECTED_CURATED = {
+    "versican_v0_human": [659, 1548, 1631, 1935, 1959, 2247, 2254],
+    "versican_v1_human": [561, 644, 948, 972, 1260, 1267],
+    "versican_v2_human": [659],
+    "versican_v3_human": [],          # the negative control, derived
+    "brevican_human": [418],
+}
+
+
+def curated_check():
+    import isoforms
+    fails = []
+    for key, expected in EXPECTED_CURATED.items():
+        got = TARGETS[key].get("curated_cs_sites")
+        if got != expected:
+            fails.append(f"{key} curated sites {got}, expected {expected}")
+
+    # The versican entries must be the canonical set pushed through the
+    # numbering layer -- not numbers someone typed.
+    for key, iso in (("versican_v0_human", "V0"), ("versican_v1_human", "V1"),
+                     ("versican_v2_human", "V2"), ("versican_v3_human", "V3")):
+        derived = [p for p in
+                   (isoforms.from_canonical("versican_human", iso, a)
+                    for a in CURATED_V0)
+                   if p is not None]
+        if sorted(derived) != sorted(TARGETS[key].get("curated_cs_sites", [])):
+            fails.append(
+                f"{key}: targets.py says "
+                f"{TARGETS[key].get('curated_cs_sites')} but isoforms.py "
+                f"derives {derived} from the canonical set"
+            )
+
+    # V3 carries neither GAG domain, so it must have zero curated sites.
+    # This is the negative control confirming itself from annotation.
+    if TARGETS["versican_v3_human"].get("curated_cs_sites") != []:
+        fails.append("V3 must have zero curated CS sites -- it has no GAG domain")
+
+    return fails
 
 
 if __name__ == "__main__":

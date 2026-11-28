@@ -11,6 +11,13 @@ accession       UniProt accession (isoform suffix where relevant)
 fasta           path under data/sequences, or None if not fetched yet
 cleavage        (P1, P1') 1-based positions of the scissile bond
 central_domain  (start, end) of the GAG-bearing central region, or absent
+curated_cs_sites  positions UniProt annotates as CARBOHYD "O-linked
+                (Xyl...) (chondroitin sulfate) serine", in THIS target's
+                numbering. Experimentally backed sites, independent of
+                find_sites.py. Used to report d a second way -- see
+                GAPS.md G3, which records that the predicted nearest
+                site can be closer than the nearest curated one and so
+                biases toward shielding.
 cleavage_expect two-letter string the code asserts it finds there
 numbering       which paper's enumeration `cleavage` is in
 notes           anything that would otherwise be lost
@@ -29,6 +36,8 @@ TARGETS = {
         # UniProt also annotates 391-641 as "Disordered"; both choices give
         # the same candidate set. See METHODS.md 4.
         "central_domain": (355, 645),
+        # ECO:0000269, PubMed 25326458 and 37453717. See METHODS.md 7.
+        "curated_cs_sites": [418],
         "notes": (
             "Single known ADAMTS-4 site. Rat equivalent is Glu395-Ser396 "
             "(P55068), a constant offset of 5 from human across this region. "
@@ -50,6 +59,10 @@ TARGETS = {
         # by src/isoforms.py, NOT by hand: isoforms.from_canonical(
         # "versican_human", "V1", 1336) == 349 and (..., 3089) == 2102.
         "central_domain": (349, 2102),
+        # UniProt's 7 curated sites in V0 coords [659, 1548, 1631, 1935,
+        # 1959, 2247, 2254], converted by isoforms.from_canonical. V0 659
+        # sits in GAG-alpha and is spliced out of V1.
+        "curated_cs_sites": [561, 644, 948, 972, 1260, 1267],
         "notes": (
             "Glu441-Ala442 in the GAG-beta domain; generates the DPEAAE "
             "neoepitope. THE IMPORTANT ONE: ADAMTS5 is reported to dock onto "
@@ -68,6 +81,8 @@ TARGETS = {
         # Both GAG domains: GAG-alpha 348-1335 + GAG-beta 1336-3089 are
         # contiguous in V0, so the combined span is 348-3089.
         "central_domain": (348, 3089),
+        # UniProt P13611 CARBOHYD, canonical coordinates.
+        "curated_cs_sites": [659, 1548, 1631, 1935, 1959, 2247, 2254],
         "notes": "Same bond as V1's Glu441-Ala442, renumbered for the longer isoform.",
     },
     "versican_v2_human": {
@@ -80,6 +95,8 @@ TARGETS = {
         # GAG-alpha. V2's only deletion starts at 1336, so positions up to
         # 1335 are identical to V0 and need no conversion.
         "central_domain": (348, 1335),
+        # Only V0 659 survives in V2; the other six are in GAG-beta.
+        "curated_cs_sites": [659],
         "notes": (
             "Two reviews disagreed on P1': 'Glu405-Gln406' vs 'E405-A406'. "
             "The sequence settles it -- positions 405/406 read Glu-Gln in "
@@ -94,6 +111,11 @@ TARGETS = {
         "cleavage": None,
         "cleavage_expect": None,
         "numbering": None,
+        # All 7 of versican's curated CS sites lie in the spliced-out
+        # region, so V3 has NONE. Derived, not asserted: UniProt's
+        # annotations and the numbering layer agree that the built-in
+        # negative control really carries no attachment sites.
+        "curated_cs_sites": [],
         "notes": (
             "Carries neither GAG-alpha nor GAG-beta, so it bears no CS chains. "
             "The built-in negative control: whatever the chains do, V3 cannot "
