@@ -30,6 +30,9 @@ jobs:
       - name: Verified-facts test (sequence integrity, d=18, sourced-range sweep)
         run: python tests/test_verified_facts.py
 
+      - name: Isoform numbering test (V1 441 <-> V0 1428, off-by-one guard)
+        run: python tests/test_isoform_numbering.py
+
       - name: Analysis runs clean
         run: python src/run_all.py
 

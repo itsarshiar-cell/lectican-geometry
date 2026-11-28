@@ -174,6 +174,74 @@ including the deliberately pessimistic one. The conclusion therefore does
 not depend on the constants -- which is the only reason it is safe to
 state it while the constants still carry this much uncertainty.
 
+## 5a. The linker coil formula -- FIXED (2026-11-28)
+
+`peptide_coil_reach` used to evaluate Kohn et al.'s radius-of-gyration
+scaling law as `sqrt(6) * 0.1927 * N^0.598`. Two defects:
+
+1. `sqrt(6) * Rg` is the **ideal-chain** conversion. With an
+   excluded-volume exponent (nu = 0.598) the ratio is ~6.3, not 6.
+   Worth a couple of percent.
+2. The real problem: **Kohn's law describes the radius of gyration of an
+   entire denatured protein of N residues.** Applying it to an
+   18-residue *internal* segment of a folded protein extrapolates far
+   below the fitted range and asks for a different quantity -- an
+   internal segment has both ends tethered to the surrounding structure,
+   which constrains it differently from a free chain.
+
+**The fix** removes the Kohn dependence entirely and models the linker as
+a **worm-like chain**, the same model already used for the CS chain, with
+a polypeptide persistence length. One physical model for both polymers,
+no extrapolation.
+
+| Constant | Value | Source |
+| --- | --- | --- |
+| Peptide persistence length | **0.4 nm** (range 0.3-1.0) | see below |
+
+Single-molecule force spectroscopy on cNup153 gives **0.39 +/- 0.14 nm**;
+simulation from backbone dihedral preferences gives ~0.4 nm, with a
+ubiquitin value of 0.39 nm matching AFM measurements
+(https://eprints.whiterose.ac.uk/id/eprint/152139/1/gdpRevised.pdf,
+https://pmc.ncbi.nlm.nih.gov/articles/PMC3000487/). Reported values run
+to ~1.0 nm depending on method and solvent, and titin's PEVK segment
+spans 0.3-2.3 nm, so the range is swept rather than trusted.
+
+Effect at d = 18:
+
+| Estimate | Value |
+| --- | --- |
+| Kohn (deprecated) | 2.66 nm |
+| WLC, lp = 0.4 nm | **2.17 nm** |
+| WLC across lp 0.3-1.0 | 1.90 - 3.26 nm |
+| fully extended | 6.30 nm |
+
+**No published conclusion changes**, because the shielding argument rests
+on the extended case and never used this function. `peptide_coil_reach_kohn`
+is retained, unused, so the comparison above stays reproducible.
+
+### Why it was fixed now rather than later
+
+The extended-linker bound is only a valid worst case while the extended
+linker is *shorter* than the chain's reach. Past that crossover it
+exceeds the chain and `covers_site` reports False -- not because the
+chain cannot reach, but because a long linker is never straight. Beyond
+the crossover the coil estimate is the physically relevant number.
+
+| Chain size | Reach | Crossover |
+| --- | --- | --- |
+| 20 disaccharides | 14.3 nm | d ~ 41 residues |
+| 44 disaccharides | 25.2 nm | d ~ 72 residues |
+| pessimistic corner | 10.7 nm | **d ~ 30 residues** |
+
+Brevican's d = 18 sits below even the pessimistic 30, which is exactly
+why the broken formula never mattered there. Versican's GAG domains span
+2742 residues against brevican's 291, so candidate separations beyond 30
+are likely and the coil path becomes load-bearing. `reach.extended_bound_is_informative()`
+reports whether the extended bound can still be quoted for a given
+separation.
+
+---
+
 ## 6. Numbering conflict -- RESOLVED (2026-11-25)
 
 **It was a precursor-versus-mature numbering artifact. There is no
@@ -307,11 +375,23 @@ no source opened so far reports. Give the magnitude as a range.
 - Glu441-Ala442, GAG-beta domain, V1 enumeration; equals Glu1428-Ala1429
   in V0. Generates the DPEAAE neoepitope. Cleaved by ADAMTS-1 and
   ADAMTS-4: https://www.jbc.org/article/S0021-9258(19)34463-1/fulltext
-- GAG-alpha domain site at residue 405, V2/V0 enumeration. **Sources
-  disagree on the P1' residue**: "Glu405-Gln406" in one review,
+- GAG-alpha domain site at residue 405, V2/V0 enumeration. Sources
+  disagreed on the P1' residue: "Glu405-Gln406" in one review,
   "E405-A406" in another (https://www.ncbi.nlm.nih.gov/pmc/articles/PMC8233476/).
-  `cleavage_expect` is left None for V2 so the code cannot pretend to
-  verify a bond we have not pinned down.
+  **RESOLVED (2026-11-28) by reading the sequence.** Positions 405/406
+  are **Glu-Gln** in both P13611-1 (V0) and P13611-3 (V2):
+
+        V2 405,406 = E Q
+        V0 405,406 = E Q
+
+  So "Glu405-Gln406" is correct and "E405-A406" is inconsistent with the
+  sequence -- there is no alanine at 406 in either enumeration. Note the
+  two enumerations coincide here because V2's only deletion starts at
+  1336, well downstream. `cleavage_expect` can now be set to "EQ".
+
+  This did not need an alignment or a literature search. Two reviews
+  disagreed, and the protein sequence settled it in one lookup -- which
+  is the general lesson of section 6 restated.
 - Isoform composition -- V0: GAG-alpha + GAG-beta; V1: GAG-beta; V2:
   GAG-alpha; V3: neither:
   https://journals.sagepub.com/doi/10.1369/00221554251331271

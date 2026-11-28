@@ -68,13 +68,13 @@ TARGETS = {
         "accession": "P13611-3",
         "fasta": None,
         "cleavage": (405, 406),
-        "cleavage_expect": None,   # DISPUTED -- see notes
-        "numbering": "V2/V0 enumeration",
+        "cleavage_expect": "EQ",   # RESOLVED 2026-11-28, see METHODS.md 9
+        "numbering": "V2/V0 enumeration (they coincide below 1336)",
         "notes": (
-            "Sources disagree on P1': 'Glu405-Gln406' in one review, "
-            "'E405-A406' in another. cleavage_expect is deliberately None so "
-            "the code will not pretend to verify a bond we cannot pin down. "
-            "Resolve before using."
+            "Two reviews disagreed on P1': 'Glu405-Gln406' vs 'E405-A406'. "
+            "The sequence settles it -- positions 405/406 read Glu-Gln in "
+            "both P13611-1 (V0) and P13611-3 (V2), so there is no alanine "
+            "at 406 in either enumeration. See METHODS.md 9."
         ),
     },
     "versican_v3_human": {

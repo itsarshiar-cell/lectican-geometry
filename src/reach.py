@@ -34,11 +34,80 @@ CS_CONTOUR_RANGE_NM = (0.91, 1.00)
 
 # Axial rise per residue of a fully extended (beta) backbone. Textbook.
 EXTENDED_PEPTIDE_NM_PER_RESIDUE = 0.35
+
+# Persistence length of a disordered polypeptide backbone. Single-molecule
+# force spectroscopy on cNup153 gives 0.39 +/- 0.14 nm; simulation from
+# dihedral preferences gives ~0.4 nm (0.39 for ubiquitin, matching AFM).
+# Reported values run 0.3-1.0 nm depending on method and solvent, so the
+# range is swept rather than trusted. See METHODS.md section 5a.
+PEPTIDE_PERSISTENCE_NM = 0.4
+PEPTIDE_PERSISTENCE_RANGE_NM = (0.3, 1.0)
 # ---------------------------------------------------------------------
 
 
+def _wlc_end_to_end(lp, lc):
+    """Worm-like chain RMS end-to-end distance, in nm.
+
+        Ree^2 = 2*lp*Lc * (1 - (lp/Lc)*(1 - exp(-Lc/lp)))
+
+    The standard model for a polymer that is neither floppy string nor
+    rigid rod. `lp` (persistence length) is how far along the chain you
+    travel before it forgets which way it was pointing; `lc` is the
+    contour length, the chain's fully stretched-out length.
+
+    Limits: lc << lp gives a rigid rod, Ree -> lc. lc >> lp approaches a
+    random walk, Ree -> sqrt(2*lp*lc) from below.
+
+    Both polymers in this module go through here, which is the point --
+    see the note on `peptide_coil_reach`.
+    """
+    if lc <= 0:
+        return 0.0
+    return math.sqrt(2 * lp * lc * (1 - (lp / lc) * (1 - math.exp(-lc / lp))))
+
+
 def peptide_coil_reach(n_residues):
-    """End-to-end distance (nm) of a disordered peptide of n residues."""
+    """End-to-end distance (nm) of a disordered peptide linker.
+
+    Modelled as a worm-like chain with a polypeptide persistence length
+    -- the SAME model used for the CS chain, just with different
+    constants. One physical model for both polymers.
+
+    WHY THIS REPLACED AN EARLIER VERSION
+    ------------------------------------
+    This used to evaluate Kohn et al.'s radius-of-gyration scaling law,
+    `sqrt(6) * 0.1927 * N^0.598`. That was wrong twice over:
+
+      1. `sqrt(6) * Rg` is the ideal-chain conversion. With an
+         excluded-volume exponent (nu = 0.598) the ratio is ~6.3, not 6.
+         Small -- a couple of percent.
+
+      2. The real problem: Kohn's law describes the radius of gyration of
+         an ENTIRE denatured protein of N residues. Applying it to an
+         18-residue INTERNAL segment of a folded protein extrapolates far
+         below the fitted range AND asks for a different quantity -- an
+         internal segment has both ends tethered to the rest of the
+         structure, which constrains it differently from a free chain.
+
+    Neither defect changed any published conclusion, because the
+    shielding argument rests on `peptide_extended_reach` (the worst case)
+    and never on this function. It matters for substrates where the
+    separation is large enough that a fully extended linker stops being
+    an informative bound -- see `extended_bound_is_informative`.
+
+    `peptide_coil_reach_kohn` is retained for the comparison documented
+    in METHODS.md section 5a. It is not used by anything.
+    """
+    lc = EXTENDED_PEPTIDE_NM_PER_RESIDUE * n_residues
+    return _wlc_end_to_end(PEPTIDE_PERSISTENCE_NM, lc)
+
+
+def peptide_coil_reach_kohn(n_residues):
+    """DEPRECATED. The superseded Kohn-scaling estimate, kept for comparison.
+
+    Do not use for conclusions. See `peptide_coil_reach` for why, and
+    METHODS.md section 5a for the numbers side by side.
+    """
     rg = IDP_PREFACTOR * n_residues ** IDP_EXPONENT
     return math.sqrt(6) * rg
 
@@ -54,19 +123,37 @@ def peptide_extended_reach(n_residues):
 
 
 def cs_chain_reach(n_disaccharides):
-    """End-to-end distance (nm) of a CS chain, as a worm-like chain.
-
-    Ree^2 = 2*lp*Lc * (1 - (lp/Lc)*(1 - exp(-Lc/lp)))
-
-    A worm-like chain is the standard model for a polymer that is neither
-    floppy string nor rigid rod. `lp` (persistence length) is how far
-    along the chain you have to travel before it forgets which way it was
-    pointing.
-    """
-    lp = CS_PERSISTENCE_NM
+    """End-to-end distance (nm) of a CS chain, as a worm-like chain."""
     lc = CS_CONTOUR_PER_DISACCHARIDE_NM * n_disaccharides
-    mean_square = 2 * lp * lc * (1 - (lp / lc) * (1 - math.exp(-lc / lp)))
-    return math.sqrt(mean_square)
+    return _wlc_end_to_end(CS_PERSISTENCE_NM, lc)
+
+
+def extended_bound_is_informative(separation_residues, n_disaccharides):
+    """Is the fully-extended linker still a useful worst case?
+
+    The shielding argument compares chain reach against a linker pulled
+    completely straight, because that is the hardest case for the
+    hypothesis. That logic only works while the extended linker is
+    SHORTER than the chain's reach.
+
+    Past a crossover separation the extended linker exceeds the chain,
+    and `covers_site` starts reporting False -- not because the chain
+    cannot reach, but because a long linker is never straight. Beyond
+    that point the coil estimate is the physically relevant one and this
+    function returns False, meaning: stop quoting the extended bound and
+    use `peptide_coil_reach`.
+
+    For brevican (d = 18) the crossover sits far above 18 at every
+    sourced constant, which is why the broken coil formula never
+    mattered there. Large-separation substrates are a different story.
+    """
+    chain = cs_chain_reach(n_disaccharides)
+    return {
+        "separation_residues": separation_residues,
+        "chain_reach_nm": chain,
+        "crossover_residues": chain / EXTENDED_PEPTIDE_NM_PER_RESIDUE,
+        "extended_bound_usable": peptide_extended_reach(separation_residues) < chain,
+    }
 
 
 def shielding_verdict(separation_residues, n_disaccharides):
@@ -86,6 +173,9 @@ def shielding_verdict(separation_residues, n_disaccharides):
         "linker_coil_nm": coil,
         "ratio_vs_extended": chain / extended if extended else float("inf"),
         "covers_site": chain > extended,
+        # False means the extended bound has stopped being informative at
+        # this separation and the coil figure is the one to read.
+        "extended_bound_usable": extended < chain,
     }
 
 
@@ -105,10 +195,7 @@ def sensitivity_sweep(separation_residues, n_disaccharides_range=(20, 44, 60)):
     for lp in CS_PERSISTENCE_RANGE_NM:
         for rise in CS_CONTOUR_RANGE_NM:
             for n in n_disaccharides_range:
-                lc = rise * n
-                reach = math.sqrt(
-                    2 * lp * lc * (1 - (lp / lc) * (1 - math.exp(-lc / lp)))
-                )
+                reach = _wlc_end_to_end(lp, rise * n)
                 if worst is None or reach < worst["chain_reach_nm"]:
                     worst = {
                         "persistence_nm": lp,
