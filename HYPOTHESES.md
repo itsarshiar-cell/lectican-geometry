@@ -243,11 +243,36 @@ hypotheses differ on.
 
 - **The washes are load-bearing.** Without enzyme removal between
   steps, arm 5 becomes arm 6 and the order comparison collapses.
-- **ChABC truncates, it does not shave clean.** It digests CS to
-  disaccharides but leaves the linkage-region stub attached to Ser418.
-  That stub is short (~1-2 nm) and should not shield across 6.3 nm, so
-  H1 survives -- but the experiment tests "chain truncated", not "chain
-  absent", and the write-up must say so.
+- **ChABC truncates, it does not shave clean, and the stub is bigger
+  than stated here before.** It digests CS to disaccharides but leaves a
+  residual stub attached to the serine. An earlier version of this file
+  put that stub at "~1-2 nm" and concluded it "should not shield across
+  6.3 nm". **Both numbers were guesses and the second was too
+  comfortable.**
+
+  The glycoproteomics workflows that map these sites run ChABC and then
+  search for a **residual hexasaccharide** -- the Toledo and Noborn
+  methods literally label the modification `Res 6-mer`. Six sugars is
+  three disaccharides, so by this repository's own sourced constants:
+
+  | | Reach |
+  | --- | --- |
+  | ChABC stub, 3 disaccharides | **2.67 nm** |
+  | Brevican linker, fully extended | 6.30 nm |
+  | Brevican linker, as a worm-like coil | **2.17 nm** |
+
+  So against the **conservative** bound the stub clearly cannot reach
+  the bond (2.67 < 6.30). Against the **coil** estimate it marginally
+  can (2.67 > 2.17, ratio 1.23).
+
+  **Consequence for arm 4 of the experiment.** A null result in the
+  ChABC-first arm could be a false negative -- the stub still reaching --
+  rather than evidence against H1. The margin is small and rests on the
+  coil model, so this is a flagged uncertainty rather than a finding. It
+  does mean the experiment tests "chain truncated to six sugars", not
+  "chain absent", and that a genuinely chain-free control would need
+  something other than ChABC: a xylosyltransferase-null background, or a
+  Ser-to-Ala mutant at the attachment site.
 - **Dose matters.** Fixed-dose comparisons can show "more than additive"
   only crudely. A proper synergy claim (Loewe additivity / Bliss
   independence) needs a dose-response surface for both enzymes.
