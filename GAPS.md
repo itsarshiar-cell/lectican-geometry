@@ -172,15 +172,46 @@ recovered and missed curated sites per target.
 
 ---
 
-## G3 -- Over-calling, and no way yet to filter it
+## G3 -- Over-calling: the earlier framing here was wrong
 
-The rule's precision is poor and gets worse on larger proteins.
+**CORRECTION (2026-11-28).** Earlier versions of this entry reported
+"precision" against the curated site lists -- e.g. "aggrecan calls 125
+for 7 known, the worst precision yet". **That calculation is not
+meaningful, and the conclusion drawn from it was wrong.**
 
-| Protein | Called (acidic >=2) | Known sites recovered | Note |
+Curated site lists are **incomplete lower bounds, not ground truth**.
+Aggrecan carries roughly **100** CS chains; UniProt curates **7**. So
+the 118 "extra" calls are not 118 false positives -- most of them are
+probably real sites that nobody has annotated. Precision cannot be
+computed without knowing the true site count, and for aggrecan the
+curated set is off by more than an order of magnitude.
+
+**What the counts actually look like against known chain numbers:**
+
+| Protein | Called (acidic >=2) | Curated | Chains reported in the literature |
 | --- | --- | --- | --- |
-| Brevican, human | 4 | 3/3 Yamada | threshold fitted on this set |
-| Brevican, rat | 7 | 4/4 Seidenbecher | independent; 57% precision |
-| **Versican V0** | **31** | **5/7 UniProt curated** | independent; misses 1631 (acidic=1) and 2247 (no motif) |
+| Brevican | 4 | 1 | **1-3** |
+| Versican V0 | 31 | 7 | **~15-23** (V1) |
+| Aggrecan | 123 | 7 | **~100** |
+
+Candidate counts track reported chain counts within a factor of about
+1.3-2 across two orders of magnitude of glycanation. That is reasonable
+calibration for a screen, **not** the heavy over-calling previously
+claimed here. The apparent catastrophe was an artifact of comparing
+against annotation coverage instead of biology.
+
+**What survives, and it is the part that matters.** Recall against
+curated sites IS measurable, because curated sites are real:
+
+| Protein | Called (acidic >=2) | Recall vs curated | Note |
+| --- | --- | --- | --- |
+| Brevican, human | 4 | 1/1 | threshold fitted on Yamada's set |
+| Brevican, rat | 7 | 4/4 Seidenbecher | independent test set |
+| **Versican V0** | **31** | **5/7** | independent; misses 1631 (acidic=1) and 2247 (no motif) |
+| Aggrecan | 123 | 7/7 | independent |
+| Neurocan | 2 | **1/2** | independent; misses 381 (Ser-Ala, see G2) |
+
+Full-pipeline recall across all four: **14/17**.
 
 **The dangerous direction.** `d` is set by the *nearest* candidate, so a
 false positive nearer the cut than the true nearest site makes `d`
@@ -200,6 +231,29 @@ once the linker is modelled properly, so no conclusion flips here -- but
 the bias is real and was caught only because versican has curated sites
 to check against. Brevican's d = 18 rests on Ser418, which *is* curated,
 so brevican is not affected.
+
+**And raising recall made this worse, not better.** Adopting the
+higher-recall Ser + {Gly, Ala, Ser} rule from G2 admits **Ser1446** on
+versican V0 -- also uncurated -- which collapses `d` from 66 to **18**:
+
+| Rule | brevican d | versican V0 d | pipeline recall |
+| --- | --- | --- | --- |
+| Glycine-only (**default**) | 18 | 66 | 14/17 |
+| Ser + small (G/A/S) | 18 | **18** | 15/17 |
+| Curated sites only | 18 | **120** | -- |
+
+So the two goals pull in opposite directions: the better-recall rule
+produces the worse `d`. `find_sites.py` therefore keeps **glycine-only
+as the default** -- which is simultaneously the conservative choice,
+since larger `d` makes shielding harder to claim -- while
+`SMALL_RESIDUES` stays callable for discovery work where recall matters
+more than `d`.
+
+**Crucially, none of the three `d` values is known to be correct.**
+Because curated lists are incomplete (see the correction above), Ser1446
+and Ser1494 may be genuine unannotated sites. `run_all.py` now prints all
+three so the spread is visible, and versican's `d` should be quoted as a
+**range of roughly 18-120**, not a point.
 
 **Candidate filters, cheapest first.**
 

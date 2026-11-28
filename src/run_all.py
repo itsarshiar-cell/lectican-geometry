@@ -16,7 +16,8 @@ sys.path.insert(0, HERE)
 sys.path.insert(0, os.path.join(ROOT, "data"))
 
 from sequence_tools import read_fasta, check_cleavage_site, window
-from find_sites import find_candidates, strong_candidates, nearest_to, in_region
+from find_sites import (find_candidates, strong_candidates, nearest_to, in_region,
+                        SMALL_RESIDUES)
 import reach
 from reach import shielding_verdict
 from targets import TARGETS
@@ -117,6 +118,19 @@ def analyse(key, spec):
         # one, which shrinks d and makes shielding look MORE likely --
         # over-calling biases this project toward its own hypothesis.
         # GAPS.md G3. Quoting both bounds the answer honestly.
+        # d under the higher-recall rule too. It can be SMALLER, because a
+        # looser motif admits nearer candidates -- on versican V0 it drops
+        # d from 66 to 18. Printing all three makes the range visible
+        # instead of letting one rule's number stand in for the answer.
+        ext = strong_candidates(
+            in_region(find_candidates(seq, neighbours=SMALL_RESIDUES), region), 2)
+        if ext:
+            ext_near = min((c["pos"] for c in ext), key=lambda p: abs(p - cut[0]))
+            if abs(ext_near - cut[0]) != d:
+                print(f"nearest under the Ser+small rule: Ser{ext_near}, "
+                      f"d={abs(ext_near - cut[0])}  "
+                      f"({'curated' if ext_near in (curated or []) else 'NOT curated'})")
+
         d_curated = None
         if curated:
             nearest_curated = min(curated, key=lambda a: abs(a - cut[0]))
