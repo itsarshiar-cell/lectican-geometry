@@ -84,9 +84,67 @@ unmatched. That direction of error is **not** conservative for the
 shielding hypothesis in general, and must be stated whenever `d` is
 quoted.
 
-**How strong is the annotation?** All seven versican CS sites carry
-`ECO:0000269` (experimental). Evidence per site, read from the flat
-file:
+**RESOLVED IN PART by a systematic survey (2026-11-28).** The paper
+behind Ser2247 was read: Toledo et al. 2020, Glycobiology 30:989-1002
+(PMID 32337544, PMC7724742). It is a glycoproteomics study -- rVAR2
+affinity purification, trypsin, strong anion exchange enrichment,
+chondroitinase ABC to leave the linkage stub, then Orbitrap LC-MS/MS.
+Sites are assigned to individual serines: 36 across 25 core proteins at
+1% FDR, 8 of them on versican.
+
+**The paper explicitly does not require Ser-Gly.** It states that CS
+chains attach to serines adjacent to small residues -- "typically
+glycine but occasionally alanine and serine" -- with nearby acidic
+residues "rather common". Preferences, not requirements.
+
+Note in passing that its workflow uses chondroitinase ABC precisely
+because that enzyme leaves a linkage-region stub behind, which
+independently confirms the caveat in HYPOTHESES.md that ChABC truncates
+rather than removes chains.
+
+So the motif rule was tested against every curated CS site in all four
+lecticans:
+
+| Protein | Curated sites | Satisfy Ser-Gly/Gly-Ser | Satisfy Ser + small (G/A/S) |
+| --- | --- | --- | --- |
+| Brevican Q96GW7 | 1 | 1 | 1 |
+| Versican P13611 | 7 | 6 | 6 |
+| Aggrecan P16112 | 7 | 7 | 7 |
+| Neurocan O14594 | 2 | **1** | 2 |
+| **Total** | **17** | **15/17 = 88%** | **16/17 = 94%** |
+
+Two sites break the Ser-Gly rule, in **different proteins, annotated
+from different papers**, so this is not one annotation's problem:
+
+- **Neurocan Ser381**, context `DEGEIL`**S**`AEGPPV` -- Ser-**Ala**. No
+  glycine, but it satisfies the paper's broader criterion exactly as
+  that criterion predicts.
+- **Versican Ser2247**, context `RPTIQE`**S**`DTELLF` -- flanked by Glu
+  and Asp. Fails **both** rules, and is the only one of 17 to do so.
+
+**Conclusions.** The motif is **not necessary**, confirmed independently
+by neurocan Ser381 -- so this gap no longer depends on Ser2247 at all.
+**Extending the rule to Ser + {Gly, Ala, Ser} would raise recall from
+88% to 94%**, and is justified by the source paper's own stated
+criterion rather than by fitting to a validation set. That is the
+cheapest available improvement to `find_sites.py` and should be the next
+change made to it.
+
+Ser2247 remains the sole outlier and its status is still open. The paper
+gives **no versican residue numbers in its text** -- they are in
+Supplemental File 1, which was not retrieved -- and it reports no
+per-site localisation score and no mutagenesis validation, while
+explicitly noting site-assignment ambiguity for another protein (LAMC2
+S803 vs S805). So Ser2247 may be genuinely exotic or may be a
+localisation artifact.
+
+**A separate discrepancy worth recording.** UniProt cites this paper as
+the sole evidence for versican **Ser659**, which lies in GAG-alpha
+(348-1335). The paper states its versican sites were "all of them
+exclusively derived from the GAG-beta domain". Those cannot both be
+right. Supplemental File 1 would settle it.
+
+**Evidence per site**, read from the flat file:
 
 | Site | Papers |
 | --- | --- |
@@ -252,3 +310,65 @@ brevican's is close to a statement about arithmetic. Any write-up
 comparing the two substrates has to say so -- that asymmetry is
 currently recorded only here and in the runner's output, not in the
 README's result table.
+
+---
+
+## G7 -- The polymer model breaks when the path crosses a folded domain
+
+**Status: discovered 2026-11-28 by adding aggrecan. Guard implemented.**
+
+ADAMTS-4 is named aggrecanase-1 and aggrecan is its canonical substrate,
+so aggrecan looked like the strongest possible test case. It is instead
+the target that exposed a limit of the method.
+
+Aggrecan's annotated aggrecanase site is **Glu392-Ala393** (UniProt
+`SITE 392..393`, verified as Glu-Ala in the sequence; the widely quoted
+"Glu373-Ala374" is the same bond in bovine/rat numbering). It sits in the
+**interglobular domain**, between Link 2 (ends 350) and Link 3 (starts
+478).
+
+Every curated CS site on aggrecan -- 1530, 1567, 1581, 1587, 1591, 1601,
+1703 -- sits in the CS-bearing region, **after Link 4 (ends 675)**.
+
+Between them lie **Link 3 (478-573) and Link 4 (579-675)**: the folded,
+disulfide-bonded G2 domain.
+
+**The failure mode.** d = 1138 residues. Run the coil formula on it:
+
+| | |
+| --- | --- |
+| Extended linker | 398 nm |
+| **Coil estimate** | **17.8 nm** |
+| Chain reach, n=44 | 25.2 nm |
+| Naive verdict | **"covers = True"** |
+
+That answer is meaningless. A worm-like chain describes a *flexible*
+polymer; it cannot describe a path through a folded globular domain. And
+note the direction of the error: because the coil estimate grows only as
+the square root of length, it **saturates**, so an arbitrarily distant
+site can still appear to be within reach. The model fails **falsely
+positive**, which is the worst available direction.
+
+**Why brevican and versican did not expose this.** In both, the cleavage
+bond and the attachment site lie in the *same* continuously disordered
+span -- brevican's 355-645 contains both 400 and 418, and versican's
+GAG-beta contains both 1428 and 1548. The assumption held silently, so
+it was never visible as an assumption.
+
+**The guard.** `targets.py` now carries `flexible_regions`, a list of
+continuously disordered spans per target. `run_all.py` refuses to emit
+any reach verdict when the cleavage bond and the curated CS sites fall
+in different spans, and prints which span each landed in. Aggrecan hits
+this guard and produces a sites CSV but **no reach CSV and no verdict**.
+
+**What remains open.** The literature reports further aggrecanase sites
+*within* aggrecan's CS domain. Those would lie in the same flexible span
+as the attachment sites and so would be analysable. They are not UniProt
+`SITE` features and are not entered in `targets.py`. Finding and
+verifying one would make aggrecan the maximally-glycanated test case
+(~100 chains, against brevican's 1-3) that it was added to be.
+
+**One more precision data point.** Aggrecan recovers **7/7** of its
+curated sites, but calls **125** at acidic >= 2 -- the worst precision of
+any target so far, consistent with G3's pattern of precision degrading
+as protein size grows.

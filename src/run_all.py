@@ -72,6 +72,40 @@ def analyse(key, spec):
             if missed:
                 print(f"  MISSED by the scan: {missed}  (see GAPS.md G2/G3)")
 
+    # The polymer model describes a flexible chain. If the cleavage bond
+    # and the attachment site are not in the SAME continuously disordered
+    # span, no worm-like chain connects them and a reach number is
+    # meaningless. Aggrecan is the case that proves this matters: d = 1138
+    # across the folded G2 domain, where a naive coil calculation happily
+    # returns "covers = True". GAPS.md G7.
+    flex = spec.get("flexible_regions")
+    if cut and flex is not None:
+        def _span(pos):
+            for i, (lo, hi) in enumerate(flex):
+                if lo <= pos <= hi:
+                    return i
+            return None
+        cut_span = _span(cut[0])
+        site_spans = {s for s in (_span(a) for a in (curated or [])) if s is not None}
+        if cut_span is None or (site_spans and cut_span not in site_spans):
+            print("\n" + "!" * 68)
+            print("NO REACH VERDICT FOR THIS TARGET.")
+            print("The cleavage bond and the curated CS sites are in DIFFERENT")
+            print("flexible regions, separated by at least one folded domain.")
+            print(f"  cleavage {cut[0]} -> flexible region "
+                  f"{flex[cut_span] if cut_span is not None else 'NONE'}")
+            for a in (curated or []):
+                sp = _span(a)
+                print(f"  CS site {a} -> flexible region "
+                      f"{flex[sp] if sp is not None else 'NONE'}")
+            print("A worm-like chain cannot model a path through a folded,")
+            print("disulfide-bonded domain, so any reach number here would be")
+            print("meaningless -- and would come out FALSELY POSITIVE, because")
+            print("the coil estimate grows only as sqrt(length). See GAPS.md G7.")
+            print("!" * 68)
+            _write_sites_csv(key, rows)
+            return
+
     if cut:
         best, offset = nearest_to(strong_candidates(cands, 2), cut[0])
         print(f"\nnearest STRONG candidate: Ser{best['pos']} "
@@ -139,12 +173,16 @@ def analyse(key, spec):
                 print(f"    n={n:<3} {vc['regime']:>8}  ratio {ratio:>5.1f}  "
                       f"covers: {'yes' if vc['covers_site'] else 'no'}")
 
-    out = os.path.join(ROOT, "results", f"{key}_sites.csv")
-    _write_csv(out, rows)
-    print(f"\nwrote {os.path.relpath(out, ROOT)}")
+    _write_sites_csv(key, rows)
 
     if cut:
         _write_reach_csv(key, d)
+
+
+def _write_sites_csv(key, rows):
+    out = os.path.join(ROOT, "results", f"{key}_sites.csv")
+    _write_csv(out, rows)
+    print(f"\nwrote {os.path.relpath(out, ROOT)}")
 
 
 def _write_reach_csv(key, d):

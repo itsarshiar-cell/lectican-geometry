@@ -11,6 +11,12 @@ accession       UniProt accession (isoform suffix where relevant)
 fasta           path under data/sequences, or None if not fetched yet
 cleavage        (P1, P1') 1-based positions of the scissile bond
 central_domain  (start, end) of the GAG-bearing central region, or absent
+flexible_regions  [(start, end)] spans that are continuously disordered,
+                i.e. contain no folded domain. The polymer model is only
+                valid when the cleavage site and the attachment site lie
+                in the SAME span -- a worm-like chain cannot describe a
+                path that crosses a disulfide-bonded globular domain.
+                Aggrecan is the case that forced this field to exist.
 curated_cs_sites  positions UniProt annotates as CARBOHYD "O-linked
                 (Xyl...) (chondroitin sulfate) serine", in THIS target's
                 numbering. Experimentally backed sites, independent of
@@ -38,6 +44,9 @@ TARGETS = {
         "central_domain": (355, 645),
         # ECO:0000269, PubMed 25326458 and 37453717. See METHODS.md 7.
         "curated_cs_sites": [418],
+        # Link 2 ends 354, EGF-like starts 646: one continuous span, and
+        # it contains both the cleavage bond (400) and Ser418.
+        "flexible_regions": [(355, 645)],
         "notes": (
             "Single known ADAMTS-4 site. Rat equivalent is Glu395-Ser396 "
             "(P55068), a constant offset of 5 from human across this region. "
@@ -63,6 +72,7 @@ TARGETS = {
         # 1959, 2247, 2254], converted by isoforms.from_canonical. V0 659
         # sits in GAG-alpha and is spliced out of V1.
         "curated_cs_sites": [561, 644, 948, 972, 1260, 1267],
+        "flexible_regions": [(349, 2102)],
         "notes": (
             "Glu441-Ala442 in the GAG-beta domain; generates the DPEAAE "
             "neoepitope. THE IMPORTANT ONE: ADAMTS5 is reported to dock onto "
@@ -83,6 +93,9 @@ TARGETS = {
         "central_domain": (348, 3089),
         # UniProt P13611 CARBOHYD, canonical coordinates.
         "curated_cs_sites": [659, 1548, 1631, 1935, 1959, 2247, 2254],
+        # GAG-alpha (348-1335) and GAG-beta (1336-3089) are contiguous
+        # with no folded domain between, so they form ONE flexible span.
+        "flexible_regions": [(348, 3089)],
         "notes": "Same bond as V1's Glu441-Ala442, renumbered for the longer isoform.",
     },
     "versican_v2_human": {
@@ -97,6 +110,7 @@ TARGETS = {
         "central_domain": (348, 1335),
         # Only V0 659 survives in V2; the other six are in GAG-beta.
         "curated_cs_sites": [659],
+        "flexible_regions": [(348, 1335)],
         "notes": (
             "Two reviews disagreed on P1': 'Glu405-Gln406' vs 'E405-A406'. "
             "The sequence settles it -- positions 405/406 read Glu-Gln in "
@@ -116,10 +130,46 @@ TARGETS = {
         # annotations and the numbering layer agree that the built-in
         # negative control really carries no attachment sites.
         "curated_cs_sites": [],
+        "flexible_regions": [],
         "notes": (
             "Carries neither GAG-alpha nor GAG-beta, so it bears no CS chains. "
             "The built-in negative control: whatever the chains do, V3 cannot "
             "do it."
+        ),
+    },
+
+    "aggrecan_human": {
+        "name": "Aggrecan, human",
+        "accession": "P16112",
+        "fasta": "data/sequences/P16112_aggrecan_human.fasta",
+        # UniProt SITE 392..393 "Cleavage; by aggrecanase". Verified as
+        # Glu-Ala in the sequence. This is the classic interglobular-domain
+        # (IGD) aggrecanase site; the widely quoted "Glu373-Ala374" is the
+        # same bond in bovine/rat numbering.
+        "cleavage": (392, 393),
+        "cleavage_expect": "EA",
+        "numbering": "human precursor P16112 (2530 aa)",
+        "central_domain": (676, 2278),
+        # UniProt CARBOHYD, O-linked (Xyl...) chondroitin sulfate.
+        "curated_cs_sites": [1530, 1567, 1581, 1587, 1591, 1601, 1703],
+        # TWO separate flexible spans, and that is the whole point.
+        # The IGD sits between Link 2 (ends 350) and Link 3 (starts 478).
+        # The CS-bearing region sits after Link 4 (ends 675). Between them
+        # lie Link 3 (478-573) and Link 4 (579-675) -- the folded,
+        # disulfide-bonded G2 domain. The cleavage bond is in the FIRST
+        # span and every CS site is in the SECOND, so no worm-like chain
+        # connects them and this target must not produce a reach verdict.
+        "flexible_regions": [(351, 477), (676, 2278)],
+        "notes": (
+            "ADAMTS-4 is named aggrecanase-1 and aggrecan is its canonical "
+            "substrate, so this target looks like it should be the strongest "
+            "case. It is instead the one that exposes a limit of the method: "
+            "d = 1138 residues from the IGD cleavage site to the nearest "
+            "curated CS site, with the folded G2 domain in between. A naive "
+            "coil calculation returns 'covers = True' at that separation, "
+            "which is physically meaningless. See GAPS.md G7. Literature "
+            "reports further aggrecanase sites WITHIN the CS domain; those "
+            "are not in UniProt as SITE features and are not entered here."
         ),
     },
 }

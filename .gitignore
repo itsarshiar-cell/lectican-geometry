@@ -14,3 +14,4 @@ results/*.csv
 !results/versican_v2_human_sites.csv
 !results/versican_v2_human_reach.csv
 !results/versican_v3_human_sites.csv
+!results/aggrecan_human_sites.csv
