@@ -1,0 +1,437 @@
+# Pre-registration -- ADAMTS-4 cleavage of lecticans under chain removal
+
+**Status: DRAFT, not signed.** Nothing here is committed until the
+open items in section 10 are closed. Once signed, sections 2-7 are
+frozen: the hypotheses, the substrate panel, the endpoint and the
+decision rules cannot be changed after any data is seen. Sections 8-9
+exist so that the known weaknesses cannot be re-deployed afterwards as
+explanations for an unwelcome result.
+
+This document is also the artefact used to approach a wet lab. It is
+written to be readable by someone who has not read the rest of this
+repository.
+
+---
+
+## 1. What is being tested, in one paragraph
+
+ADAMTS-4 cleaves lecticans at a known bond. Those same proteins carry
+chondroitin sulfate (CS) chains attached nearby. Two mechanisms are in
+play and they predict **opposite signs**: the chains either obstruct the
+protease (H1, steric shielding) or are required by it (H2,
+chain-assisted docking, reported for ADAMTS5 at
+https://pmc.ncbi.nlm.nih.gov/articles/PMC4183820/). Removing the chains
+with chondroitinase ABC (ChABC) therefore either raises cleavage or
+lowers it. That sign is the experiment.
+
+See `HYPOTHESES.md` for the full statement of H0/H1/H2 and the geometry
+behind them. This file does not re-derive them; it fixes what will be
+measured.
+
+---
+
+## 2. The substrate panel -- four arms (FROZEN ON SIGNING)
+
+| Substrate | GAG domains | Cleavage bond (P1-P1') | Role |
+| --- | --- | --- | --- |
+| **Brevican** (human) | -- | Glu400-Ser401 | **Primary, and the only novel arm.** H1's strongest case: nearest attachment site at `d` = 18 residues, the tightest separation in the scan. No chain-removal experiment has ever been run on brevican with any protease |
+| **Versican V1** (human) | GAG-beta | Glu441-Ala442 | **Positive control for chain-dependence**, and a near-replication. The substrate and bond on which ADAMTS5 chain-dependent docking was shown; predicted to reproduce it with ADAMTS-4 |
+| **Versican V2** (human) | GAG-alpha | Glu405 | Secondary. Third chain-bearing separation; extends the `d` range |
+| **Versican V3** (human) | neither | (V0-equivalent bond absent) | Control. Carries no GAG domains, so H1 and H2 predict the *same* thing: no ChABC effect |
+
+**Why these four and not others.** Brevican and V1 are chosen because
+each is the substrate most favourable to a *different* hypothesis, and
+because that asymmetry gives the design its control structure: **V1's
+expected answer is already known for a related protease, so it tests the
+assay; brevican's is not known for any protease, so it tests the
+biology.** V2 adds a third separation. V3 is an assay control, **not** a
+hypothesis arm -- registered as a control in advance precisely so that a
+null there cannot later be reported as a failed test of anything.
+
+**The control logic, stated plainly.** If ADAMTS-4 on V1 fails to
+reproduce the ADAMTS5-like decrease, then either the substrate is not
+adequately glycanated or the assay is not sensitive to chain effects --
+and in that case the **brevican arm cannot be interpreted either**,
+whatever it shows. V1 is therefore a gate on the primary result, not a
+second opinion about it. This ordering is registered: brevican is read
+only if V1 passes.
+
+**Sourcing, checked 2026-11-30.** Brevican and V3 are off-the-shelf; V2
+is not, and V1 must be expressed in-house:
+
+| Substrate | Source | Note |
+| --- | --- | --- |
+| Brevican | R&D Systems 4009-BC, NS0-derived, Asp23-Pro911, ~$ per 50 ug | Range contains both Glu400 and Ser418. Validated for hyaluronan binding, **not** for CS substitution |
+| Versican V1 | **no off-the-shelf full-length product found** | Literature route is transient transfection (HEK293F, HEK293T, COS-7; pSecTagA), as in Foulcer 2014 and Santamaria 2019 |
+| Versican V2 | **no commercial source found** | Only route in the literature is purification from bovine brain (JBC 1990s); recombinant GAG-alpha exists as antibody immunogen fragments only |
+| Versican V3 | R&D Systems 3054-VN, CHO-derived, ~EUR 743 per 50 ug | Available. Glycanation is irrelevant here by construction |
+
+**Consequence: V2 is a stretch arm, not a committed one.** It requires
+either brain purification or a custom construct. If it is not secured,
+the panel signs as three arms -- brevican, V1, V3 -- and section 7's
+`d` series drops to two points, which cannot support even an
+exploratory shape claim. In that case section 7 is struck rather than
+weakened.
+
+**Aggrecan is excluded.** A folded domain lies between the cut and every
+candidate site, so the geometry yields `NO_VERDICT` for all of them
+(`results/d_profile.csv`). It is outside the model's scope, not merely
+untested.
+
+---
+
+## 3. Pre-registered hypotheses and the primary prediction
+
+For each **chain-bearing** substrate (brevican, V1, V2), ChABC
+pre-treatment changes ADAMTS-4 cleavage as follows:
+
+| | Mechanism | Predicted sign of ChABC pre-treatment |
+| --- | --- | --- |
+| **H0** | No shielding, order irrelevant | **no change** |
+| **H1** | Chains obstruct | **increase** |
+| **H2** | Chains are required | **decrease** |
+
+For V3: all three predict **no change**.
+
+### The registered per-substrate predictions
+
+The project does **not** predict the same mechanism on every substrate,
+and registering a single global sign would be the weaker claim. What is
+registered is a split:
+
+| Substrate | Registered prediction | Basis |
+| --- | --- | --- |
+| **Brevican** | **H1 -- increase** | `d` = 18, the tightest separation in the scan; bond and site in one disordered span, so a chain has no room to do anything but obstruct |
+| **Versican V1** | **H2 -- decrease** | Foulcer 2014 for ADAMTS5 at this bond; and ADAMTS-4 is *more* ancillary-domain-dependent than ADAMTS5, not less (section 3a) |
+| **Versican V2** | none registered | exploratory arm |
+| **Versican V3** | **no change** | no GAG domains |
+
+Registering opposite signs on two substrates is a harder commitment than
+one global sign, because no single outcome satisfies both. A result
+where both go the same way falsifies half of this registration whichever
+way it goes.
+
+**H1 and H2 are not mutually exclusive within one substrate.** H2's
+geometry is a window -- an annulus the ancillary domain must fall inside
+-- while H1's has no upper bound. Brevican has four candidate attachment
+sites and V1 has many, so one molecule can carry a near chain that
+obstructs and a chain at window distance that assists. **The measured
+sign is therefore a sum of two mechanisms, not a verdict on one**, and
+this registration will report it as such. A clean per-mechanism
+attribution needs the chain-count series in section 3a, not this panel.
+
+**The primary endpoint is the sign, per substrate, and it has no free
+parameters.** It is a within-substrate comparison -- same protein, same
+bond, same preparation, +/- ChABC -- so sequence, chain length, chain
+number, occupancy and isoform context are identical across the compared
+arms and cancel. This is what makes it confirmatory. Any
+*cross*-substrate comparison is confounded (see section 7).
+
+### 3a. What is already published, and why the prediction is still open
+
+A pre-registration is worthless if the answer is already in print.
+Checked 2026-11-30:
+
+| Paper | Proteases | Was CS removal a variable? | Direction |
+| --- | --- | --- | --- |
+| Foulcer 2014, JBC 289:27859 (https://pmc.ncbi.nlm.nih.gov/articles/PMC4183820/) | ADAMTS5, ADAMTS1 | **Yes** -- ChABC and CS-deficient pgsA-745 cells | **Decrease** at Glu441-Ala442 (H2) for ADAMTS5; decrease for ADAMTS1 with CS-deficient cells only |
+| Santamaria 2019, Sci Rep (https://pmc.ncbi.nlm.nih.gov/articles/PMC6662762/) | ADAMTS1, **ADAMTS4**, ADAMTS5 | **No** -- ChABC used only to deglycosylate before SDS-PAGE | n/a. Its V1 vs V1-5GAG comparison truncates the GAG-beta region; it does not remove CS |
+
+**So the sign has been measured for ADAMTS5 and not for ADAMTS-4.**
+Foulcer 2014 supports H2 for ADAMTS5 at the V1 bond; Santamaria 2019
+measures ADAMTS-4 kinetics on V1 but never varies CS content. The
+ADAMTS5-to-ADAMTS-4 gap is exactly the gap flagged in `METHODS.md` 10,
+and it is what this registration tests.
+
+**Useful numbers from Santamaria 2019** for powering the V1 arm,
+kcat/Km in 10^5 M^-1 s^-1: ADAMTS-4 on V1 1.86 +/- 0.37, on V1-5GAG
+2.10 +/- 0.28; ADAMTS5 on V1 34.6 +/- 5.19. ADAMTS-4 is roughly
+18-fold the weaker versicanase, so the V1 arm needs more enzyme or
+longer incubation than the ADAMTS5 literature implies.
+
+**Third paper checked and cleared, 2026-11-30.** Martin DR, Santamaria
+S, Koch CD, Ahnstrom J, Apte SS, J Proteomics 2021;249:104358, read in
+full as the NIH author manuscript
+(https://pmc.ncbi.nlm.nih.gov/articles/PMC8713443/; PMID 34450332).
+**It does not test CS removal, for ADAMTS-4 or for any protease.**
+Chondroitinase appears nowhere in its Methods, Results or Discussion;
+sample prep was reduction, alkylation and trypsin only. Its V1 vs
+V1-5GAG contrast is a **core truncation, not a chain removal** --
+V1-5GAG is residues 21-694, lacking G3 and the rest of GAG-beta while
+retaining the five most N-terminal CS chains -- and the two constructs
+were digested and analysed separately rather than compared. Substrate
+was CS-bearing throughout (HEK293T), though CS substitution was not
+confirmed in that paper either.
+
+**So the ADAMTS-4 sign is unpublished across all three papers.** The
+primary endpoint in section 3 is open.
+
+**Two incidental findings from that paper that bear on this design.**
+
+*It reports additional ADAMTS-4 cleavage sites in versican* --
+Phe253-His254, and a preferred region at residues 1122-1151 in
+GAG-beta, alongside Glu441-Ala442 (detected for ADAMTS-4 in both
+constructs, z = 7.45 in V1). **Consequence for section 5:** the readout
+must be specific to the registered bond, since cleavage elsewhere would
+contaminate any non-site-specific measure, and a fragment-size readout
+could mistake one cut for another.
+
+*A chain-count series within one scaffold already exists in the
+literature*, which is a better instrument than the cross-substrate `d`
+comparison in section 7. Foulcer 2014's V-2GAG retains only Ser507 and
+Ser525 and was cleaved efficiently; its V-5GAG mutates four N-terminal
+sites (Ser507, Ser525, Gly645, Ser655). That varies chain number with
+the bond, the site spacing and the scaffold held fixed -- which is the
+second H2 discriminator in `HYPOTHESES.md` (ADAMTS5 required two
+N-terminal chains). **Not added to this registration**, because it needs
+constructs from those authors rather than purchased protein, but it is
+the obvious follow-on and is better than section 7.
+
+**Naming hazard:** Foulcer's "V-5GAG" (four sites mutated) and Martin's
+"V1-5GAG" (residues 21-694, five chains retained) are different
+constructs with near-identical names. Any request to either group must
+state residue ranges, not construct names.
+
+**No shielding experiment has been run, on any lectican, by anyone.**
+This needs stating carefully, because Foulcer 2014 is easy to
+over-read. That paper removed CS chains and measured cleavage, but it
+was designed and reported as a test of whether CS is **required** for
+ADAMTS5 docking -- not as a test of whether chains **obstruct**. Its
+verbatim abstract claim is: "CS modification of versican is a
+prerequisite for cleavage at the Glu441-Ala442 site, as demonstrated by
+reduced processing of CS-deficient or chondroitinase ABC-treated
+versican-V1."
+
+So the relevant literature is one experiment whose *direction* bears on
+H1 while its *framing* was H2, on a different protease, on a different
+lectican. Specifically, nobody has:
+
+- run it with **ADAMTS-4**, on any substrate;
+- run it on **brevican**, with any protease;
+- framed it as a shielding test, so no one has reported the controls
+  that H1 needs -- occupancy in the assayed material, or a
+  genuinely chain-free (not stub-bearing) arm.
+
+**What this registration therefore claims.** Not that the question is
+untouched, but that the H1-framed version of it has never been asked,
+and that the one adjacent measurement went against H1. Recorded now so
+that an H2-consistent result cannot later be presented as having been
+expected, and an H1-consistent result cannot be presented as
+unsurprising.
+
+**Confidence note.** The Foulcer abstract sentence above was read
+verbatim; its ADAMTS1 CS-deficient result came from a summarised
+portion of the page and is weaker. Foulcer's ChABC arm carries the same
+hexasaccharide-stub limitation as section 9 -- their chain-free evidence
+rests on the CS-deficient pgsA-745 cells, not on the ChABC arm.
+
+---
+
+## 4. Conditions
+
+Six arms per chain-bearing substrate, after `HYPOTHESES.md`:
+
+1. Vehicle
+2. ChABC alone
+3. ADAMTS-4 alone
+4. **ChABC -> wash -> ADAMTS-4**
+5. **ADAMTS-4 -> wash -> ChABC**
+6. ChABC + ADAMTS-4 simultaneously
+
+Arms 4 and 5 carry the result; 2, 3 and 6 make them interpretable. The
+washes are load-bearing: without enzyme removal between steps, arm 5
+collapses into arm 6.
+
+V3 may run a reduced set (arms 1, 3, 4) since it tests assay behaviour,
+not mechanism.
+
+---
+
+## 5. Readout (FROZEN ON SIGNING)
+
+Quantify the **ADAMTS-4 cleavage product**, not total degradation:
+
+- neoepitope-specific immunoblot against the terminus generated at the
+  registered bond, or
+- LC-MS/MS quantification of the peptide spanning the cut.
+
+Total-degradation readouts cannot separate "ADAMTS-4 cut more" from
+"ChABC removed more mass", which is exactly the confound the hypotheses
+differ on. Registering the readout closes that door in advance.
+
+**Bond specificity is not optional, and there is now a second reason for
+it.** ADAMTS-4 cleaves versican at additional sites -- Phe253-His254 and
+a preferred region at residues 1122-1151 -- besides the registered bond
+(see `GAPS.md` G12). A fragment-size or total-degradation readout could
+therefore mistake cleavage at one site for cleavage at another, which
+would corrupt the sign measurement rather than merely blur it.
+
+**Occupancy is measured in the same material**, by ChABC-release
+followed by quantitative MS of the attachment-site peptide. This is
+registered as a co-primary measurement, not an optional extra, for the
+reason in section 9.
+
+### 5a. Glycanation gate (registered as a precondition, not a result)
+
+**The experiment is void on any substrate not confirmed to carry CS
+chains before the protease acts.** Commercial recombinant lecticans are
+validated for core-protein identity, not for CS substitution: the
+brevican product above is validated by hyaluronan binding, which reports
+on the G1 domain and says nothing about the chains this design depends
+on. An unglycanated substrate makes the ChABC arm meaningless -- there
+is nothing to remove -- and would read as H0.
+
+Confirmation is by the band-sharpening test used in the literature: a
+high-molecular-weight smear that resolves to a sharper core-protein band
+after ChABC digestion, on each lot, before use.
+
+**Each substrate's glycanation status is recorded before data
+collection and reported whatever it shows.** A substrate that fails the
+gate is excluded at that point, not after the result is known.
+
+**Substrate integrity is checked in the same step.** Santamaria 2019
+reports a ~150 kDa anti-versican band in purified V1, attributed to
+proteolysis at alternative sites in the GAG-beta region during
+expression and purification
+(https://pmc.ncbi.nlm.nih.gov/articles/PMC6662762/). A preparation
+already cut near the registered bond cannot report on cleavage at it.
+
+---
+
+## 6. Decision rules (FROZEN ON SIGNING)
+
+Per substrate:
+
+| Observation | Supports |
+| --- | --- |
+| arm 4 = arm 5 = additive | **H0** -- no shielding |
+| arm 4 > arm 3, and arm 5 = arm 3 | **H1** -- shielding |
+| arm 4 < arm 3 | **H2** -- chains assist |
+| V3 shows any ChABC effect | **assay failure** -- the run is void, not evidence |
+| V1 shows no change, or an increase | **gate failed** -- brevican is not interpretable this run (section 2) |
+
+Effect size thresholds, replicate number and the statistical test are
+**open items** (section 10) and must be fixed before signing. Stating
+the direction without stating the threshold leaves the hypothesis
+movable.
+
+---
+
+## 7. Secondary and exploratory -- the shape in `d`
+
+Registered as **exploratory, non-confirmatory.** The panel gives three
+chain-bearing separations:
+
+| Substrate | nearest site, curated+predicted | nearest site, curated only |
+| --- | --- | --- |
+| Brevican | 18 | 18 |
+| Versican V1 | 66 | 120 |
+| Versican V2 | 161 | 254 |
+
+H1 predicts cleavage efficiency falling monotonically as `d` grows; H2
+predicts a non-monotonic optimum. **Three points cannot settle that**,
+and these three substrates differ in sequence, chain number, chain
+length, occupancy and isoform context, not only in `d`. Any pattern here
+has many explanations besides geometry.
+
+It is registered anyway, with the prediction stated in advance, so that
+if a pattern appears it is on record as having been predicted rather
+than noticed. It will not be reported as a test of H1 versus H2.
+
+**Site-source filter, fixed in advance:** `curated+predicted`, per the
+left-hand column. Both columns preserve the same ordering, but the
+values differ, so the filter is named now rather than chosen later.
+
+**Enumeration, fixed in advance:** versican sites are registered in the
+isoform-local numbering shown above. Glu441-Ala442 in V1 equals
+Glu1428-Ala1429 in V0; a CI test in this repository guards that
+off-by-one.
+
+**The clean version of this test is not in this panel.** It is a
+linker-length series within one scaffold -- one substrate, one bond, one
+attachment site, linker lengthened or shortened by engineering. That is
+a construct-design project and is not being pre-registered here.
+
+---
+
+## 8. Declared out of scope
+
+- **The H2 docking-window model.** It needs the distance between
+  ADAMTS-4's catalytic site and its ancillary domain. Checked
+  2026-11-28: no full-length ADAMTS-4 structure exists; PDB 3b2z covers
+  the catalytic and disintegrin domains only. Blocked on missing data.
+  See `GAPS.md` G9.
+- **H3, regulated occupancy via phosphorylation.** The competing
+  modifications have never been observed in the same species. See
+  `HYPOTHESES.md` H3 and `METHODS.md` 7.
+- **Timing and in vivo effect size.** Substrate composition in scar is
+  time-dependent and this model is static (constraint C2). Nothing here
+  licenses a prediction about when to dose.
+- **NG2/CSPG4.** Not a lectican, not an ADAMTS-4 substrate, and the
+  dominant scar CSPG. It sets a ceiling on any therapeutic claim
+  (constraint C1) but is not tested by this design.
+
+---
+
+## 9. Known limitations, pre-committed so they cannot be invoked later
+
+These are registered now because each one is a ready-made excuse for a
+null result. Writing them down in advance is the point of the exercise.
+
+- **ChABC truncates; it does not shave clean.** It leaves a residual
+  stub, treated here as a hexasaccharide -- three disaccharides, reach
+  **2.67 nm**. Against brevican's fully extended linker (6.30 nm) the
+  stub cannot reach the bond; against the worm-like coil estimate
+  (2.17 nm) it marginally can. **Therefore: a null in arm 4 will be
+  reported as ambiguous, not as evidence against H1.** This design tests
+  "chain truncated to six sugars", not "chain absent". A genuinely
+  chain-free test needs a xylosyltransferase-null background or a
+  Ser-to-Ala mutant at the attachment site.
+- **Occupancy caps the H1 effect.** If only a fraction of molecules
+  carry a chain, that fraction is the ceiling. **Therefore: a null in
+  arm 4 with low measured occupancy will be reported as uninformative,
+  not as support for H0.** This is why occupancy is co-primary
+  (section 5).
+- **Fixed-dose comparison cannot establish synergy.** Any claim of
+  more-than-additive effect needs a dose-response surface for both
+  enzymes (Loewe or Bliss). Not attempted here; no synergy claim will be
+  made.
+
+---
+
+## 10. Open items -- must be closed before signing
+
+1. ~~Read J Proteomics 2021;249:104358.~~ **Closed 2026-11-30**: read in
+   full via PMC8713443; it does not test CS removal. The V1 arm stands
+   as a novel prediction, not a replication. See section 3a.
+2. **V2 sourcing** -- resolved as "not purchasable" (section 2). The
+   decision to be made is whether to fund a construct or brain
+   purification, or to sign the three-arm panel and strike section 7.
+3. **V1 expression** -- confirm a lab able to express and purify
+   glycanated V1, since no off-the-shelf product was found.
+4. **Replicate number and power**, and the effect size counted as a
+   change. Not yet fixed. Section 6 is incomplete without it. The
+   ADAMTS-4 kinetics in section 3a are the starting point.
+5. **Statistical test and correction** for testing across substrates.
+6. **Material source** -- native brain tissue versus recombinant
+   protein -- which determines whether occupancy is a measured variable
+   or a controlled one, and which interacts with the glycanation gate
+   in 5a.
+7. **Lab and authorship**, and where this is deposited (OSF, AsPredicted
+   or journal registered report).
+
+---
+
+## Amendment log
+
+| Date | Change | Reason |
+| --- | --- | --- |
+| 2026-11-30 | Initial draft | -- |
+| 2026-11-30 | Added section 3a (prior art), 5a (glycanation gate), sourcing table in section 2 | Commercial-source search: V2 unobtainable, V1 not off-the-shelf, brevican not validated for CS substitution. Prior-art check found the sign already measured for ADAMTS5 |
+| 2026-11-30 | Section 3a: cleared J Proteomics 2021; narrowed the prior-art claim | That paper tests no CS removal, so the ADAMTS-4 sign is unpublished. Also corrected an over-reading: Foulcer 2014 was a CS-requirement test, not a shielding test |
+| 2026-12-01 | Restructured section 3: registered per-substrate predictions (H1 brevican, H2 V1); V1 became a gating positive control rather than a second primary arm | H2 is already shown for ADAMTS5 at the V1 bond, so V1's value is as an assay gate; brevican is the only substrate where no chain-removal experiment has been run with any protease. Also recorded that H1 and H2 are not mutually exclusive within one substrate |
+| 2026-12-01 | Section 5 readout tightened to bond-specific | ADAMTS-4 cuts versican at additional sites (GAPS.md G12), so a fragment-size readout could mistake one cut for another |
+
+Amendments after signing are permitted but are logged here with the
+date and the reason, and any amendment made after data collection has
+begun is marked as such.

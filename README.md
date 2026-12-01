@@ -75,6 +75,11 @@ results/              generated CSVs; the committed snapshots are
 METHODS.md            provenance: every URL, every constant, every doubt
 HYPOTHESES.md         competing claims (H0-H3), constraints (C1-C2),
                       and the experiment that would discriminate them
+PREREGISTRATION.md    DRAFT -- the four-substrate panel, frozen endpoint
+                      and decision rules; open items block signing
+STRUCTURE.md          ADAMTS-4 and ChABC architecture, only the parts
+                      the geometry and the stub argument depend on
+AIMS.md               what is being worked on now
 GAPS.md               what is missing, and what was already searched for
 ```
 

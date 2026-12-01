@@ -32,6 +32,13 @@ specificity, C2 from a limitation of this model.
 Earlier drafts numbered C1 and C2 as "H4" and "H5", which wrongly implied
 they were testable alternatives to H0-H2. They are not.
 
+**HT -- the therapeutic hypothesis**, stated separately because it is
+measured on a different axis from H0-H2 and is not an alternative to
+them. See the HT section below. H0-H2 are about *cleavage of a bond*;
+HT is about *reduction of inhibition to axonal regrowth*. The link
+between the two is assumed everywhere in this repository and has never
+been measured here.
+
 ---
 
 ## H0 -- Additive combination (the null that needs no geometry)
@@ -199,6 +206,90 @@ high-throughput screen.
 site occupancy could be well below 100%, which is the cap on H1's effect
 size. It earns a line in this file and no further work until someone
 observes both modifications in one sample.
+
+---
+
+## HT -- The therapeutic hypothesis, and why it is not H0
+
+**Claim.** ChABC and ADAMTS-4 together reduce the inhibition of axonal
+regrowth **more than either alone, and more than their sum**.
+
+This is the claim that motivates the entire project, and until
+2026-11-30 it had no number, no readout and no section. That omission
+mattered, because it was being conflated with H0.
+
+**It is not H0.** H0 is strictly additive: `effect(A+B) =
+effect(A) + effect(B)`. HT asserts **super-additivity**, which is a
+different claim requiring different evidence -- a dose-response surface
+and a formal interaction test (Loewe additivity or Bliss independence),
+not a fixed-dose comparison.
+
+**It is downstream of H1 and H2, not parallel to them.** They predict
+opposite signs for the interaction term:
+
+| | Mechanism | Predicted interaction |
+| --- | --- | --- |
+| **H1** | chains obstruct | **synergy** -- ChABC unmasks substrate, ADAMTS-4 cuts more |
+| **H2** | chains are required | **antagonism** -- ChABC removes what ADAMTS-4 needs |
+
+So H1 and H2 are candidate *explanations* for HT's sign. HT is the
+outcome; they are two of its possible mechanisms.
+
+**The readout is different, and this repository does not have it.**
+H0-H2 are measured as cleavage of one bond. HT is measured as neurite
+outgrowth, or another functional assay, on the resulting matrix. Nothing
+in this repository measures function, and the inference from "bond cut"
+to "inhibition reduced" is assumed at every step without being stated.
+
+### HT-a to HT-f -- mechanisms that produce a combined effect without any geometry
+
+The important consequence: **HT can hold even if H2 wins.** These routes
+require no per-molecule shielding at all, and several require no
+geometry whatsoever. None of them were in this repository before
+2026-11-30.
+
+- **HT-a -- Disjoint substrate coverage.** ChABC strips GAG from *all*
+  CSPGs, including NG2, which ADAMTS-4 cannot cleave; ADAMTS-4 cleaves
+  lectican core proteins, which ChABC leaves intact. Non-overlapping
+  targets, strict additivity, no interaction term. This turns **C1 from
+  a ceiling into the mechanism** -- the two agents are complementary
+  precisely because their substrate coverage does not overlap.
+- **HT-b -- Distinct inhibitory signals.** CS chains inhibit growth
+  cones through receptor binding in a sulfation-dependent way; the
+  lectican core contributes through matrix architecture. Removing each
+  abolishes a different inhibitory channel. Separable by receptor-binding
+  assay rather than by cleavage.
+- **HT-c -- Lattice disassembly.** Lecticans crosslink to hyaluronan
+  through the G1 domain. Core cleavage releases the G3-bearing fragment
+  and breaks the lattice; chain stripping does not. Readout is matrix
+  permeability or perineuronal-net staining.
+- **HT-d -- Transport and access.** ChABC lowers matrix charge density
+  and viscosity, improving ADAMTS-4 **diffusion through tissue**. This
+  produces strong synergy with zero per-molecule shielding. **It is the
+  mechanism that most threatens this project's framing**, because a
+  solution-phase in vitro assay cannot see it, and it may dominate in
+  vivo -- which would make the geometry largely irrelevant to the
+  therapeutic question in either direction.
+- **HT-e -- Product bioactivity.** Cleavage fragments are themselves
+  bioactive. The combination changes which fragments exist, and those
+  carry their own activity, possibly adverse. This confounds "more
+  cleavage is better" directly.
+- **HT-f -- Sulfation pattern.** Inhibitory potency depends on the
+  4S/6S ratio and on CS-E content, which shift after injury. ChABC
+  removes all of it, so benefit per chain removed is not constant, and
+  it moves with the **C2** time course.
+
+**Status: HT-a to HT-f are logged, none are modelled, none are tested.**
+They are recorded because the project had been treating "shielding
+versus docking" as an exhaustive account of how the two enzymes could
+interact, and it is not. HT-a and HT-d in particular are more likely to
+dominate in tissue than anything in H1 or H2.
+
+**What this means for the geometry work.** It is not undermined -- H1 and
+H2 remain the per-molecule question, and the geometry is the right tool
+for it. What changes is the claim that may be made from a geometric
+result: it bears on mechanism at one bond on one molecule, not on
+whether the combination therapy works.
 
 ---
 

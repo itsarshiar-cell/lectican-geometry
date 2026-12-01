@@ -824,3 +824,59 @@ protein. That is the x-axis the H1-vs-H2 shape question needs
 (HYPOTHESES.md H2). The y-axis -- cleavage efficiency at each `d` -- is
 not computable and does not exist in this repository.
 
+
+---
+
+## G12 -- Every `d` in this project is measured to a single cleavage bond per substrate, and that was never declared an assumption
+
+**Status: open, found 2026-11-30 while checking prior art for
+PREREGISTRATION.md.**
+
+`src/d_profile.py` takes one cleavage P1 per target -- brevican 400,
+versican V1 441, V0 1428, V2 405 -- and computes every separation to
+that one bond. The whole `d` axis, and therefore every geometric verdict
+in this repository, is conditioned on that choice.
+
+**What makes it a gap.** ADAMTS-4 cleaves versican in more than one
+place. Martin et al., J Proteomics 2021;249:104358
+(https://pmc.ncbi.nlm.nih.gov/articles/PMC8713443/) report 21 novel
+ADAMTS cleavage sites by label-free proteomics, predominantly in
+GAG-beta, and for **ADAMTS-4 specifically** they report
+Phe253-His254 and a preferred region at residues 1122-1151 alongside
+the canonical Glu441-Ala442.
+
+If ADAMTS-4 also cuts at 1122-1151, then every attachment site has a
+*different* `d` to that bond, "the nearest site" stops being well
+defined, and a shielding verdict computed against bond 441 says nothing
+about cleavage at 1122.
+
+**What was and was not already known.** METHODS.md 9 does record two
+versican bonds -- Glu441-Ala442 in GAG-beta and the GAG-alpha site at
+405 -- so multiplicity *across* isoform and domain contexts was logged.
+What was missed is multiplicity *within* one isoform for one protease.
+The 2021 sites are z-score-ranked MS candidates benchmarked against the
+known site, not independently validated bonds, which is why they have
+not propagated into reviews.
+
+**Why it stayed invisible.** Same failure mode as G7's `flexible_regions`
+problem: the assumption held silently because the canonical bond was the
+only one anyone asked about. A single-bond model is a defensible scope
+decision; it was simply never written down as one, so it was never
+available to be doubted.
+
+**What would close it.**
+
+1. A decision, recorded, on whether this project models the canonical
+   neoepitope-generating bond only, and a README sentence saying so.
+2. If not: `targets.py` gains a list of bonds per target, `d_profile`
+   emits one row per (bond, site) pair, and the verdict becomes
+   per-bond. This is a schema change, not a parameter change.
+3. Independent validation of the 2021 ADAMTS-4 sites before they are
+   treated as real bonds. One MS study with z-score ranking is a
+   candidate list.
+
+**Consequence for the pre-registration.** The readout must be specific
+to the registered bond. A fragment-size or total-degradation readout
+could mistake cleavage at 1122-1151 for cleavage at 441, which is a
+second, independent reason for the bond-specific readout in
+PREREGISTRATION.md 5.
