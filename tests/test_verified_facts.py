@@ -97,6 +97,7 @@ def main():
         fails.append(f"rat d = {rat_d}, expected 18 (same as human)")
 
     fails.extend(curated_check())
+    fails.extend(stub_check())
 
     if fails:
         print("FAIL")
@@ -117,6 +118,17 @@ def main():
     )
     print("  curated CS sites per isoform match isoforms.py conversions")
     print("  versican V3 derives ZERO curated sites -- negative control confirmed")
+    hexa = reach.chabc_stub_reach("hexasaccharide")
+    tetra = reach.chabc_stub_reach("tetrasaccharide")
+    print(
+        f"  ChABC stub (hexasaccharide, {hexa['n_linkage_sugars']} linkage "
+        f"+ {hexa['n_cs_sugars']} CS sugars) = {hexa['reach_nm']:.2f} nm, "
+        f"rod fraction {hexa['rod_fraction']:.2f}"
+    )
+    print(
+        f"  chondroitinase AC stub (tetrasaccharide) = {tetra['reach_nm']:.2f} nm "
+        f"-- below the d=18 coil linker, unlike ChABC's"
+    )
     return 0
 
 
@@ -165,6 +177,92 @@ def curated_check():
     # This is the negative control confirming itself from annotation.
     if TARGETS["versican_v3_human"].get("curated_cs_sites") != []:
         fails.append("V3 must have zero curated CS sites -- it has no GAG domain")
+
+    return fails
+
+
+# ---------------------------------------------------------------------
+# The ChABC residual stub (METHODS.md 5b, AIMS.md A1).
+#
+# This pins the project's main false-negative risk. The stub reach is
+# what decides whether a null in the ChABC-first arm of the experiment
+# is evidence against H1 or merely uninformative, so it must not drift
+# silently.
+# ---------------------------------------------------------------------
+
+def stub_check():
+    fails = []
+
+    # Composition. Of the six sugars ChABC leaves, four are the
+    # chondroitinase-resistant linkage region and only two are CS. This
+    # is the fact the earlier `cs_chain_reach(3)` model got wrong.
+    hexa = reach.chabc_stub_reach("hexasaccharide")
+    if (hexa["n_sugars"], hexa["n_linkage_sugars"], hexa["n_cs_sugars"]) != (6, 4, 2):
+        fails.append(
+            "hexasaccharide stub composition changed: expected 6 sugars "
+            "= 4 linkage + 2 CS, got %r" % (hexa,)
+        )
+
+    # The number itself. 2.67 nm is quoted in HYPOTHESES.md and
+    # PREREGISTRATION.md; those documents must not disagree with the code.
+    if abs(hexa["reach_nm"] - 2.67) > 0.01:
+        fails.append(
+            "hexasaccharide stub reach = %.4f nm, expected 2.67" % hexa["reach_nm"]
+        )
+
+    # The coincidence that hid the composition error: same sugar count as
+    # three CS disaccharides, so the same contour. Asserted so that if a
+    # future constant change breaks the coincidence, the test says so
+    # rather than letting the two numbers drift apart unnoticed.
+    if abs(hexa["reach_nm"] - reach.cs_chain_reach(3)) > 1e-9:
+        fails.append(
+            "hexasaccharide stub no longer equals cs_chain_reach(3); the "
+            "documented coincidence has broken and METHODS.md 5b needs updating"
+        )
+
+    # Rod-like regime: the stub is far shorter than any persistence
+    # length here, so the WLC correction is small and the number does NOT
+    # depend on the most uncertain constant in the repo. If this stops
+    # being true the robustness claim in METHODS.md 5b is void.
+    for species in reach.STUB_SPECIES:
+        r = reach.chabc_stub_reach(species)
+        if r["rod_fraction"] < 0.9:
+            fails.append(
+                "%s stub rod_fraction %.3f < 0.9 -- no longer rod-like, so the "
+                "persistence-length robustness claim fails" % (species, r["rod_fraction"])
+            )
+
+    # The experimental consequence, at brevican's d = 18.
+    hexa_risk = reach.stub_false_negative_risk(18, "hexasaccharide")
+    if not hexa_risk["reaches_vs_coil"]:
+        fails.append("ChABC stub no longer reaches the d=18 coil linker")
+    if hexa_risk["reaches_vs_extended"]:
+        fails.append("ChABC stub now exceeds the d=18 EXTENDED linker -- "
+                     "that would make the ChABC arm useless, not merely ambiguous")
+
+    # And the finding that follows from it: chondroitinase AC leaves only
+    # the linkage tetrasaccharide, which does NOT reach even the relaxed
+    # linker. This is why AC is the better chain-removal control.
+    tetra_risk = reach.stub_false_negative_risk(18, "tetrasaccharide")
+    if tetra_risk["reaches_vs_coil"]:
+        fails.append(
+            "tetrasaccharide (chondroitinase AC) stub now reaches the d=18 coil "
+            "linker -- the AC-as-cleaner-control argument in METHODS.md 5b fails"
+        )
+
+    # Monotonicity: a longer stub must reach further. Guards the sweep.
+    sweep = reach.stub_species_sweep(18)
+    reaches = [row["stub_reach_nm"] for row in sweep]
+    if reaches != sorted(reaches):
+        fails.append("stub_species_sweep is not ordered by reach: %r" % reaches)
+
+    # Unknown species must raise rather than silently default.
+    try:
+        reach.chabc_stub_reach("nonasaccharide")
+    except ValueError:
+        pass
+    else:
+        fails.append("chabc_stub_reach accepted an unknown species")
 
     return fails
 

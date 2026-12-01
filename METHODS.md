@@ -290,6 +290,95 @@ are likely and the coil path becomes load-bearing. `reach.extended_bound_is_info
 reports whether the extended bound can still be quoted for a given
 separation.
 
+## 5b. The ChABC residual stub -- composition corrected (2026-12-01)
+
+The stub reach is this project's main false-negative risk: if the glycan
+ChABC leaves behind can still span the linker to the cleavage bond, a
+null result in the ChABC-first arm is uninformative rather than evidence
+against H1. It had been quoted as **2.67 nm** in HYPOTHESES.md as prose,
+computed by hand as `cs_chain_reach(3)` -- three CS disaccharides -- and
+it was not in the code and not tested. It is now
+`reach.chabc_stub_reach()` with cases in `tests/test_verified_facts.py`.
+
+**The composition was wrong.** Chondroitinase ABC leaves a
+**hexasaccharide**, and only a third of it is chondroitin:
+
+| Part | Sugars | Why it survives |
+| --- | --- | --- |
+| Linkage region, GlcA-Gal-Gal-Xyl-O-Ser | **4** | not chondroitin, not a chondroitinase substrate, so no amount of exolyase processivity removes it |
+| One unsaturated CS disaccharide, dehydrated at the terminal GlcA | **2** | left by the beta-elimination mechanism |
+
+The hexasaccharide is the predominant species, ~90% of linkage-region
+variants after ChABC depolymerisation, with longer variants also
+present. Chondroitinase **AC** instead leaves the bare linkage
+tetrasaccharide; a bikunin-type linkage missing one Gal leaves a
+pentasaccharide. Sources:
+https://pmc.ncbi.nlm.nih.gov/articles/PMC4288262/,
+https://pmc.ncbi.nlm.nih.gov/articles/PMC10424144/,
+https://www.mcponline.org/article/S1535-9476(21)00047-5/fulltext
+
+**The number survived the correction exactly, and that is a
+coincidence.** Six monosaccharides and three CS disaccharides have the
+same sugar count, so with a per-sugar rise of 0.93/2 = 0.465 nm the
+contour is identical and the reach is 2.670 nm either way. The old model
+was right by arithmetic accident, not by physics. A test now asserts the
+equality so that if any constant change breaks the coincidence, it is
+reported rather than allowed to drift.
+
+**Rise is now quoted per monosaccharide**, since two thirds of the stub
+is not a CS helix. Applying the CS helical rise to the linkage region is
+an **assumption**, flagged in the function's return value. It is the
+weakest part of this estimate and no measured rise for the linkage
+region was found.
+
+### What the correction bought: the number is robust where the chain's is not
+
+| Species | Sugars | Contour | Reach | Reach/contour |
+| --- | --- | --- | --- | --- |
+| Tetrasaccharide (chondroitinase AC) | 4 | 1.86 nm | **1.81 nm** | 0.97 |
+| Pentasaccharide (bikunin-type) | 5 | 2.33 nm | **2.24 nm** | 0.96 |
+| **Hexasaccharide (ChABC)** | 6 | 2.79 nm | **2.67 nm** | 0.96 |
+| Octasaccharide (longer variant) | 8 | 3.72 nm | **3.51 nm** | 0.94 |
+
+Every stub is **effectively a rigid rod** -- contour far below any
+persistence length in the module -- so the worm-like chain correction
+costs 3-6% and the stub reach barely depends on persistence length. This
+is the opposite of the full-chain case, where the WLC model does the
+work. **So the stub number does not rest on the most uncertain constant
+in this repository**, which is worth knowing given that CS persistence
+length spans 8-13 nm across methods and was wrong by a factor of 2.5
+until section 5 was written.
+
+### The experimental finding: chondroitinase AC is the cleaner control
+
+Against brevican's d = 18 linker (extended 6.30 nm, coil 2.17 nm):
+
+| Species | Stub reach | vs coil | Verdict |
+| --- | --- | --- | --- |
+| Tetrasaccharide (**AC**) | 1.81 nm | **0.83x** | **cannot reach the bond** |
+| Pentasaccharide | 2.24 nm | 1.03x | ambiguous, marginal |
+| Hexasaccharide (**ABC**) | 2.67 nm | 1.23x | **ambiguous** |
+| Octasaccharide | 3.51 nm | 1.62x | ambiguous, worse |
+
+No stub reaches a fully **extended** linker, so none of this is fatal.
+But the ChABC stub clears the **coil** estimate, which is the physically
+relevant one at this separation -- hence the standing warning that the
+ChABC-first arm tests "chain truncated", not "chain absent".
+
+**And chondroitinase AC leaves a stub that clears neither.** It is
+therefore the better chain-removal control for this specific question,
+which was not previously noticed anywhere in the project.
+
+**The caveat, and it is real.** AC and ABC are not interchangeable: ABC
+accepts both uronic acid epimers and so handles dermatan-sulfate-like
+IdoA-containing regions that AC cannot cleave. Substituting AC would
+leave any such regions intact, which is a different incompleteness
+rather than a cleaner experiment. The honest statement is that **AC is
+the better control for stub length and a worse one for chain coverage**,
+and the two enzymes should be run as separate arms rather than one
+replacing the other. Neither substitutes for a genuinely chain-free
+background -- a xylosyltransferase-null line or a Ser-to-Ala mutant.
+
 ---
 
 ## 6. Numbering conflict -- RESOLVED (2026-11-25)

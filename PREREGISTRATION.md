@@ -237,6 +237,8 @@ Six arms per chain-bearing substrate, after `HYPOTHESES.md`:
 4. **ChABC -> wash -> ADAMTS-4**
 5. **ADAMTS-4 -> wash -> ChABC**
 6. ChABC + ADAMTS-4 simultaneously
+7. **Chondroitinase AC -> wash -> ADAMTS-4** (stub-length control; see
+   section 9)
 
 Arms 4 and 5 carry the result; 2, 3 and 6 make them interpretable. The
 washes are load-bearing: without enzyme removal between steps, arm 5
@@ -379,14 +381,28 @@ These are registered now because each one is a ready-made excuse for a
 null result. Writing them down in advance is the point of the exercise.
 
 - **ChABC truncates; it does not shave clean.** It leaves a residual
-  stub, treated here as a hexasaccharide -- three disaccharides, reach
-  **2.67 nm**. Against brevican's fully extended linker (6.30 nm) the
-  stub cannot reach the bond; against the worm-like coil estimate
-  (2.17 nm) it marginally can. **Therefore: a null in arm 4 will be
-  reported as ambiguous, not as evidence against H1.** This design tests
-  "chain truncated to six sugars", not "chain absent". A genuinely
-  chain-free test needs a xylosyltransferase-null background or a
-  Ser-to-Ala mutant at the attachment site.
+  **hexasaccharide** -- four sugars of chondroitinase-resistant linkage
+  region plus one CS disaccharide -- with a reach of **2.67 nm**
+  (`reach.chabc_stub_reach()`, METHODS.md 5b). Against brevican's fully
+  extended linker (6.30 nm) the stub cannot reach the bond; against the
+  worm-like coil estimate (2.17 nm) it can, at 1.23x. **Therefore: a
+  null in arm 4 will be reported as ambiguous, not as evidence against
+  H1.** This design tests "chain truncated to six sugars", not "chain
+  absent". A genuinely chain-free test needs a xylosyltransferase-null
+  background or a Ser-to-Ala mutant at the attachment site.
+- **Longer stub variants make this worse, and are registered now.** The
+  hexasaccharide is ~90% of species but octasaccharide variants occur,
+  reaching 3.51 nm (1.62x the coil linker). **Therefore: the stub
+  limitation will not be re-scoped after the fact by appealing to stub
+  heterogeneity.**
+- **A chondroitinase AC arm is added, and is not a substitute for ABC.**
+  AC leaves the bare linkage tetrasaccharide, 1.81 nm, which clears
+  neither linker bound -- so it is the cleaner test of stub length. But
+  AC cannot cleave IdoA-containing regions that ABC handles, so it
+  removes less chain overall. **Registered as an additional arm, with
+  both results reported**; a disagreement between the AC and ABC arms is
+  itself the informative outcome and will not be reported as one
+  superseding the other.
 - **Occupancy caps the H1 effect.** If only a fraction of molecules
   carry a chain, that fraction is the ceiling. **Therefore: a null in
   arm 4 with low measured occupancy will be reported as uninformative,
@@ -431,6 +447,7 @@ null result. Writing them down in advance is the point of the exercise.
 | 2026-11-30 | Section 3a: cleared J Proteomics 2021; narrowed the prior-art claim | That paper tests no CS removal, so the ADAMTS-4 sign is unpublished. Also corrected an over-reading: Foulcer 2014 was a CS-requirement test, not a shielding test |
 | 2026-12-01 | Restructured section 3: registered per-substrate predictions (H1 brevican, H2 V1); V1 became a gating positive control rather than a second primary arm | H2 is already shown for ADAMTS5 at the V1 bond, so V1's value is as an assay gate; brevican is the only substrate where no chain-removal experiment has been run with any protease. Also recorded that H1 and H2 are not mutually exclusive within one substrate |
 | 2026-12-01 | Section 5 readout tightened to bond-specific | ADAMTS-4 cuts versican at additional sites (GAPS.md G12), so a fragment-size readout could mistake one cut for another |
+| 2026-12-01 | Section 9: stub composition corrected; chondroitinase AC added as an arm; longer stub variants pre-committed | The ChABC stub is 4 linkage sugars + 1 CS disaccharide, not 3 CS disaccharides. AC leaves a stub that reaches neither linker bound, so it is the cleaner stub-length control -- but it cleaves less chain, so it is an extra arm, not a replacement. See METHODS.md 5b |
 
 Amendments after signing are permitted but are logged here with the
 date and the reason, and any amendment made after data collection has

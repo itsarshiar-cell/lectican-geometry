@@ -244,3 +244,141 @@ def sensitivity_sweep(separation_residues, n_disaccharides_range=(20, 44, 60)):
     worst["ratio_vs_extended"] = worst["chain_reach_nm"] / extended if extended else float("inf")
     worst["covers_site"] = worst["chain_reach_nm"] > extended
     return worst
+
+
+# --- the ChABC residual stub ------------------------------------------
+# Chondroitinase ABC does not shave the serine clean. It leaves a
+# residual glycan, and the composition matters because this repository
+# previously modelled it as three CS disaccharides, which it is not.
+#
+# The canonical remnant (ChABC, and ChABC B) is a HEXASACCHARIDE:
+#   - the CS-protein linkage region tetrasaccharide, GlcA-Gal-Gal-Xyl-O-Ser,
+#     which is NOT chondroitin and is NOT a chondroitinase substrate, so
+#     it survives digestion however processive the exolyase is; plus
+#   - ONE unsaturated CS disaccharide, dehydrated at the terminal GlcA.
+# So of the six sugars, FOUR are linkage region and TWO are CS.
+# Reported as the predominant species (~90%) after ChABC depolymerisation,
+# with longer variants also present; chondroitinase AC instead leaves the
+# bare tetrasaccharide, and a bikunin-type linkage missing one Gal leaves
+# a pentasaccharide. Sources in METHODS.md section 5b.
+#
+# Axial rise is therefore quoted PER MONOSACCHARIDE, not per CS
+# disaccharide, since two thirds of the stub is not a CS helix. The value
+# is derived from the same X-ray helical rise used for CS
+# (0.93 nm per disaccharide => 0.465 nm per sugar) and applying it to the
+# linkage region is an ASSUMPTION, flagged in the return value.
+SUGAR_RISE_NM = CS_CONTOUR_PER_DISACCHARIDE_NM / 2.0
+SUGAR_RISE_RANGE_NM = (CS_CONTOUR_RANGE_NM[0] / 2.0, CS_CONTOUR_RANGE_NM[1] / 2.0)
+
+# Residual stub species, in monosaccharides.
+STUB_SPECIES = {
+    "tetrasaccharide": 4,   # chondroitinase AC; linkage region alone
+    "pentasaccharide": 5,   # bikunin-type linkage, one Gal short
+    "hexasaccharide": 6,    # ChABC, the ~90% species: linkage + 1 CS disacch.
+    "octasaccharide": 8,    # a longer variant; the worst case for a false negative
+}
+
+
+def chabc_stub_reach(species="hexasaccharide", sugar_rise_nm=SUGAR_RISE_NM):
+    """How far can the glycan ChABC leaves behind still reach, in nm?
+
+    This is the project's main FALSE-NEGATIVE risk, not a supporting
+    detail. If the stub can still span the linker to the cleavage bond,
+    then a null result in the ChABC-first arm of the experiment is
+    uninformative rather than evidence against H1 -- the chain was
+    truncated, not removed.
+
+    WHY THIS IS NOT `cs_chain_reach(3)`
+    -----------------------------------
+    It used to be. Three CS disaccharides and a hexasaccharide stub have
+    the same sugar COUNT, so the contour lengths agree, but they are not
+    the same molecule: four of the six sugars are linkage region, which
+    has no CS helix and is not a chondroitinase substrate. Modelling it
+    as CS was a composition error that happened not to change the number.
+    It is written out explicitly here so the coincidence is visible
+    rather than load-bearing.
+
+    AND THE MODEL BARELY MATTERS AT THIS LENGTH
+    -------------------------------------------
+    The stub's contour (~2.8 nm) is far below any persistence length in
+    this module (CS: 10.3 nm), so it is effectively a rigid rod and the
+    worm-like chain correction costs only a few percent. `rod_fraction`
+    reports reach/contour. This is the opposite of the full-chain case,
+    where the WLC model does the work -- so the stub number is robust
+    against the persistence length, which is the single most uncertain
+    constant in this repository.
+    """
+    if species not in STUB_SPECIES:
+        raise ValueError(
+            "unknown stub species %r; expected one of %s"
+            % (species, sorted(STUB_SPECIES))
+        )
+    n_sugars = STUB_SPECIES[species]
+    contour = sugar_rise_nm * n_sugars
+    reach = _wlc_end_to_end(CS_PERSISTENCE_NM, contour)
+    return {
+        "species": species,
+        "n_sugars": n_sugars,
+        "n_linkage_sugars": min(n_sugars, 4),
+        "n_cs_sugars": max(0, n_sugars - 4),
+        "sugar_rise_nm": sugar_rise_nm,
+        "contour_nm": contour,
+        "reach_nm": reach,
+        # ~1.0 means a rigid rod: the WLC model is doing almost nothing.
+        "rod_fraction": reach / contour if contour else 0.0,
+        # The linkage region is not a CS helix; its rise is assumed, not measured.
+        "rise_assumed_for_linkage_region": True,
+    }
+
+
+def stub_false_negative_risk(separation_residues, species="hexasaccharide"):
+    """Can the ChABC stub still cover the cleavage bond?
+
+    Compares the stub against BOTH linker bounds, because the answer
+    differs between them and the difference is the whole point:
+
+      - vs the fully extended linker: if the stub is shorter, it cannot
+        reach under any backbone conformation. A clean negative.
+      - vs the worm-like coil estimate: a real, relaxed linker is much
+        shorter than extended, so the stub may well reach it.
+
+    For brevican (d = 18) the stub clears the coil estimate and not the
+    extended one, which is exactly the uncomfortable middle: the honest
+    reading is that the ChABC-first arm is AMBIGUOUS, and that a
+    genuinely chain-free control needs a xylosyltransferase-null
+    background or a Ser-to-Ala mutant rather than an enzyme.
+    """
+    stub = chabc_stub_reach(species)
+    extended = peptide_extended_reach(separation_residues)
+    coil = peptide_coil_reach(separation_residues)
+    reaches_coil = stub["reach_nm"] > coil
+    reaches_extended = stub["reach_nm"] > extended
+    if reaches_extended:
+        verdict = "stub reaches the bond under any conformation"
+    elif reaches_coil:
+        verdict = "ambiguous -- stub reaches a relaxed linker but not an extended one"
+    else:
+        verdict = "stub cannot reach the bond"
+    return {
+        "separation_residues": separation_residues,
+        "species": species,
+        "stub_reach_nm": stub["reach_nm"],
+        "linker_extended_nm": extended,
+        "linker_coil_nm": coil,
+        "ratio_vs_coil": stub["reach_nm"] / coil if coil else float("inf"),
+        "ratio_vs_extended": stub["reach_nm"] / extended if extended else float("inf"),
+        "reaches_vs_coil": reaches_coil,
+        "reaches_vs_extended": reaches_extended,
+        "verdict": verdict,
+    }
+
+
+def stub_species_sweep(separation_residues):
+    """Every stub species against one separation, worst case last.
+
+    The hexasaccharide is the ~90% species, but longer variants are
+    reported, and a longer stub is the worse case for H1. Sweeping makes
+    the exposure visible instead of resting on the modal species.
+    """
+    order = sorted(STUB_SPECIES, key=lambda s: STUB_SPECIES[s])
+    return [stub_false_negative_risk(separation_residues, s) for s in order]

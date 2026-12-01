@@ -11,7 +11,33 @@ being worked on *now*.
 
 ## A1 -- Compute the ChABC stub reach in code, and fix what it is made of
 
-**Status: not started. The number exists only as prose.**
+**Status: DONE 2026-12-01.** `reach.chabc_stub_reach()`,
+`reach.stub_false_negative_risk()` and `reach.stub_species_sweep()`
+exist, with `stub_check()` in `tests/test_verified_facts.py`.
+Composition resolved and recorded in METHODS.md 5b.
+
+**What was found.**
+
+- The stub is **4 chondroitinase-resistant linkage sugars + 1 CS
+  disaccharide**, not 3 CS disaccharides. The old model was wrong about
+  the molecule.
+- **The number survived exactly** -- 2.670 nm either way -- because six
+  sugars and three disaccharides share a contour. An arithmetic
+  accident, now asserted by a test so it cannot drift unnoticed.
+- **The stub is rod-like** (reach/contour 0.94-0.97), so unlike the
+  chain reach it does not depend on persistence length -- the constant
+  that was wrong by 2.5x until METHODS.md 5 was written.
+- **Chondroitinase AC leaves a stub that reaches neither linker bound**
+  (1.81 nm vs a 2.17 nm coil linker), making it the cleaner stub-length
+  control. Added to PREREGISTRATION.md as arm 7, not as a replacement
+  for ABC, since AC cannot cleave IdoA-containing regions.
+
+**Residual weakness, deliberately left open:** the per-sugar rise
+(0.465 nm) is derived from the CS helical rise and applied to the
+linkage region, which is not a CS helix. No measured rise for the
+linkage region was found. The function flags this in its return value.
+
+<details><summary>Original statement of the aim</summary>
 
 `HYPOTHESES.md` states a ChABC stub reach of **2.67 nm** (three
 disaccharides) and uses it to argue that a null result in the
@@ -41,6 +67,8 @@ though it were settled.
 
 **Why it is first.** Every other aim here is bookkeeping. This one
 changes a number that an experimental interpretation rests on.
+
+</details>
 
 ---
 

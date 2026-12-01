@@ -342,15 +342,26 @@ hypotheses differ on.
   comfortable.**
 
   The glycoproteomics workflows that map these sites run ChABC and then
-  search for a **residual hexasaccharide** -- the Toledo and Noborn
-  methods literally label the modification `Res 6-mer`. Six sugars is
-  three disaccharides, so by this repository's own sourced constants:
+  search for a **residual hexasaccharide**. **Six sugars is not three CS
+  disaccharides**, which is how this file used to model it: four of the
+  six are the chondroitinase-resistant linkage region
+  (GlcA-Gal-Gal-Xyl-O-Ser) and only two are CS. The composition is
+  corrected and the number is now computed and tested
+  (`reach.chabc_stub_reach()`, METHODS.md 5b) rather than quoted:
 
   | | Reach |
   | --- | --- |
-  | ChABC stub, 3 disaccharides | **2.67 nm** |
+  | Chondroitinase **AC** stub, tetrasaccharide | 1.81 nm |
+  | **ChABC** stub, hexasaccharide | **2.67 nm** |
+  | ChABC stub, octasaccharide variant | 3.51 nm |
   | Brevican linker, fully extended | 6.30 nm |
   | Brevican linker, as a worm-like coil | **2.17 nm** |
+
+  The 2.67 nm figure is unchanged, because six sugars and three
+  disaccharides have the same contour -- the old model was right by
+  arithmetic accident. Unlike the chain reach, the stub is rod-like
+  (reach/contour 0.96) so this number does **not** depend on the
+  persistence length.
 
   So against the **conservative** bound the stub clearly cannot reach
   the bond (2.67 < 6.30). Against the **coil** estimate it marginally
@@ -364,6 +375,14 @@ hypotheses differ on.
   "chain absent", and that a genuinely chain-free control would need
   something other than ChABC: a xylosyltransferase-null background, or a
   Ser-to-Ala mutant at the attachment site.
+
+  **New, and actionable: chondroitinase AC leaves a stub that cannot
+  reach the bond at all** (1.81 nm against a 2.17 nm coil linker),
+  because it leaves the bare linkage tetrasaccharide where ABC leaves
+  the hexasaccharide. AC is therefore the better control for *stub
+  length*. It is a worse one for *chain coverage* -- ABC accepts both
+  uronic acid epimers and AC cannot cleave IdoA-containing regions -- so
+  the two belong as separate arms, not as substitutes. See METHODS.md 5b.
 - **Dose matters.** Fixed-dose comparisons can show "more than additive"
   only crudely. A proper synergy claim (Loewe additivity / Bliss
   independence) needs a dose-response surface for both enzymes.
