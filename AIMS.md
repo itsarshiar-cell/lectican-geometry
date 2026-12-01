@@ -74,7 +74,25 @@ changes a number that an experimental interpretation rests on.
 
 ## A2 -- Decide the single-bond question (G12)
 
-**Status: gap logged today, decision outstanding.**
+**Status: DONE 2026-12-01. Decision: model the canonical bond only, and
+say so.** Recorded in `GAPS.md` G12; scope sentence added to
+`README.md`.
+
+The schema change was rejected: the additional ADAMTS-4 sites are
+z-score-ranked MS candidates from one study, and populating a per-bond
+model with them would push unvalidated positions into every verdict the
+repo produces. A wider model on weaker inputs is not an improvement.
+
+**What made the decision cheap**, checked today: brevican has a
+**single known** ADAMTS-4 site -- rat Glu395-Ser396 = human
+Glu400-Ser401 -- so the project's one conservative-regime result is not
+exposed to bond multiplicity. The cost falls on versican, whose
+verdicts are now explicitly bond-conditional.
+
+**Reopens if** the 2021 sites are independently validated, or if a
+second bond is mapped on brevican.
+
+<details><summary>Original statement of the aim</summary>
 
 `GAPS.md` G12 records that every `d` in this project is measured to one
 cleavage bond per substrate, and that ADAMTS-4 cleaves versican in more
@@ -91,11 +109,32 @@ places than that.
 Not both, and not neither. The current state -- a single-bond model that
 does not say it is one -- is the only unacceptable outcome.
 
+</details>
+
 ---
 
 ## A3 -- Restate G9 structurally
 
-**Status: the content is in `STRUCTURE.md`; G9 has not been updated.**
+**Status: DONE 2026-12-01.** G9 now carries the restatement.
+
+**The sharpened claim:** the span the window model must traverse is
+~290-370 residues, from the end of the catalytic domain (~428) to the
+spacer exosites (717-795), and the TSR segment at 557-628 **had no
+electron density** in PDB 3b2z. The region the model needs to measure
+across is the region that was unresolved.
+
+**So "wait for a full-length structure" is not the fix.** If that
+linker is flexible, the catalytic-to-spacer separation is a
+distribution, not a distance. Crosslinking MS and SAXS -- which report
+ensembles and overall dimensions -- are arguably *more* useful here
+than a crystal structure, which inverts the usual ordering of evidence.
+
+G9 also now records the 167-fold vs 19-fold spacer-deletion result, and
+states plainly that it strengthens H2's *mechanism* without making the
+model more *computable*. Those are separate things and the entry says
+so, to stop it being read as progress toward parameterisation.
+
+<details><summary>Original statement of the aim</summary>
 
 G9 says the H2 window is blocked because no full-length ADAMTS-4
 structure exists. `STRUCTURE.md` 1 shows the problem is worse: the
@@ -107,6 +146,8 @@ model.
 
 **Done when** G9 carries that paragraph, so nobody treats "wait for a
 structure" as the fix.
+
+</details>
 
 ---
 

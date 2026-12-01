@@ -39,6 +39,16 @@ make H2 computationally testable, and **deferred** -- see GAPS.md G9. If
 that ever changes, this section is the first thing that must change
 with it.
 
+**One cleavage bond per substrate.** Every separation this repository
+reports is measured to the canonical, neoepitope-generating ADAMTS-4
+bond -- brevican Glu400-Ser401, versican Glu441-Ala442 and its isoform
+equivalents. ADAMTS-4 is known to cleave versican elsewhere as well, so
+**the versican verdicts are conditional on that bond** and say nothing
+about cleavage at the other reported sites. Brevican has a single known
+ADAMTS-4 site, so its result is not exposed to this. The decision was
+taken deliberately rather than by default -- see GAPS.md G12 for why the
+additional sites are not modelled and what would change that.
+
 ---
 
 ## Running it

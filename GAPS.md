@@ -602,6 +602,47 @@ the grounds that changing the project's self-description to enable a
 model that cannot currently be parameterised buys nothing. Revisit if
 any of the four items above appears.
 
+**Restated structurally (2026-12-01, AIMS.md A3). The blocker is worse
+than "no structure exists", and a structure would not by itself fix
+it.** See STRUCTURE.md 1 for the domain map. The relevant spans:
+
+| | |
+| --- | --- |
+| Catalytic domain ends | ~**428** |
+| Spacer exosites (hypervariable loops) | **717-724** and **788-795** |
+| Span the model must traverse | roughly **290-370 residues** |
+| State of that span in PDB 3b2z | the TSR segment **557-628 had no electron density** |
+
+So the one region the window model needs to measure across is precisely
+the region that was unresolved in the only structure available. **If
+that linker is genuinely flexible, the catalytic-to-spacer separation is
+a distribution, not a distance**, and H2's window would have to be
+modelled as a range of enzyme conformations rather than a fixed
+geometry -- a harder problem than parameterising one number, and one
+that the worm-like chain machinery in `reach.py` is not set up for.
+
+**Consequence: "wait for a full-length structure" is not the fix.** A
+cryo-EM structure would give one conformation, or a resolved average,
+and neither licenses a single catalytic-to-spacer distance if the linker
+samples many. The items in the list above should be read accordingly --
+crosslinking MS (which reports a distance *distribution* over an
+ensemble) and SAXS (which reports an overall dimension) are arguably
+*more* informative here than a crystal structure, which is the opposite
+of the usual ordering.
+
+**What makes this more than pedantry.** There is now an independent
+structural argument that ADAMTS-4 engages substrate through that distant
+spacer region, and it is quantitative: deleting the spacer costs
+ADAMTS-5 19-fold in versicanase activity and **ADAMTS-4 167-fold**
+(Santamaria et al. 2019,
+https://pmc.ncbi.nlm.nih.gov/articles/PMC6662762/). That strengthens the
+case that H2's mechanism operates for ADAMTS-4 -- see PREREGISTRATION.md
+3, which registers H2 for the versican V1 arm on exactly this basis --
+while leaving its geometry as unmeasurable as before. **The mechanism
+became better supported and the model did not become more
+computable.** Those are separate things and this entry should not be
+read as progress toward the latter.
+
 Note that the same structural data would also help **G7**: aggrecan's
 folded G2 domain could be modelled as a rigid spacer of known length
 between two flexible segments, instead of forcing a refusal to produce
@@ -864,16 +905,46 @@ only one anyone asked about. A single-bond model is a defensible scope
 decision; it was simply never written down as one, so it was never
 available to be doubted.
 
-**What would close it.**
+**DECIDED 2026-12-01 (AIMS.md A2): this project models the canonical
+neoepitope-generating bond only, and now says so.**
 
-1. A decision, recorded, on whether this project models the canonical
-   neoepitope-generating bond only, and a README sentence saying so.
-2. If not: `targets.py` gains a list of bonds per target, `d_profile`
-   emits one row per (bond, site) pair, and the verdict becomes
-   per-bond. This is a schema change, not a parameter change.
-3. Independent validation of the 2021 ADAMTS-4 sites before they are
-   treated as real bonds. One MS study with z-score ranking is a
-   candidate list.
+Option 1 of the three below was taken. `README.md` carries the scope
+sentence; this entry records why.
+
+**Why not the schema change.** The additional ADAMTS-4 sites are
+z-score-ranked MS candidates benchmarked against the known site, from a
+single study, not independently validated bonds. Populating a per-bond
+model with them would propagate unvalidated positions into every
+geometric verdict the repository produces, which is the failure mode G3
+and G10 exist to prevent. A wider model built on weaker inputs is not
+an improvement.
+
+**Why the decision is cheap for the headline result.** Checked
+2026-12-01: brevican has a **single known** ADAMTS-4 cleavage site in
+the literature -- rat Glu395-Ser396, equal to human Glu400-Ser401
+(https://www.jbc.org/article/S0021-9258(19)66117-X/fulltext). The one
+conservative-regime result in this project (brevican, d = 18, G11) is
+therefore not exposed to bond multiplicity at all. No count of
+ADAMTS-4 brevican sites was found, so this is "one known", not "only
+one".
+
+**What it does cost: the versican verdicts are now explicitly
+bond-conditional.** Versican *is* multi-site for ADAMTS-4. Every
+versican `d` in `results/d_profile.csv` is a separation from
+Glu441-Ala442 (or its V0/V2 equivalents) and says nothing about
+cleavage at Phe253-His254 or in the 1122-1151 region. That is a stated
+limitation now rather than an unstated one.
+
+**What would reopen it.**
+
+1. Independent validation of the 2021 ADAMTS-4 sites -- orthogonal
+   method, or a neoepitope antibody against one of them. Then the
+   schema change is worth doing.
+2. A second mapped bond on **brevican**, which would expose the one
+   result the project currently leans on.
+3. If reopened: `targets.py` gains a list of bonds per target,
+   `d_profile` emits one row per (bond, site) pair, and the verdict
+   becomes per-bond. A schema change, not a parameter change.
 
 **Consequence for the pre-registration.** The readout must be specific
 to the registered bond. A fragment-size or total-degradation readout
