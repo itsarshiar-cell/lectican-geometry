@@ -1,7 +1,24 @@
 # Pre-registration -- ADAMTS-4 cleavage of lecticans under chain removal
 
-**Status: DRAFT, not signed.** Nothing here is committed until the
-open items in section 10 are closed. Once signed, sections 2-7 are
+**Status: DRAFT, not signed. The panel is settled; the signature is
+not available yet.**
+
+As of 2026-12-01 the substrate panel is final -- three arms, brevican,
+versican V1 and versican V3 -- and section 7 is struck. That was the
+last *design* decision. It is recorded here because "the panel is
+signed off" and "the registration is signed" are different claims and
+should not be allowed to blur: **five items in section 10 remain open,
+and four of them have to close before a signature means anything.**
+
+The one that actually blocks it is section 6: the registration states
+predicted directions with no effect-size threshold, no replicate number
+and no statistical test. A registered direction without a threshold is
+still movable after the fact, which is the thing pre-registration
+exists to prevent. Signing now would produce a document that looks
+binding and is not.
+
+Nothing here is committed until the open items in section 10 are
+closed. Once signed, sections 2-7 are
 frozen: the hypotheses, the substrate panel, the endpoint and the
 decision rules cannot be changed after any data is seen. Sections 8-9
 exist so that the known weaknesses cannot be re-deployed afterwards as
@@ -30,21 +47,21 @@ measured.
 
 ---
 
-## 2. The substrate panel -- four arms (FROZEN ON SIGNING)
+## 2. The substrate panel -- three arms (FROZEN ON SIGNING)
 
 | Substrate | GAG domains | Cleavage bond (P1-P1') | Role |
 | --- | --- | --- | --- |
 | **Brevican** (human) | -- | Glu400-Ser401 | **Primary, and the only novel arm.** H1's strongest case: nearest attachment site at `d` = 18 residues, the tightest separation in the scan. No chain-removal experiment has ever been run on brevican with any protease |
 | **Versican V1** (human) | GAG-beta | Glu441-Ala442 | **Positive control for chain-dependence**, and a near-replication. The substrate and bond on which ADAMTS5 chain-dependent docking was shown; predicted to reproduce it with ADAMTS-4 |
-| **Versican V2** (human) | GAG-alpha | Glu405 | Secondary. Third chain-bearing separation; extends the `d` range |
+| ~~Versican V2~~ (human) | GAG-alpha | Glu405 | **DROPPED 2026-12-01** -- no commercial source and no funded construct. Was the third chain-bearing separation |
 | **Versican V3** (human) | neither | (V0-equivalent bond absent) | Control. Carries no GAG domains, so H1 and H2 predict the *same* thing: no ChABC effect |
 
-**Why these four and not others.** Brevican and V1 are chosen because
+**Why these three and not others.** Brevican and V1 are chosen because
 each is the substrate most favourable to a *different* hypothesis, and
 because that asymmetry gives the design its control structure: **V1's
 expected answer is already known for a related protease, so it tests the
 assay; brevican's is not known for any protease, so it tests the
-biology.** V2 adds a third separation. V3 is an assay control, **not** a
+biology.** V3 is an assay control, **not** a
 hypothesis arm -- registered as a control in advance precisely so that a
 null there cannot later be reported as a failed test of anything.
 
@@ -66,12 +83,12 @@ is not, and V1 must be expressed in-house:
 | Versican V2 | **no commercial source found** | Only route in the literature is purification from bovine brain (JBC 1990s); recombinant GAG-alpha exists as antibody immunogen fragments only |
 | Versican V3 | R&D Systems 3054-VN, CHO-derived, ~EUR 743 per 50 ug | Available. Glycanation is irrelevant here by construction |
 
-**Consequence: V2 is a stretch arm, not a committed one.** It requires
-either brain purification or a custom construct. If it is not secured,
-the panel signs as three arms -- brevican, V1, V3 -- and section 7's
-`d` series drops to two points, which cannot support even an
-exploratory shape claim. In that case section 7 is struck rather than
-weakened.
+**RESOLVED 2026-12-01: V2 is dropped and the panel is three arms --
+brevican, V1, V3.** Neither brain purification nor a custom construct
+was funded, so the `d` series falls to two chain-bearing points and
+**section 7 is struck** rather than kept with a caveat. The three
+remaining arms are each obtainable: two off the shelf, one by
+transient transfection.
 
 **Aggrecan is excluded.** A folded domain lies between the cut and every
 candidate site, so the geometry yields `NO_VERDICT` for all of them
@@ -82,7 +99,7 @@ untested.
 
 ## 3. Pre-registered hypotheses and the primary prediction
 
-For each **chain-bearing** substrate (brevican, V1, V2), ChABC
+For each **chain-bearing** substrate (brevican, V1), ChABC
 pre-treatment changes ADAMTS-4 cleavage as follows:
 
 | | Mechanism | Predicted sign of ChABC pre-treatment |
@@ -103,7 +120,6 @@ registered is a split:
 | --- | --- | --- |
 | **Brevican** | **H1 -- increase** | `d` = 18, the tightest separation in the scan; bond and site in one disordered span, so a chain has no room to do anything but obstruct |
 | **Versican V1** | **H2 -- decrease** | Foulcer 2014 for ADAMTS5 at this bond; and ADAMTS-4 is *more* ancillary-domain-dependent than ADAMTS5, not less (section 3a) |
-| **Versican V2** | none registered | exploratory arm |
 | **Versican V3** | **no change** | no GAG domains |
 
 Registering opposite signs on two substrates is a harder commitment than
@@ -125,7 +141,8 @@ parameters.** It is a within-substrate comparison -- same protein, same
 bond, same preparation, +/- ChABC -- so sequence, chain length, chain
 number, occupancy and isoform context are identical across the compared
 arms and cancel. This is what makes it confirmatory. Any
-*cross*-substrate comparison is confounded (see section 7).
+*cross*-substrate comparison is confounded, which is why the shape
+question is not registered at all (section 7).
 
 ### 3a. What is already published, and why the prediction is still open
 
@@ -178,14 +195,16 @@ could mistake one cut for another.
 
 *A chain-count series within one scaffold already exists in the
 literature*, which is a better instrument than the cross-substrate `d`
-comparison in section 7. Foulcer 2014's V-2GAG retains only Ser507 and
+comparison that section 7 used to attempt. Foulcer 2014's V-2GAG
+retains only Ser507 and
 Ser525 and was cleaved efficiently; its V-5GAG mutates four N-terminal
 sites (Ser507, Ser525, Gly645, Ser655). That varies chain number with
 the bond, the site spacing and the scaffold held fixed -- which is the
 second H2 discriminator in `HYPOTHESES.md` (ADAMTS5 required two
 N-terminal chains). **Not added to this registration**, because it needs
 constructs from those authors rather than purchased protein, but it is
-the obvious follow-on and is better than section 7.
+the obvious follow-on, and it is the reason section 7 could be struck
+without losing anything that was actually answerable.
 
 **Naming hazard:** Foulcer's "V-5GAG" (four sites mutated) and Martin's
 "V1-5GAG" (residues 21-694, five chains retained) are different
@@ -319,40 +338,46 @@ movable.
 
 ---
 
-## 7. Secondary and exploratory -- the shape in `d`
+## 7. STRUCK 2026-12-01 -- the shape in `d` is not registered
 
-Registered as **exploratory, non-confirmatory.** The panel gives three
-chain-bearing separations:
+**This section is deliberately left numbered and empty.** A
+pre-registration that renumbers its own sections destroys the ability to
+check what was registered when, so the heading stays and records the
+removal instead.
 
-| Substrate | nearest site, curated+predicted | nearest site, curated only |
-| --- | --- | --- |
-| Brevican | 18 | 18 |
-| Versican V1 | 66 | 120 |
-| Versican V2 | 161 | 254 |
+**What it used to contain.** An exploratory, non-confirmatory prediction
+about the *shape* of cleavage efficiency against separation `d` --
+monotonic under H1, a non-monotonic window under H2 -- across three
+chain-bearing substrates at `d` = 18 (brevican), 66/120 (versican V1)
+and 161/254 (versican V2).
 
-H1 predicts cleavage efficiency falling monotonically as `d` grows; H2
-predicts a non-monotonic optimum. **Three points cannot settle that**,
-and these three substrates differ in sequence, chain number, chain
-length, occupancy and isoform context, not only in `d`. Any pattern here
-has many explanations besides geometry.
+**Why it was struck.** Versican V2 is not obtainable (section 2), so the
+panel signs with **two** chain-bearing separations rather than three.
+Two points cannot distinguish a monotonic fall from a window: any two
+points are consistent with both. Keeping the section with two points
+would have registered a prediction that no outcome could bear on, which
+is worse than registering nothing -- it would create the appearance of a
+shape test and invite a post-hoc reading of whatever the two points did.
 
-It is registered anyway, with the prediction stated in advance, so that
-if a pattern appears it is on record as having been predicted rather
-than noticed. It will not be reported as a test of H1 versus H2.
+**Struck, not weakened.** The option of keeping it with a caveat was
+considered and rejected for that reason.
 
-**Site-source filter, fixed in advance:** `curated+predicted`, per the
-left-hand column. Both columns preserve the same ordering, but the
-values differ, so the filter is named now rather than chosen later.
+**What takes its place.** Nothing in this registration. The shape
+question needs either the linker-length series within one scaffold -- one
+substrate, one bond, one attachment site, linker lengthened by
+engineering -- or the existing chain-count constructs described in
+section 3a. Both are construct-design projects requiring material from
+other groups, and neither is registered here.
 
-**Enumeration, fixed in advance:** versican sites are registered in the
-isoform-local numbering shown above. Glu441-Ala442 in V1 equals
-Glu1428-Ala1429 in V0; a CI test in this repository guards that
-off-by-one.
+**Items fixed in advance that section 7 used to own, retained because
+they still bind sections 3 to 6:**
 
-**The clean version of this test is not in this panel.** It is a
-linker-length series within one scaffold -- one substrate, one bond, one
-attachment site, linker lengthened or shortened by engineering. That is
-a construct-design project and is not being pre-registered here.
+- **Site-source filter:** `curated+predicted`. Named now rather than
+  chosen later, since the alternative filter gives different `d` values
+  (V1: 66 vs 120).
+- **Enumeration:** versican sites are registered in isoform-local
+  numbering. Glu441-Ala442 in V1 equals Glu1428-Ala1429 in V0; a CI test
+  in this repository guards that off-by-one.
 
 ---
 
@@ -420,9 +445,8 @@ null result. Writing them down in advance is the point of the exercise.
 1. ~~Read J Proteomics 2021;249:104358.~~ **Closed 2026-11-30**: read in
    full via PMC8713443; it does not test CS removal. The V1 arm stands
    as a novel prediction, not a replication. See section 3a.
-2. **V2 sourcing** -- resolved as "not purchasable" (section 2). The
-   decision to be made is whether to fund a construct or brain
-   purification, or to sign the three-arm panel and strike section 7.
+2. ~~V2 sourcing.~~ **Closed 2026-12-01**: V2 dropped, section 7
+   struck, panel is three arms. See section 2.
 3. **V1 expression** -- confirm a lab able to express and purify
    glycanated V1, since no off-the-shelf product was found.
 4. **Replicate number and power**, and the effect size counted as a
@@ -448,6 +472,7 @@ null result. Writing them down in advance is the point of the exercise.
 | 2026-12-01 | Restructured section 3: registered per-substrate predictions (H1 brevican, H2 V1); V1 became a gating positive control rather than a second primary arm | H2 is already shown for ADAMTS5 at the V1 bond, so V1's value is as an assay gate; brevican is the only substrate where no chain-removal experiment has been run with any protease. Also recorded that H1 and H2 are not mutually exclusive within one substrate |
 | 2026-12-01 | Section 5 readout tightened to bond-specific | ADAMTS-4 cuts versican at additional sites (GAPS.md G12), so a fragment-size readout could mistake one cut for another |
 | 2026-12-01 | Section 9: stub composition corrected; chondroitinase AC added as an arm; longer stub variants pre-committed | The ChABC stub is 4 linkage sugars + 1 CS disaccharide, not 3 CS disaccharides. AC leaves a stub that reaches neither linker bound, so it is the cleaner stub-length control -- but it cleaves less chain, so it is an extra arm, not a replacement. See METHODS.md 5b |
+| 2026-12-01 | **Versican V2 dropped; section 7 struck.** Panel is three arms: brevican, V1, V3 | V2 has no commercial source and no construct was funded. Two chain-bearing `d` points cannot distinguish a monotonic fall from a window, so the shape prediction was struck rather than weakened -- keeping it would have registered a claim no outcome could bear on. All three remaining substrates are obtainable |
 
 Amendments after signing are permitted but are logged here with the
 date and the reason, and any amendment made after data collection has

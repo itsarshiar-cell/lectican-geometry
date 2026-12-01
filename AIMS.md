@@ -171,7 +171,26 @@ will run the assay, recorded as such.
 
 ## A5 -- V2: fund it or strike section 7
 
-**Status: sourcing resolved 2026-11-30; decision outstanding.**
+**Status: DONE 2026-12-01. Decision: drop V2, strike section 7, sign a
+three-arm panel** (brevican, V1, V3).
+
+Section 7 was **struck, not weakened**. Two chain-bearing `d` points
+cannot distinguish a monotonic fall from a window -- any two points fit
+both -- so keeping the section with a caveat would have registered a
+prediction no outcome could bear on, and invited a post-hoc reading of
+whatever the two points did. The section heading is retained and left
+empty, because a pre-registration that renumbers its own sections
+destroys the ability to check what was registered when.
+
+**Panel is now final.** That was the last design decision in the
+document.
+
+**But the registration still cannot be signed**, and the two should not
+be conflated: section 10 items 3-7 remain open, and section 6 -- no
+effect-size threshold, no replicate number, no test -- is the one that
+makes a signature meaningless if taken now. See A4.
+
+<details><summary>Original statement of the aim</summary>
 
 No commercial source for versican V2 exists (`PREREGISTRATION.md` 2).
 The options are to fund a construct or brain purification, or to sign a
@@ -180,6 +199,8 @@ even an exploratory shape claim.
 
 **Done when** the choice is recorded in the amendment log. This is a
 decision, not a task; it needs no work beyond making it.
+
+</details>
 
 ---
 
