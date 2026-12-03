@@ -59,7 +59,7 @@ tested because the GitHub runner image stopped shipping them.
 
 ```
 python3 tests/test_known_sites.py          # reproduces Yamada et al., including the over-call
-python3 tests/test_verified_facts.py       # sequence integrity, d=18, sourced-range sweep
+python3 tests/test_verified_facts.py       # sequence integrity, d=18, sourced-range sweep, ChABC stub
 python3 tests/test_isoform_numbering.py    # versican V1 441 <-> V0 1428, off-by-one guard
 python3 tests/test_rule_generalisation.py  # out-of-sample recall, rat and versican
 python3 src/run_all.py                     # every target that has a sequence
@@ -76,7 +76,8 @@ src/
   sequence_tools.py   read FASTA, 1-based residue lookup, verify a bond
   find_sites.py       the attachment-site scan
   isoforms.py         convert residue positions between isoform numberings
-  reach.py            polymer reach estimates + sensitivity sweep
+  reach.py            polymer reach estimates + sensitivity sweep,
+                      and the residual ChABC/ChAC stub reach
   d_profile.py        every site vs every bond, not just the nearest
   run_all.py          runs everything, writes results/
 tests/                four suites, all offline and deterministic
@@ -85,8 +86,9 @@ results/              generated CSVs; the committed snapshots are
 METHODS.md            provenance: every URL, every constant, every doubt
 HYPOTHESES.md         competing claims (H0-H3), constraints (C1-C2),
                       and the experiment that would discriminate them
-PREREGISTRATION.md    DRAFT -- the four-substrate panel, frozen endpoint
-                      and decision rules; open items block signing
+PREREGISTRATION.md    DRAFT -- the three-arm panel (brevican, versican V1,
+                      versican V3), frozen endpoint and decision rules;
+                      section 6 and section 10 items block signing
 STRUCTURE.md          ADAMTS-4 and ChABC architecture, only the parts
                       the geometry and the stub argument depend on
 AIMS.md               what is being worked on now
