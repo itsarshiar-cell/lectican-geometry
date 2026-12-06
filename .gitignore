@@ -16,3 +16,4 @@ results/*.csv
 !results/versican_v3_human_sites.csv
 !results/aggrecan_human_sites.csv
 !results/d_profile.csv
+!results/null_model.csv

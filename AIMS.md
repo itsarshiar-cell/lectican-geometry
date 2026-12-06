@@ -204,6 +204,41 @@ decision, not a task; it needs no work beyond making it.
 
 ---
 
+## A7 -- Give `d` a baseline (ADDED 2026-12-06)
+
+**Status: DONE 2026-12-06.** `src/null_model.py`,
+`tests/test_null_model.py`, `results/null_model.csv`, GAPS.md G13.
+
+Every verdict in this project rests on `d`, and `d` had no baseline.
+"18 residues is close" compared `d` to nothing.
+
+**The finding, and it is not the comfortable one.** Nothing in the panel
+reaches p <= 0.05. Brevican sits at p ~ 0.38 under both nulls: a
+randomly placed bond in the same flexible region lands within 18
+residues of an attachment site about 38% of the time. Versican is worse
+than chance -- its nearest site is *farther* from the bond than random
+placement gives, because its GAG domain is densely packed.
+
+**What it cost and what it bought.** Cost: any reading of the spacing as
+positioned or selected. That claim is now unavailable and none should be
+made. Bought: the reach result is unchanged, since reach is a claim
+about nanometres; and the mechanism's scope *widens*, because proximity
+following from domain architecture makes it the expected condition for
+lecticans rather than a brevican quirk.
+
+**Both readings were pre-committed** in the module docstring before the
+first run, so neither could be narrated afterwards. Whole-sequence
+shuffling was rejected as a null with the reason recorded, and the test
+suite asserts both nulls stay inside the flexible region so the
+confound cannot return quietly.
+
+**Why it was worth a day two weeks out.** It is the test a reviewer asks
+for first, and the project now answers it before being asked. It is also
+the only statistical result in the repository -- everything else is a
+deterministic measurement.
+
+---
+
 ## A6 -- Image analysis tool extension
 
 **Status: BLOCKED -- I cannot reconstruct what this aim is.**

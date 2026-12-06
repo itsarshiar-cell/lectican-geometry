@@ -41,11 +41,17 @@ jobs:
       - name: Rule generalisation test (out-of-sample, rat brevican)
         run: python tests/test_rule_generalisation.py
 
+      - name: Null model test (pinned p-values, seed 12345)
+        run: python tests/test_null_model.py
+
       - name: Analysis runs clean
         run: python src/run_all.py
 
       - name: d profile across all sites
         run: python src/d_profile.py
+
+      - name: Null model across all substrates
+        run: python src/null_model.py
 
       # The committed CSVs in results/ are snapshots of quoted claims
       # (see results/README.md). If re-running the analysis changes them,

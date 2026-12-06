@@ -62,6 +62,7 @@ python3 tests/test_known_sites.py          # reproduces Yamada et al., including
 python3 tests/test_verified_facts.py       # sequence integrity, d=18, sourced-range sweep, ChABC stub
 python3 tests/test_isoform_numbering.py    # versican V1 441 <-> V0 1428, off-by-one guard
 python3 tests/test_rule_generalisation.py  # out-of-sample recall, rat and versican
+python3 tests/test_null_model.py           # pinned Monte Carlo p-values, seed 12345
 python3 src/run_all.py                     # every target that has a sequence
 ```
 
@@ -79,8 +80,9 @@ src/
   reach.py            polymer reach estimates + sensitivity sweep,
                       and the residual ChABC/ChAC stub reach
   d_profile.py        every site vs every bond, not just the nearest
+  null_model.py       is the observed separation closer than chance?
   run_all.py          runs everything, writes results/
-tests/                four suites, all offline and deterministic
+tests/                five suites, all offline and deterministic
 results/              generated CSVs; the committed snapshots are
                       deliberate -- see results/README.md
 METHODS.md            provenance: every URL, every constant, every doubt
@@ -160,6 +162,15 @@ acidic threshold and under every domain bound tested. Rat gives the
 attachment-site context `EDGGGGSSTPEDP` is identical in human, rat and
 bovine.
 
+But d = 18 is **not closer than chance**, and that is a separate
+question from whether it is correct. Two Monte Carlo nulls -- randomising
+the bond within its flexible region, and redrawing which serines carry
+chains -- both put brevican at p ~ 0.38. A randomly placed bond lands
+that close to an attachment site about 38% of the time. The proximity is
+**structural**, following from site density in the GAG domain, not
+positioned. See GAPS.md G13; the reach calculation is untouched, because
+reach is a claim about nanometres and stands either way.
+
 **Prediction: ChABC first should increase ADAMTS-4 cleavage of
 brevican.**
 
@@ -214,6 +225,38 @@ That is the whole conservative base of this project -- one site. See
 GAPS.md G11, and G5 for the further caveat that even Ser418's residue
 assignment was chosen by a motif preference rather than localised
 experimentally.
+
+### Is the geometry closer than chance? No, on any substrate
+
+`src/null_model.py` supplies the baseline `d` never had. Both nulls
+resample inside the cleavage bond's own flexible region, so domain
+architecture is held fixed.
+
+| Substrate | Sites | Observed `d` | Null median | p (bond) | p (sites) |
+| --- | --- | --- | --- | --- | --- |
+| Brevican | 4 | 18 | 27 | 0.380 | 0.402 |
+| Versican V1 | 23 | 66 | 26 | 0.842 | 0.786 |
+| Versican V0 | 33 | 66 | 28 | 0.787 | 0.768 |
+| Versican V2 | 10 | 161 | 36 | 0.941 | 0.916 |
+
+Nothing reaches p <= 0.05. Versican runs the other way entirely -- its
+nearest site is *farther* from the bond than random placement gives,
+because its GAG domain is densely packed with sites.
+
+**This removes exactly one claim and leaves the rest standing.** Gone is
+any reading of the spacing as positioned or selected. Untouched is the
+reach result, which is a statement about physical distance in
+nanometres. And the consequence runs the useful way: if proximity
+follows from domain architecture rather than selection, chain proximity
+to a cleavage bond is the *expected* condition for lecticans rather than
+a quirk of brevican, so the mechanism's scope widens.
+
+Whole-sequence shuffling was rejected as a null, because permuting
+residues destroys the domain architecture and returns a tiny p-value
+establishing only that the protein has domains. The test suite asserts
+both nulls stay inside the flexible region, so that confound cannot be
+reintroduced quietly. Both readings were written down before the first
+run. See GAPS.md G13.
 
 ### What versican was for
 

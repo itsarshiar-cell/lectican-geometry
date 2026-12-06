@@ -951,3 +951,67 @@ to the registered bond. A fragment-size or total-degradation readout
 could mistake cleavage at 1122-1151 for cleavage at 441, which is a
 second, independent reason for the bond-specific readout in
 PREREGISTRATION.md 5.
+
+---
+
+## G13 -- The observed separation is not closer than chance, on any substrate
+
+**Status: TESTED and CLOSED as a finding, 2026-12-06.** `src/null_model.py`,
+`tests/test_null_model.py`, `results/null_model.csv`.
+
+Every verdict in this project starts from `d`, and until today `d` had no
+baseline. "18 residues is close" was an assertion about a number with
+nothing to compare it to. Two Monte Carlo nulls now supply the
+comparison, both resampling **inside the bond's own flexible region** so
+that domain architecture is held fixed.
+
+| target | sites | observed `d` | null median | p (bond) | p (sites) |
+| --- | --- | --- | --- | --- | --- |
+| brevican | 4 | 18 | 27 | 0.380 | 0.402 |
+| versican V1 | 23 | 66 | 26 | 0.842 | 0.786 |
+| versican V0 | 33 | 66 | 28 | 0.787 | 0.768 |
+| versican V2 | 10 | 161 | 36 | 0.941 | 0.916 |
+
+**Nothing reaches p <= 0.05.** Brevican's d = 18 is closer than its null
+median but nowhere near exceptional: a randomly placed bond in the same
+region lands within 18 residues of an attachment site about 38% of the
+time, because three of brevican's four sites are clustered 157-215
+residues away and the region is only 291 wide. The two nulls are
+independent in construction and agree to within 0.03.
+
+**Versican runs the other way.** Its nearest site is *farther* from the
+bond than random placement gives, because its GAG domain is densely
+packed with sites. That is not a weak positive; it is the opposite sign.
+
+**What this does and does not touch.** It does not touch the reach
+calculation. Reach is a claim about physical distance in nanometres and
+it stands either way -- a chain at d = 18 still clears a fully extended
+linker 4.0x over, and the sensitivity sweep still cannot reverse it.
+What the null removes is one specific reading: that the spacing is
+*positioned*. It is not. The proximity is **structural** -- a
+consequence of attachment-site density in the GAG-bearing domain.
+
+**Why that widens the claim rather than narrowing it.** If proximity
+follows from domain architecture rather than from a selected
+arrangement, then chain proximity to a cleavage bond is the **expected**
+condition for lecticans generally, not a quirk of brevican. The
+mechanism's scope goes up. What is no longer available is any
+evolutionary or selection argument, and none should be made.
+
+**The null that was rejected, and why it matters.** Shuffling the whole
+sequence was considered and rejected: permuting residues destroys domain
+architecture, so Ser-Gly motifs that really do concentrate in the GAG
+domain get scattered uniformly, and the test returns a tiny p-value that
+establishes only that the protein has domains. `test_null_model.py`
+asserts that both nulls sample within the recorded flexible region, so
+widening the sampling range later fails the suite rather than quietly
+reintroducing the confound.
+
+**Pre-committed before the first run.** Both readings -- significant and
+not -- were written into `null_model.py`'s docstring before it was
+executed, so neither could be narrated after the fact. The outcome that
+arrived is the second one.
+
+**What would change it.** A substrate with few, non-clustered attachment
+sites and a bond demonstrably near one. Neurocan may qualify if its
+cleavage site is ever mapped (G1). Nothing in the current panel can.

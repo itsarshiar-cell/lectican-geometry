@@ -1,0 +1,11 @@
+target,null,status,reason,n_sites,region_lo,region_hi,observed_d,null_median_d,null_mean_d,null_p05_d,p_empirical,n_draws,n_at_least_as_close,direction
+brevican_human,bond_position,OK,,4,355,645,18,27.0,30.9,2,0.3798,10000,3797,closer than null median
+brevican_human,site_positions,OK,,4,355,645,18,26.0,32.9,1,0.4016,10000,4015,closer than null median
+versican_v1_human,bond_position,OK,,23,349,2102,66,26.0,35.8,2,0.842,10000,8420,farther than null median
+versican_v1_human,site_positions,OK,,23,349,2102,66,21.0,44.1,8,0.7859,10000,7859,farther than null median
+versican_v0_human,bond_position,OK,,33,348,3089,66,28.0,42.7,2,0.7865,10000,7865,farther than null median
+versican_v0_human,site_positions,OK,,33,348,3089,66,21.0,44.3,8,0.7684,10000,7684,farther than null median
+versican_v2_human,bond_position,OK,,10,348,1335,161,36.0,54.8,2,0.9408,10000,9408,farther than null median
+versican_v2_human,site_positions,OK,,10,348,1335,161,37.0,56.8,2,0.9164,10000,9164,farther than null median
+versican_v3_human,,NO_TEST,no cleavage bond in any flexible region,,,,,,,,,,,
+aggrecan_human,,NO_TEST,no attachment site shares the bond's flexible region,0,351,477,,,,,,,,
