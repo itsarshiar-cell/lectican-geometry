@@ -7,6 +7,16 @@ test, or a recorded decision in the file that owns the question.
 Open gaps live in `GAPS.md`. This file is the shorter list of what is
 being worked on *now*.
 
+**What the aims are for.** Every aim below is about the geometry of one
+bond. The reason any of it matters is **axonal regrowth** -- removing an
+inhibitory matrix so that axons of neurons which *survived* the injury
+can extend through the scar. Nothing in this project generates or
+replaces neurons, and no aim here should be read as a neurogenesis
+claim. The step from "bond cut" to "inhibition reduced" is assumed
+throughout and has never been measured here -- it is stated and
+numbered as HT in `HYPOTHESES.md`, which is the only place it is
+argued.
+
 ---
 
 ## A1 -- Compute the ChABC stub reach in code, and fix what it is made of
