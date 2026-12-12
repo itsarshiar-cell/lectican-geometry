@@ -37,8 +37,12 @@ TARGETS = {
         "cleavage": (400, 401),
         "cleavage_expect": "ES",
         "numbering": "human precursor, incl. signal peptide 1-22",
-        # Exact: UniProt Q96GW7 has Link 2 ending at 354 and EGF-like
-        # starting at 646, so the inter-domain central region is 355-645.
+        # UniProt Q96GW7 has Link 2 ending at 354 and EGF-like starting
+        # at 646, so the inter-domain central region is 355-645. NOTE those
+        # DOMAIN bounds are ECO:0000255 (PROSITE sequence-analysis
+        # prediction), and the alternative "Disordered" 391-641 is
+        # ECO:0000256 (MobiDB-lite predictor) -- both computational, not
+        # measured. Do not describe them as exact. METHODS.md 4.
         # UniProt also annotates 391-641 as "Disordered"; both choices give
         # the same candidate set. See METHODS.md 4.
         "central_domain": (355, 645),

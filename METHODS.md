@@ -72,8 +72,8 @@ Second, no single acidic threshold reproduces the published set exactly.
 The rule is a screen that recovers all three real sites at the looser
 cut-off while over-calling by one. Say that, not "3 for 3".
 
-**Domain boundaries now exact (2026-11-25).** From the UniProt Q96GW7
-feature table:
+**Domain boundaries read from the annotation (2026-11-25).** From the
+UniProt Q96GW7 feature table:
 
 | Feature | Range |
 | --- | --- |
@@ -87,7 +87,28 @@ feature table:
 | REGION "Disordered" | 391-641 |
 
 `central_domain` is therefore set to **(355, 645)**, read off the
-annotation rather than estimated. The previous approximation (353, 645)
+annotation rather than estimated.
+
+**But "read off the annotation" is not "experimentally determined", and
+an earlier version of this section called these bounds "exact", which
+overstated them.** The evidence codes, checked 2026-12-12:
+
+| Feature | Evidence code | What that means |
+| --- | --- | --- |
+| `DOMAIN` Link 1, Link 2, EGF-like, C-type lectin, Sushi | `ECO:0000255\|PROSITE-ProRule` | **sequence-analysis prediction** from a PROSITE rule |
+| `REGION 391..641 "Disordered"` | `ECO:0000256\|SAM:MobiDB-lite` | **automatic annotation** by a disorder predictor |
+
+So both candidate bounds for the flexible region are computational
+predictions, not measurements. They are better than this project's
+original guess because they come from a curated record and a documented
+method rather than from inference by eye -- but they are not evidence of
+where the domains end.
+
+This does not move any result: the candidate set is identical under
+(353, 645), (355, 645) and (391, 641), and `tests/test_verified_facts.py`
+asserts that. What it changes is what may be claimed. The correct phrasing
+is "the GAG-bearing region as annotated by UniProt", never "the exact
+domain boundaries". The previous approximation (353, 645)
 differed by two residues, both inside Link 2. Either bound -- and the
 tighter "Disordered" 391-641 -- returns the same candidate set
 [418, 575, 587, 615], so no result in this repo depends on the choice.
