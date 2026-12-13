@@ -294,9 +294,14 @@ conclusion here:
 - **Block or help (H2).** Geometry gives proximity, not its sign. The
   one model that would make this computable needs an ADAMTS-4
   inter-domain distance that does not exist in the literature (G9).
-- **Substrate coverage (C1).** NG2/CSPG4 dominates scar tissue and
-  ADAMTS-4 cannot cleave it, which caps the achievable effect regardless
-  of how the lectican geometry resolves.
+- **Substrate coverage (C1) -- corrected 2026-12-13.** This said NG2/CSPG4
+  dominates the scar and ADAMTS-4 cannot cleave it, capping the
+  achievable effect. The reasoning -- "not a lectican, so not a
+  substrate" -- is invalid, and it was already falsified inside
+  Tauchi 2012, the paper this project's brevican result rests on:
+  ADAMTS-4 degrades phosphacan and neurocan there. NG2 has never been
+  checked either way (G14). The ceiling may be real, but **no member of
+  it is currently verified.** See METHODS.md 11.
 
 ---
 

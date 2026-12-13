@@ -1015,3 +1015,48 @@ arrived is the second one.
 **What would change it.** A substrate with few, non-clustered attachment
 sites and a bond demonstrably near one. Neurocan may qualify if its
 cleavage site is ever mapped (G1). Nothing in the current panel can.
+
+
+## G14 -- Whether ADAMTS-4 cleaves NG2/CSPG4 has never been checked
+
+**Opened 2026-12-13, when C1's reasoning failed. See METHODS.md 11.**
+
+C1 claimed ADAMTS-4 cannot cleave NG2 "because ADAMTS-4 recognises
+lectican architecture and NG2 is a transmembrane proteoglycan with no
+G1/G3 domains". That is an inference from domain architecture, not a
+result, and the same inference was applied to phosphacan, where it is
+demonstrably wrong -- Tauchi 2012 shows ADAMTS-4 degrading phosphacan
+and neurocan. ADAMTS-4 also cleaves COMP, decorin, fibromodulin,
+biglycan, fibronectin and matrilin-3, none of them lecticans.
+
+So the NG2 claim has no support beyond an inference now known to be
+unreliable, and **no search for a direct test has been run.**
+
+**Why it matters more than the phosphacan correction.** NG2 is reported
+as the most abundant CSPG in the scar. If ADAMTS-4 cannot cleave it, C1
+is real and large and the therapy's ceiling stands roughly where this
+repository has been claiming. If it can, the ceiling largely
+disappears. The project's single biggest bound on achievable effect
+currently rests on nothing.
+
+**Done when** one of these is true:
+
+- a primary source is found that tests NG2 against ADAMTS-4 in either
+  direction, recorded in METHODS.md with the same detail as section 11;
+  or
+- a documented search finds none, and C1 is restated as an untested
+  expectation with that search recorded -- which is a legitimate
+  outcome and should not be dressed up as a finding either way.
+
+**Not done by** reasoning from NG2's domain structure again. That is
+what produced the error.
+
+**Cheap partial route, if no direct test exists.** The ADAMTS-4 cleavage
+motif from phage display, E-(AFVLMY)-X(0,1)-(RK)-X(2,3)-(ST)-(VYIFWMLA)
+with Glu at P1 (Hills 2007, METHODS.md 11), can be scanned against the
+NG2 sequence with the machinery already in `find_sites.py`. A hit would
+be a prediction, not a site, and would need the out-of-sample discipline
+of G2/G3 before being reported -- but absence of any motif match across
+a large ectodomain would be weak evidence in C1's favour, and presence
+would be a reason to look harder for a direct test. The same scan
+applies to neurocan and bears on G1.

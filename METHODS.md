@@ -565,3 +565,89 @@ https://pmc.ncbi.nlm.nih.gov/articles/PMC4183820/
 If chains are required for cleavage rather than obstructing it, removing
 them should reduce cleavage. Shown for ADAMTS5, not ADAMTS-4 -- that gap
 matters and should not be glossed.
+
+
+## 11. ADAMTS-4 degrades phosphacan and neurocan -- C1 was wrong (2026-12-13)
+
+**This repository asserted that ADAMTS-4 cannot cleave phosphacan
+because phosphacan is not a lectican. That inference is invalid, and the
+specific claim is false.**
+
+The correction is not in a paper this project had missed. It is in
+**Tauchi et al. 2012** -- the paper the brevican cleavage result, and
+much of the project's rationale, already rests on.
+
+"The endogenous proteoglycan-degrading enzyme ADAMTS-4 promotes
+functional recovery after spinal cord injury." Tauchi R, Imagama S,
+Natori T, Ohgomori T, Muramoto A, Shinjo R, Matsuyama Y, Ishiguro N,
+Kadomatsu K. *Journal of Neuroinflammation* 2012;9:53.
+https://doi.org/10.1186/1742-2094-9-53
+DOI resolved 2026-12-13; Crossref lists no retraction or notice.
+
+### What the paper shows
+
+Figure 2 reports cleavage of brevican (A), neurocan (B) and phosphacan
+(C) by human recombinant ADAMTS-4. **ADAMTS-4 degraded all three.**
+Heat-denatured ADAMTS-4 and ADAMTS-13 did not.
+
+Method, as read from the paper: proteoglycans grossly purified from
+adult rat whole-brain homogenate on DEAE Sepharose; 1 uM recombinant
+human enzyme in 10 mM Tris-HCl, 0.15 M NaCl, 10 mM CaCl2; 3 h at 37 C;
+SDS-PAGE and Western blot probed with anti-brevican, anti-neurocan and
+anti-phosphacan antibodies.
+
+Controls: heat-inactivated ADAMTS-4 (95 C, 30 min), ADAMTS-13 both
+active and heat-inactivated as a non-aggrecanase negative, and an
+untreated lane.
+
+### Why the general inference fails too
+
+ADAMTS-4's substrate range is not confined to lecticans. Reported
+substrates include COMP, decorin, fibromodulin, biglycan, fibronectin
+and matrilin-3 alongside aggrecan, brevican and versican. So "is it a
+lectican" is a pattern in ADAMTS-4's preferences, **not a test of
+whether it is a substrate**, and must not be used as one again.
+
+Matrilin-3 and the cleavage motif: Hills R, Mazzarella R, Fok K, Liu M,
+Nemirovskiy O, Leone J, et al., "Identification of an ADAMTS-4 Cleavage
+Motif Using Phage Display Leads to the Development of Fluorogenic
+Peptide Substrates and Reveals Matrilin-3 as a Novel Substrate."
+*J Biol Chem* 2007;282(15):11101-9.
+https://doi.org/10.1074/jbc.M611588200
+DOI resolved 2026-12-13; no retraction or notice.
+
+### What this does NOT establish, stated before anyone uses it
+
+1. **No cleavage site was mapped** for brevican, neurocan or phosphacan
+   in Tauchi 2012. "Degrades" and "has a mapped scissile bond" are
+   different claims. **G1 stands**: neurocan still has no residue-level
+   ADAMTS-4 site, so it still cannot enter the geometry analysis. What
+   changes is that G1's premise is now stronger -- neurocan is a
+   demonstrated substrate whose bond is unplaced, not a presumed one.
+2. **The preparation was "grossly purified" whole-brain extract**, not
+   purified single proteoglycans. The ADAMTS-13 control argues against
+   generic proteolysis, but an indirect route in a crude extract is not
+   excluded.
+3. **1 uM enzyme for 3 h is a high dose.** In vitro degradation at that
+   concentration does not establish physiological relevance.
+4. **An internal inconsistency in the paper**, noted so it is not
+   inherited silently: the DEAE elution is given as 2 M NaCl in Methods
+   and 1 M NaCl in Results.
+
+### Consequences inside this repository
+
+- The **Phosphacan** row of the substrate table in `HYPOTHESES.md` was
+  wrong and is corrected.
+- **C1** overstates the ceiling. Two of the molecules it counted as
+  unreachable are ADAMTS-4 substrates. Rewritten.
+- **NG2/CSPG4 rests on the same invalid inference** and has not been
+  checked either way. It is now **G14**, a gap, not a claim. C1's
+  ceiling currently has no verified member.
+- **HT-a (disjoint substrate coverage) is weaker than written.** On a
+  lectican, both enzymes act on the *same molecule* -- ChABC on the
+  chains, ADAMTS-4 on the core -- so the targets are disjoint only by
+  site, not by molecule, and interaction between the two sites is
+  precisely what H1 and H2 are about. HT-a's "no interaction term"
+  therefore does not hold on the shared substrates. It applies only
+  where the molecules genuinely differ, and phosphacan has now left
+  that set.

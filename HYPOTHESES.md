@@ -26,7 +26,7 @@ specificity, C2 from a limitation of this model.
 
 | | |
 | --- | --- |
-| **C1** | ADAMTS-4 cannot reach most scar CSPG, so the therapy has a structural ceiling |
+| **C1** | A ceiling may be set by substrate coverage -- but **no member of it is currently verified** (METHODS.md 11, G14) |
 | **C2** | Substrate composition is time-dependent; this model is static |
 
 Earlier drafts numbered C1 and C2 as "H4" and "H5", which wrongly implied
@@ -248,12 +248,20 @@ require no per-molecule shielding at all, and several require no
 geometry whatsoever. None of them were in this repository before
 2026-11-30.
 
-- **HT-a -- Disjoint substrate coverage.** ChABC strips GAG from *all*
-  CSPGs, including NG2, which ADAMTS-4 cannot cleave; ADAMTS-4 cleaves
-  lectican core proteins, which ChABC leaves intact. Non-overlapping
-  targets, strict additivity, no interaction term. This turns **C1 from
-  a ceiling into the mechanism** -- the two agents are complementary
-  precisely because their substrate coverage does not overlap.
+- **HT-a -- Disjoint substrate coverage. WEAKENED 2026-12-13, see
+  METHODS.md 11.** As written, this said ChABC strips GAG from *all*
+  CSPGs including ones ADAMTS-4 cannot cleave, while ADAMTS-4 cleaves
+  lectican cores that ChABC leaves intact -- non-overlapping targets,
+  strict additivity, no interaction term.
+  **Two problems.** First, on a lectican both enzymes act on the *same
+  molecule*: ChABC on its chains, ADAMTS-4 on its core. The targets are
+  disjoint by *site*, not by *molecule*, and whether cutting one site
+  changes the other is exactly what H1 and H2 ask. So "no interaction
+  term" is self-undermining on precisely the substrates that matter.
+  Second, the set of molecules that only ChABC can touch has shrunk:
+  phosphacan and neurocan are ADAMTS-4 substrates, and NG2 is now
+  unverified (G14). HT-a survives only on molecules genuinely outside
+  ADAMTS-4's range, and it is no longer established that any exist.
 - **HT-b -- Distinct inhibitory signals.** CS chains inhibit growth
   cones through receptor binding in a sulfation-dependent way; the
   lectican core contributes through matrix architecture. Removing each
@@ -435,11 +443,11 @@ In the injured CNS the picture changes:
 
 | Molecule | In the scar | ADAMTS-4 substrate? |
 | --- | --- | --- |
-| **NG2 / CSPG4** | strongest; "massive production", still present 6 months post-lesion | **No** -- not a lectican |
-| **Neurocan** | major astrocyte-derived scar component; onset 3-4 d, peaks 8-14 d | listed as one, **site unmapped** |
+| **NG2 / CSPG4** | strongest; "massive production", still present 6 months post-lesion | **UNVERIFIED** -- previously asserted "no" from a bad inference; never checked (G14) |
+| **Neurocan** | major astrocyte-derived scar component; onset 3-4 d, peaks 8-14 d | **yes, degraded** (Tauchi 2012); **site still unmapped** (G1) |
 | **Versican** | moderately up at 2 weeks | yes (Glu441-Ala442 / Glu405-Gln406) |
 | **Brevican** | moderately up; one report has it falling to a trough at 48 h then rising; a 2003 review says brevican and versican are absent from the **chronic** scar | yes (Glu400-Ser401) |
-| **Phosphacan** | conflicting -- down at 7 d in one study, peaking at 2 months in another | **No** -- not a lectican |
+| **Phosphacan** | conflicting -- down at 7 d in one study, peaking at 2 months in another | **yes, degraded** (Tauchi 2012, METHODS.md 11); site unmapped |
 
 Mostly rodent contusion/compression models; human and chronic-phase data
 are thinner, and **no study quantifies all of them in one tissue at one
@@ -449,14 +457,39 @@ timepoint**. Treat this as a qualitative reordering, not a measurement.
 
 The first two are **constraints**, not hypotheses -- see the index.
 
-**C1 -- the therapy has a ceiling set by substrate coverage.** NG2
-dominates the scar and ADAMTS-4 cannot cleave it, because ADAMTS-4
-recognises lectican architecture and NG2 is a transmembrane proteoglycan
-with no G1/G3 domains. Whatever the lectican geometry turns out to be, it
-applies to a minority of scar CSPG. This bounds the achievable effect
-independently of every hypothesis above, and should be stated before,
-not after, the geometry results. Nothing about it is testable -- it
-follows from ADAMTS-4's substrate specificity.
+**C1 -- a ceiling may be set by substrate coverage, but it currently has
+no verified member. REWRITTEN 2026-12-13, see METHODS.md 11.**
+
+This previously read: NG2 dominates the scar and ADAMTS-4 cannot cleave
+it, because ADAMTS-4 recognises lectican architecture and NG2 is a
+transmembrane proteoglycan with no G1/G3 domains; therefore the therapy
+reaches only a minority of scar CSPG. **The reasoning was invalid and
+one of its conclusions was false.**
+
+Invalid because ADAMTS-4's substrate range is not confined to lecticans
+-- COMP, decorin, fibromodulin, biglycan, fibronectin and matrilin-3 are
+reported substrates. "Not a lectican" predicts nothing.
+
+False because phosphacan, listed here as unreachable, is degraded by
+ADAMTS-4 in Tauchi 2012 -- the same paper this project's brevican result
+comes from. Neurocan likewise.
+
+**NG2 itself has never been checked.** It is G14. So the ceiling may
+well be real and large, since NG2 is the most abundant scar CSPG by
+these reports -- but as of today **not one molecule has been shown to be
+outside ADAMTS-4's reach**, and this constraint must not be quoted as
+though one had.
+
+Two further things changed with it. The old entry said "nothing about it
+is testable -- it follows from ADAMTS-4's substrate specificity." That
+was the error in one sentence: substrate specificity is an empirical
+question, and it is tested by incubating the enzyme with the substrate,
+which is what Tauchi did. C1 **is** testable, cheaply, and the test has
+already been run for three of the five molecules in the table. And
+because the reachable fraction of the scar is larger than stated, the
+achievable effect is bounded *less* tightly than this repository has
+been claiming -- a correction that runs in the project's favour, which
+is the kind most likely to go unexamined.
 
 **C2 -- substrate composition is time-dependent, and this model is not.**
 Every number in this repository is static, but brevican may be falling
