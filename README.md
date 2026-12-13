@@ -291,9 +291,17 @@ conclusion here:
   at the relevant serine? Unmeasured, uncomputable, and it is the
   ceiling on any effect. A null experiment would be ambiguous between
   "no shielding" and "nothing was glycanated".
-- **Block or help (H2).** Geometry gives proximity, not its sign. The
-  one model that would make this computable needs an ADAMTS-4
-  inter-domain distance that does not exist in the literature (G9).
+- **Block or help (H2) -- and the sign now leans "help".** Geometry
+  gives proximity, not its sign. The one model that would make this
+  computable needs an ADAMTS-4 inter-domain distance that does not exist
+  in the literature (G9). Meanwhile the evidence that does exist points
+  away from this repository's founding expectation: **H1 was demoted
+  2026-12-13** and the standing order is H2 > H0 > H1. The single direct
+  ADAMTS-4 measurement, Miwa 2006, has chains *assisting* cleavage, and
+  the d = 18 proximity is not closer than chance (G13). All three
+  hypotheses remain registered -- the experiment reads a shape, and H1 is
+  one of the shapes it can return. See HYPOTHESES.md H1, "Why it was
+  demoted".
 - **Substrate coverage (C1) -- corrected 2026-12-13.** This said NG2/CSPG4
   dominates the scar and ADAMTS-4 cannot cleave it, capping the
   achievable effect. The reasoning -- "not a lectican, so not a

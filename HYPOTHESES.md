@@ -15,9 +15,17 @@ chains actually do. One experiment discriminates H0/H1/H2.
 | | Claim | Status |
 | --- | --- | --- |
 | **H0** | Additive combination -- no shielding, order irrelevant | the null; needs no geometry |
-| **H1** | Steric shielding -- chains obstruct cleavage | this repo's hypothesis |
-| **H2** | Chain-assisted cleavage -- chains are required | opposite sign to H1; partly modellable, see below |
+| **H1** | Steric shielding -- chains obstruct cleavage | **demoted 2026-12-13** -- was this repo's hypothesis; now the least supported of the three, and still registered |
+| **H2** | Chain-assisted cleavage -- chains are required | **currently the best supported**; the only one with a direct ADAMTS-4 measurement behind it (METHODS.md 10) |
 | **H3** | Regulated occupancy via phosphorylation | speculative, parked |
+
+**Standing as of 2026-12-13: H2 > H0 > H1.** This reverses the
+repository's founding expectation and is stated here, before any bench
+work, so that an H1-shaped result cannot later be presented as what was
+predicted and an H2-shaped one cannot be presented as a discovery. The
+reasoning is in the H1 entry below. **All three remain registered** --
+the discriminating experiment reads a shape, and H1 is one of the three
+shapes it can return.
 
 **Constraints** -- not hypotheses. These bound what any result can mean,
 and hold regardless of which hypothesis wins. They are numbered
@@ -56,7 +64,7 @@ is the honest default. Any stronger claim has to beat it.
 
 ---
 
-## H1 -- Steric shielding (this repo's hypothesis)
+## H1 -- Steric shielding (demoted 2026-12-13; still registered)
 
 **Claim.** A CS chain anchored at Ser418 physically occupies the space
 around the Glu400-Ser401 bond, obstructing ADAMTS-4. Removing the chains
@@ -64,6 +72,35 @@ first exposes the site.
 
 **Basis.** d = 18 residues; an extended 18-residue linker spans at most
 6.3 nm; a CS chain sweeps ~25 nm. See README and METHODS.md 5.
+
+### Why it was demoted
+
+This was the hypothesis the repository was built to test, and it is now
+the weakest of the three. Nothing that moved it is a bench result:
+H1's positive basis only ever established **reach**, which was never in
+doubt and cannot discriminate; its proximity is **not closer than
+chance** (G13); and the one direct ADAMTS-4 measurement runs the other
+way (Miwa 2006, METHODS.md 10). The full argument, its premises and its
+falsification conditions are set out in **"Weighing H1 against H2: the
+argument from aggrecan"** below.
+
+**What the demotion does not do.** It does not remove H1 from the
+registered panel, and it must not be used to drop the brevican arm.
+
+- The discriminating readout is a **shape** across the inter-enzyme
+  interval, and H1 is the rising one. Retiring it leaves no registered
+  outcome for a rising result, which converts a three-way test into a
+  confirmation of H2.
+- **H1 and H2 are not mutually exclusive within one substrate**
+  (PREREGISTRATION.md, section 3). H2's effect has a ceiling and H1's
+  does not; both can operate at different sites on one molecule.
+- The evidence above is **aggrecan at a chain-dense site**. Brevican's
+  bond sits in a disordered span with sparse chains, and **no
+  chain-removal experiment has been run on brevican with any protease**
+  -- which is why it remains the primary arm.
+- No search has been run for a CS-obstructs result at a bond in the
+  interglobular position. Miwa is not that paper (METHODS.md 10); the
+  question of whether any paper is remains open.
 
 **What it predicts, and this is the discriminating part.**
 
@@ -209,6 +246,105 @@ computational handle, blocked on one structural number and on a decision
 about whether this project is willing to use one.
 
 ---
+
+## Weighing H1 against H2: the argument from aggrecan
+
+**Stated 2026-12-13, BEFORE any experiment. This is a prediction, not a
+result, and it is recorded here so that it cannot be narrated after the
+fact -- the same discipline `null_model.py` used for G13.**
+
+### The argument
+
+> Aggrecan carries by far the most CS chains of any lectican, so if
+> chains obstruct ADAMTS-4 anywhere, aggrecan is where obstruction
+> should be most severe. Yet ADAMTS-4 cleaves aggrecan's CS-2 site
+> **more** efficiently with its chains present than without them. If
+> dense chains do not prevent cleavage there, sparse chains are
+> unlikely to prevent it on brevican.
+>
+> **Therefore H2 is the better-supported hypothesis, and H1 -- this
+> repository's founding hypothesis -- is probably wrong.**
+
+### The premises, each with its standing
+
+| | Premise | Standing |
+| --- | --- | --- |
+| 1 | Removing CS reduces ADAMTS-4 cleavage of aggrecan at CS-2 | **Measured.** Miwa 2006, two independent routes to CS-deficient substrate, with MMP-13 as a CS-independent control enzyme. METHODS.md 10 |
+| 2 | Aggrecan's CS-2 site sits inside the chain-dense region | **Structural fact**, from where the site is, not from any model here |
+| 3 | Brevican carries ~3 chains against aggrecan's ~100+ | Reported counts, not measured occupancies (G4) |
+
+Premises 1 and 2 carry the argument. Premise 3 only makes it
+quantitative; the argument stands without it.
+
+A fourth premise -- that steric blocking at brevican's bond is small --
+is available from an occupancy model, and is **deliberately left out
+until that model is verified.** The argument does not need it.
+
+### What else points the same way
+
+- ADAMTS5 docks on versican-V1's N-terminal GAG chains to cleave at
+  Glu441-Ala442 -- a second enzyme, a second substrate, same direction.
+- Deleting ADAMTS-4's substrate-gripping spacer domain costs it
+  **167-fold** in versicanase activity, against 19-fold for ADAMTS5
+  (STRUCTURE.md 1). An enzyme that collapses without its gripping end
+  is an enzyme that needs something to grip.
+- Miwa's own interglobular result is a **competition** between keratan
+  sulfate and chondroitin sulfate for ADAMTS-4 binding, not an
+  obstruction effect -- so even the one site that behaves differently
+  behaves differently for grip reasons, not steric ones. METHODS.md 10.
+
+### What H1 has left
+
+- A chain that **can** reach the bond, 4.0x over (README, reach.py). But
+  reaching is not occupying, and nothing here has established that it
+  does occupy (G4).
+- A separation of 18 residues that is **not closer than chance**,
+  p ~ 0.38 under two independent nulls (G13).
+
+### What would overturn this argument -- written down in advance
+
+Any one of these, and the argument fails:
+
+1. **The experiment gives the rising shape.** Arm 4 exceeding arm 6
+   exceeding arm 3 is H1's signature (see the discriminating
+   experiment below). If
+   that is what the bench returns, this argument was wrong.
+2. **A published CS-obstruction result at an interglobular-position
+   bond.** None was found, and the one case checked turned out to be
+   about keratan sulfate. If such a result exists, premise 2's
+   generalisation breaks.
+3. **Brevican's interface turns out not to resemble aggrecan's.**
+   Different protein, different enzyme-substrate contacts. The argument
+   assumes a transferable mechanism and cannot prove one.
+4. **Occupancy at Ser418 is near 100% and the chain is unusually long.**
+   Then brevican's chain density at the bond might approach aggrecan's
+   locally, and the "sparse versus dense" contrast dissolves. G4.
+
+### What this argument is NOT
+
+It is **not evidence that H2 is true.** It is a reason to expect H2,
+assembled from other people's measurements on other molecules. Nothing
+in this repository has been tested at a bench, and that includes this.
+
+The claim that may be made from it:
+
+> *The published evidence points toward H2, against this project's
+> founding hypothesis. Here is the argument, here is what would
+> overturn it, and here is the experiment that decides.*
+
+The claim that may **not** be made from it:
+
+> *We showed that chondroitin sulfate chains assist ADAMTS-4.*
+
+### Why it is recorded rather than acted on
+
+The repository was built around H1. Finding that the weight of evidence
+runs the other way is the kind of conclusion most likely to be softened,
+delayed, or quietly dropped. Writing it down in advance, with its own
+falsification conditions, is the only way to stop that happening -- and
+if the experiment returns H1's signature, this section stays exactly
+where it is as the record of a prediction that failed.
+
 
 ## H3 -- Regulated occupancy (speculative, flagged as such)
 
