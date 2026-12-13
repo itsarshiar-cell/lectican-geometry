@@ -150,12 +150,34 @@ def _summarise_draws(draws, observed, n_draws):
     }
 
 
-def null_bond_position(sites, region, observed, n_draws=N_DRAWS, seed=SEED):
-    """Randomise the cleavage bond within its own flexible region."""
+def draws_bond_position(sites, region, n_draws=N_DRAWS, seed=SEED):
+    """The raw draws behind `null_bond_position`.
+
+    Split out so a figure can show the distribution the p-value is
+    computed from, without a second copy of the sampling logic drifting
+    away from this one. Same seed, same draws.
+    """
     rng = random.Random(seed)
     lo, hi = region
-    draws = [_nearest(sites, rng.randint(lo, hi)) for _ in range(n_draws)]
+    return [_nearest(sites, rng.randint(lo, hi)) for _ in range(n_draws)]
+
+
+def null_bond_position(sites, region, observed, n_draws=N_DRAWS, seed=SEED):
+    """Randomise the cleavage bond within its own flexible region."""
+    draws = draws_bond_position(sites, region, n_draws, seed)
     return _summarise_draws(draws, observed, n_draws)
+
+
+def draws_site_positions(seq, sites, region, bond_p1,
+                         n_draws=N_DRAWS, seed=SEED):
+    """The raw draws behind `null_site_positions`. See `draws_bond_position`."""
+    lo, hi = region
+    eligible = [i + 1 for i in range(lo - 1, min(hi, len(seq))) if seq[i] == "S"]
+    k = len(sites)
+    if len(eligible) < k:
+        return None
+    rng = random.Random(seed)
+    return [_nearest(rng.sample(eligible, k), bond_p1) for _ in range(n_draws)]
 
 
 def null_site_positions(seq, sites, region, bond_p1, observed,
@@ -166,15 +188,11 @@ def null_site_positions(seq, sites, region, bond_p1, observed,
     inherits the real serine distribution instead of assuming chains can
     attach anywhere.
     """
+    draws = draws_site_positions(seq, sites, region, bond_p1, n_draws, seed)
+    if draws is None:
+        return None
     lo, hi = region
     eligible = [i + 1 for i in range(lo - 1, min(hi, len(seq))) if seq[i] == "S"]
-    k = len(sites)
-    if len(eligible) < k:
-        return None
-    rng = random.Random(seed)
-    draws = [
-        _nearest(rng.sample(eligible, k), bond_p1) for _ in range(n_draws)
-    ]
     out = _summarise_draws(draws, observed, n_draws)
     out["n_eligible_serines"] = len(eligible)
     return out
