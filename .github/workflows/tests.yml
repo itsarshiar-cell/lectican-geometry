@@ -44,6 +44,9 @@ jobs:
       - name: Null model test (pinned p-values, seed 12345)
         run: python tests/test_null_model.py
 
+      - name: Cleavage motif scanner (asserts its own 0/5 recall)
+        run: python tests/test_cleavage_motif.py
+
       - name: Analysis runs clean
         run: python src/run_all.py
 
