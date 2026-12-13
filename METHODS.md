@@ -566,6 +566,61 @@ If chains are required for cleavage rather than obstructing it, removing
 them should reduce cleavage. Shown for ADAMTS5, not ADAMTS-4 -- that gap
 matters and should not be glossed.
 
+### The gap is closed: it was shown for ADAMTS-4 in 2006 (added 2026-12-13)
+
+Miwa HE, Gerken TA, Hering TM, "Effects of covalently attached
+chondroitin sulfate on aggrecan cleavage by ADAMTS-4 and MMP-13",
+*Matrix Biology* 2006;25(8):534-545.
+https://doi.org/10.1016/j.matbio.2006.07.004
+DOI resolved 2026-12-13; Crossref lists no retraction or notice.
+
+**The finding.** Chondroitinase ABC-treated cartilage aggrecan was
+cleaved by ADAMTS-4 (p68) **less efficiently than CS-substituted
+aggrecan within the CS-2 domain.** So CS is not merely tolerated at
+that site -- removing it reduces cleavage.
+
+**Two independent routes to CS-deficient substrate**, which is what
+makes it more than a chondroitinase artefact: CS-deficient full-length
+recombinant aggrecan was produced *either* by chondroitinase ABC
+treatment *or* by expression in the xylosyltransferase-deficient
+CHO-pgsA745 cell line. A cell line that cannot start a GAG chain is not
+an enzyme treatment, and the two agree.
+
+**And a specificity control.** MMP-13 also cleaves preferentially within
+the CS region, but by an apparently CS-independent mechanism. So the
+effect is a property of ADAMTS-4, not a general consequence of
+stripping CS.
+
+**Why this matters here.** H2's basis was the ADAMTS5/versican docking
+result, with the caveat above that it was shown for the wrong enzyme.
+**Miwa is ADAMTS-4 itself.** The enzyme gap is closed. H2 no longer
+depends on a cross-enzyme extrapolation, and it was published in 2006 --
+twenty years before this repository was written.
+
+**It was missed once.** That is the reason it is recorded at this
+length.
+
+### What Miwa does NOT show, and an error this corrects
+
+An argument circulated in planning that Miwa shows the *opposite* sign
+at the interglobular domain -- that removing CS there *increases* IGD
+cleavage, making the direction site-specific and leaving room for H1 at
+a bond in the interglobular position, such as brevican's.
+
+**That is not what the paper reports.** Its IGD result is about keratan
+sulfate, not chondroitin sulfate: keratanase-treated aggrecan showed
+**reduced** IGD cleavage, and when both CS and KS were removed, IGD
+cleavage was **restored**. The authors read this as KS in the IGD
+competing with CS for ADAMTS-4 (p68) binding.
+
+So there is no clean "CS obstructs the IGD" finding in Miwa. Both of its
+CS results point the same way -- toward chains assisting ADAMTS-4 -- and
+the IGD result is a competition effect between two different glycans.
+
+**Consequence: the site-specificity escape for H1 is weaker than it was
+stated to be.** If a genuine CS-blocks-at-the-IGD result exists, it is in
+some other paper and has not been found.
+
 
 ## 11. ADAMTS-4 degrades phosphacan and neurocan -- C1 was wrong (2026-12-13)
 

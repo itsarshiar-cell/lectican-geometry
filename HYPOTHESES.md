@@ -85,10 +85,30 @@ effect size, is the signature to look for.
 **Claim.** The chains are *required* for cleavage rather than
 obstructive -- the protease docks onto them to position itself.
 
-**Basis.** ADAMTS5 is reported to dock onto two N-terminal GAG chains of
-versican-V1 in order to cleave at Glu441-Ala442
-(https://pmc.ncbi.nlm.nih.gov/articles/PMC4183820/). Shown for ADAMTS5,
-not ADAMTS-4 -- see METHODS.md 10.
+**Basis -- two results, and the second is for the right enzyme.**
+
+1. ADAMTS5 is reported to dock onto two N-terminal GAG chains of
+   versican-V1 in order to cleave at Glu441-Ala442
+   (https://pmc.ncbi.nlm.nih.gov/articles/PMC4183820/). Shown for
+   ADAMTS5, not ADAMTS-4.
+
+2. **ADAMTS-4 itself requires CS for efficient cleavage of aggrecan in
+   the CS-2 domain** (Miwa, Gerken & Hering 2006,
+   https://doi.org/10.1016/j.matbio.2006.07.004). Chondroitinase
+   ABC-treated aggrecan was cleaved less efficiently than CS-substituted
+   aggrecan; the same result was obtained independently by expressing
+   aggrecan in a xylosyltransferase-deficient cell line, so it is not a
+   chondroitinase artefact; and MMP-13, which prefers the same region,
+   showed no CS dependence, so it is specific to ADAMTS-4.
+   **ADDED 2026-12-13. It was published in 2006 and this repository
+   missed it until then.** See METHODS.md 10.
+
+**So the enzyme gap in this entry is closed.** H2 no longer rests on
+extrapolating from ADAMTS5 to ADAMTS-4; there is a direct ADAMTS-4
+result, on a lectican, with two independent routes to the CS-deficient
+substrate and a negative control enzyme. Weigh H1 and H2 accordingly --
+H1's own basis is a proximity that `null_model.py` shows is not closer
+than chance (G13).
 
 **What it predicts.** ChABC first makes cleavage **worse**. Exactly
 opposite to H1, with the same geometry as input.
