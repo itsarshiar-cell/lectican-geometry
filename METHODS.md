@@ -706,3 +706,85 @@ DOI resolved 2026-12-13; no retraction or notice.
   therefore does not hold on the shared substrates. It applies only
   where the molecules genuinely differ, and phosphacan has now left
   that set.
+
+
+## 12. ADAMTS-4 cleaves NG2. C1 is dead. (2026-12-13)
+
+**The last member of C1's ceiling is gone, and C1 with it.**
+
+Jiang C, Qiu W, Yang Y, Huang H, Dai Z-M, Yang A, Tang T, Zhao X, Qiu M,
+"ADAMTS4 Enhances Oligodendrocyte Differentiation and Remyelination by
+Cleaving NG2 Proteoglycan and Attenuating PDGFR-alpha Signaling",
+*Journal of Neuroscience* 2023;43(24):4405-4417.
+https://doi.org/10.1523/JNEUROSCI.2146-22.2023
+PMID 37188512, PMCID PMC10278682. DOI resolved 2026-12-13; Crossref
+lists no retraction or notice.
+
+**What it reports.** During OPC differentiation, NG2 is cleaved by
+ADAMTS-4, which is strongly upregulated in differentiating OPCs and
+downregulated in mature myelinating oligodendrocytes. **Genetic ablation
+of *Adamts4* impedes NG2 proteolysis**, raising PDGFR-alpha signalling
+and impairing oligodendrocyte differentiation and axonal myelination in
+mice of both sexes.
+
+Independently summarised in a spinal-cord-injury review: during NG2 glia
+differentiation, ADAMTS-4 expression increases, leading to shedding of
+NG2/CSPG4 (Kabdesh I, Bilalova A, Mukhamedshina Y, Chelyshev Y,
+"NG2 Glia and Cellular Crosstalk in Health and Disease: Focus on Spinal
+Cord Injury", *Pathophysiology* 2026;33(2):38,
+https://doi.org/10.3390/pathophysiology33020038; DOI resolved
+2026-12-13).
+
+### Every molecule in the substrate table is an ADAMTS-4 substrate
+
+| Molecule | Status |
+| --- | --- |
+| NG2 / CSPG4 | **cleaved** -- Jiang 2023, knockout impedes proteolysis |
+| Neurocan | **degraded** -- Tauchi 2012 (METHODS.md 11); site unmapped (G1) |
+| Phosphacan | **degraded** -- Tauchi 2012 (METHODS.md 11); site unmapped |
+| Versican | cleaved, site mapped |
+| Brevican | cleaved, site mapped |
+
+**C1 claimed the therapy reaches a minority of scar CSPG. The opposite
+is true: ADAMTS-4 reaches all of it.** C1 is not weakened, unsupported
+or untested. It is false, and it was false when written.
+
+### How this was missed, recorded so the lesson survives
+
+The claim was never tested, only inferred -- first from "not a lectican"
+(refuted by phosphacan), then from "transmembrane, no G1/G3" (refuted by
+syndecan-4, ADAMTS1 and ADAMTS4 cleave it:
+https://doi.org/10.1016/j.biocel.2008.08.014). **Three separate
+architectural arguments, all wrong.**
+
+It also survived a literature search on 2026-12-13 that used
+matrix-biology terms -- substrate, cleavage, digestion, proteoglycanase.
+The answer is in the **developmental neuroscience** literature, framed
+as myelination and OPC differentiation, where NG2 proteolysis is a
+signalling step rather than matrix turnover. A substrate question can
+live in a field that never uses the word substrate.
+
+### What this does to the project, in both directions
+
+**Against the current framing.** HT-a (disjoint substrate coverage) is
+dead. There is no scar CSPG that only ChABC can touch, so "complementary
+targets, no interaction term" has no molecules left to stand on.
+
+**For the therapy.** The rationale shifts from complementary *molecules*
+to complementary *parts of the same molecule*: ADAMTS-4 cuts cores and
+leaves the CS chains attached to released fragments, which are still
+inhibitory through PTP-sigma; ChABC removes those chains and leaves the
+cores. Each enzyme leaves behind exactly what the other removes. That is
+a cleaner rationale than the one it replaces, and it was available all
+along.
+
+**And a second, unconsidered route to benefit.** Jiang reports ADAMTS-4
+cleavage of NG2 *promoting* oligodendrocyte differentiation and
+remyelination. That is a benefit in CNS tissue arising from NG2
+cleavage, independent of lectican core cleavage and of inhibition
+removal. Nothing in this repository anticipated it. It also means
+ADAMTS-4's effects are not confined to clearing inhibition -- it
+modulates PDGFR-alpha signalling -- which belongs in any discussion of
+off-target consequences.
+
+**Found by the user, not by the searches run here.**

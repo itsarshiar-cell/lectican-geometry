@@ -34,7 +34,7 @@ specificity, C2 from a limitation of this model.
 
 | | |
 | --- | --- |
-| **C1** | A ceiling may be set by substrate coverage -- but **no member of it is currently verified** (METHODS.md 11, G14) |
+| **C1** | **FALSE, withdrawn 2026-12-13.** ADAMTS-4 cleaves every CSPG in the scar table, NG2 included (METHODS.md 12) |
 | **C2** | Substrate composition is time-dependent; this model is static |
 
 Earlier drafts numbered C1 and C2 as "H4" and "H5", which wrongly implied
@@ -414,10 +414,13 @@ geometry whatsoever. None of them were in this repository before
   disjoint by *site*, not by *molecule*, and whether cutting one site
   changes the other is exactly what H1 and H2 ask. So "no interaction
   term" is self-undermining on precisely the substrates that matter.
-  Second, the set of molecules that only ChABC can touch has shrunk:
-  phosphacan and neurocan are ADAMTS-4 substrates, and NG2 is now
-  unverified (G14). HT-a survives only on molecules genuinely outside
-  ADAMTS-4's range, and it is no longer established that any exist.
+  Second -- and this is now fatal -- **the set of molecules that only
+  ChABC can touch is empty.** Phosphacan and neurocan are ADAMTS-4
+  substrates (METHODS.md 11) and so is NG2 (METHODS.md 12). HT-a needed
+  molecules outside ADAMTS-4's range and there are none in the scar
+  table. **HT-a is dead**, not weakened. What replaces it is in C1
+  above: the two enzymes are complementary on the same molecules, not
+  across different ones.
 - **HT-b -- Distinct inhibitory signals.** CS chains inhibit growth
   cones through receptor binding in a sulfation-dependent way; the
   lectican core contributes through matrix architecture. Removing each
@@ -599,7 +602,7 @@ In the injured CNS the picture changes:
 
 | Molecule | In the scar | ADAMTS-4 substrate? |
 | --- | --- | --- |
-| **NG2 / CSPG4** | strongest; "massive production", still present 6 months post-lesion | **UNVERIFIED** -- previously asserted "no" from a bad inference; never checked (G14) |
+| **NG2 / CSPG4** | strongest; "massive production", still present 6 months post-lesion | **YES -- cleaved** (Jiang 2023, METHODS.md 12). *Adamts4* knockout impedes NG2 proteolysis |
 | **Neurocan** | major astrocyte-derived scar component; onset 3-4 d, peaks 8-14 d | **yes, degraded** (Tauchi 2012); **site still unmapped** (G1) |
 | **Versican** | moderately up at 2 weeks | yes (Glu441-Ala442 / Glu405-Gln406) |
 | **Brevican** | moderately up; one report has it falling to a trough at 48 h then rising; a 2003 review says brevican and versican are absent from the **chronic** scar | yes (Glu400-Ser401) |
@@ -613,8 +616,25 @@ timepoint**. Treat this as a qualitative reordering, not a measurement.
 
 The first two are **constraints**, not hypotheses -- see the index.
 
-**C1 -- a ceiling may be set by substrate coverage, but it currently has
-no verified member. REWRITTEN 2026-12-13, see METHODS.md 11.**
+**C1 -- WITHDRAWN 2026-12-13. It is false. See METHODS.md 12.**
+
+ADAMTS-4 cleaves **every** CSPG in the scar table: brevican and versican
+with mapped sites, neurocan and phosphacan by degradation (Tauchi 2012),
+and **NG2 itself** -- *Adamts4* knockout impedes NG2 proteolysis in
+oligodendrocyte precursor cells (Jiang 2023). The therapy does not reach
+a minority of scar CSPG. It reaches all of it.
+
+**This removes the project's main stated limitation and creates a
+better question in its place:** if ADAMTS-4 alone reaches every
+substrate, what does ChABC add? The answer is not more molecules but a
+different *part* of the same ones -- ADAMTS-4 releases cores with their
+CS chains still attached and still inhibitory through PTP-sigma, and
+ChABC removes those chains. Each enzyme leaves exactly what the other
+takes.
+
+The rest of this entry is the reasoning as it stood before, kept because
+three successive architectural arguments were wrong and that is worth
+not repeating.
 
 This previously read: NG2 dominates the scar and ADAMTS-4 cannot cleave
 it, because ADAMTS-4 recognises lectican architecture and NG2 is a

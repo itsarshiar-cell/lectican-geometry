@@ -1017,7 +1017,20 @@ sites and a bond demonstrably near one. Neurocan may qualify if its
 cleavage site is ever mapped (G1). Nothing in the current panel can.
 
 
-## G14 -- Whether ADAMTS-4 cleaves NG2/CSPG4 has never been checked
+## G14 -- CLOSED 2026-12-13: ADAMTS-4 does cleave NG2/CSPG4
+
+**Answered.** Jiang et al., *J Neurosci* 2023;43(24):4405-4417
+(https://doi.org/10.1523/JNEUROSCI.2146-22.2023): NG2 is cleaved by
+ADAMTS-4 during OPC differentiation, and *Adamts4* knockout impedes NG2
+proteolysis. Full record and consequences in **METHODS.md 12**. **C1 is
+false and withdrawn.**
+
+Everything below is the entry as it stood while the question was open,
+kept because the reasoning failures it records are the point.
+
+---
+
+## G14 (original) -- Whether ADAMTS-4 cleaves NG2/CSPG4 has never been checked
 
 **Opened 2026-12-13, when C1's reasoning failed. See METHODS.md 11.**
 
@@ -1051,12 +1064,160 @@ currently rests on nothing.
 **Not done by** reasoning from NG2's domain structure again. That is
 what produced the error.
 
-**Cheap partial route, if no direct test exists.** The ADAMTS-4 cleavage
-motif from phage display, E-(AFVLMY)-X(0,1)-(RK)-X(2,3)-(ST)-(VYIFWMLA)
-with Glu at P1 (Hills 2007, METHODS.md 11), can be scanned against the
-NG2 sequence with the machinery already in `find_sites.py`. A hit would
-be a prediction, not a site, and would need the out-of-sample discipline
-of G2/G3 before being reported -- but absence of any motif match across
-a large ectodomain would be weak evidence in C1's favour, and presence
-would be a reason to look harder for a direct test. The same scan
-applies to neurocan and bears on G1.
+**Cheap partial route -- TRIED AND DEAD (2026-12-13).** The ADAMTS-4
+cleavage motif from phage display (Hills 2007, METHODS.md 11) was
+implemented in `src/cleavage_motif.py` and scanned. It matches both
+peptides that paper validated, and **misses all five cleavage bonds this
+repository has mapped, brevican's included** -- zero for five
+(`tests/test_cleavage_motif.py`). A motif miss in NG2 would therefore
+mean nothing. The scanner is kept, flagged, and must not be used as
+evidence of non-cleavage.
+
+---
+
+### Searched 2026-12-13: still open, and now harder to dismiss
+
+**What was checked, so it is not repeated.** Literature on NG2/CSPG4
+proteolysis and on ADAMTS substrate range. No direct test of ADAMTS-4
+against NG2 was found in either direction.
+
+**A near miss worth recording.** A chondrosarcoma knock-down study
+reports that removing CSPG4/NG2 changes *the expression of* MMP3, MMP13
+and ADAMTS4. **That is not this question.** It measures how much enzyme
+the cells make in NG2's absence -- NG2 acting upstream of enzyme levels.
+G14 asks whether NG2 is a *substrate*: whether ADAMTS-4 cuts it. Opposite
+direction, different experiment. Anyone searching this gap will meet that
+paper and should not mistake it for an answer.
+
+**What IS established about NG2 proteolysis.** NG2 is cleaved, and the
+proteases are named: ADAM10 is identified as the major protease cleaving
+NG2 under physiological conditions, by inhibitor studies in acute brain
+slices and isolated OPCs (Sakry et al., *PLoS Biology* 2014;12:e1001993,
+https://doi.org/10.1371/journal.pbio.1001993; DOI resolved 2026-12-13,
+no notices). MMP-13, MMP-14/MT1-MMP and MMP-9 are also reported to shed
+the ectodomain. **No ADAMTS appears in that list** -- but equally, no
+source was found that *tested* an ADAMTS against NG2 and reported a
+negative. Absence from a list of known cleavers is not a negative result.
+
+**And the architectural exclusion is now refuted outright.** C1's
+original reasoning was that NG2 is a transmembrane proteoglycan without
+G1/G3 domains, so ADAMTS-4 cannot recognise it. But **ADAMTS-4 cleaves
+syndecan-4, which is itself a transmembrane proteoglycan**: among a set
+of recognised shedding proteases, ADAMTS1 and ADAMTS4 were uniquely able
+to cleave it (Rodriguez-Manzaneque et al., *Int J Biochem Cell Biol*
+2009;41:800-810, https://doi.org/10.1016/j.biocel.2008.08.014; DOI
+resolved 2026-12-13, no notices).
+
+So the exclusion has now failed twice. Phosphacan showed "not a lectican"
+is not a test (METHODS.md 11); syndecan-4 shows "transmembrane, no
+G1/G3" is not a test either. **Nothing about NG2's architecture predicts
+that ADAMTS-4 cannot cleave it.**
+
+**This raises the gap's priority rather than closing it.** C1 bounds the
+achievable effect of the entire therapy, every member of it has now
+either been refuted or never tested, and the one remaining member is the
+most abundant CSPG in the scar.
+
+**The experiment is small and the reagents exist.** Purified NG2
+ectodomain fragments have been produced and characterised for other
+work, so the test is the same one Tauchi 2012 ran for brevican, neurocan
+and phosphacan: purified substrate, recombinant ADAMTS-4, heat-denatured
+enzyme as control, Western blot. One figure. Until someone runs it, C1
+should be stated as an untested expectation and never as a constraint.
+
+## G15 -- NG2 is now the highest-value substrate and cannot be modelled
+
+**Opened 2026-12-13, immediately on closing G14. See METHODS.md 12.**
+
+G14 closed with ADAMTS-4 cleaving NG2. That makes NG2 the most valuable
+substrate in the project -- the most abundant CSPG in the scar, present
+six months post-lesion, and now a demonstrated target. **And nothing in
+this repository can touch it.**
+
+### What Jiang 2023 did and did not establish
+
+Read for this entry, not taken from the abstract:
+
+| | |
+| --- | --- |
+| Cleavage shown | HEK293T co-transfection (Adamts4-Flag + NG2-Myc) produced a new ~150 kDa NG2 species with the ~280 kDa band diminished; recombinant human ADAMTS4 on primary OPC cultures gave ~150 and ~280 kDa bands where untreated showed only 280; *Adamts4*-null OPCs lacked the 150 kDa fragment; P21 *Adamts4*-KO corpus callosum had a lower cleaved-to-full-length ratio |
+| **Cleavage site** | **NOT MAPPED.** The Discussion states the authors do not know the exact cleavage site and sequence. No residue numbers, no neoepitope |
+| Cell-free digest | **Not done.** Cleavage was shown in transfected cells, conditioned medium and OPC culture -- never purified NG2 with purified enzyme |
+| CS chains as a variable | **Not tested.** The paper notes NG2 carries GAG attachment sites but never varies them |
+| Fragment identity | Only ~150 kDa reported; the paper does not say which terminus it carries |
+
+### Three consequences, in order
+
+**1. NG2 cannot enter the geometry analysis.** No mapped bond means no
+`d`, exactly as for neurocan (G1). But NG2 outranks neurocan: it is more
+abundant, it persists longer, and its cleavage is now demonstrated
+rather than inferred. **G15 should be read as a higher-priority G1.**
+
+**2. The experiment this repository registered has never been run on
+NG2, by anyone, with any protease.** Nobody has put purified NG2 and
+purified ADAMTS-4 in a tube, and nobody has asked whether removing its
+CS chains changes cleavage. That is the exact design in section 5 --
+same readout logic, same +/- ChABC comparison -- applied to a substrate
+where the question is completely open. It is the single most valuable
+arm this project could add, and it is blocked only on obtaining NG2
+ectodomain, which exists as a characterised reagent (G14's record).
+
+**3. ~~A factual discrepancy about NG2's chain count.~~ RESOLVED the
+same day: this repository was right, and the "discrepancy" was an
+error introduced here.**
+
+UniProt **Q6UVK1**, checked 2026-12-13: of 16 CARBOHYD features, **one**
+is a glycosaminoglycan attachment -- `O-linked (Xyl...) (chondroitin
+sulfate) serine` at **Ser995**, ECO:0000269 with two PubMed references.
+The other fifteen are N-linked glycosylation, which is not GAG
+attachment. NG2 is 2322 residues and carries **one CS chain**.
+
+The claim that Jiang describes "many" attachment sites came from an
+automatic summary of that paper, not from its own words, and was
+recorded here before being checked. It should not have been. Noted so
+the failure mode is on the record: **a paraphrase of a paper is not the
+paper**, and this file's standard is the primary record.
+
+### What one chain does to the NG2 question
+
+It removes one question and sharpens another.
+
+**The geometry question becomes unanswerable, not merely unanswered.**
+With a single site at Ser995 and no mapped cleavage bond, the separation
+`d` cannot be computed even in principle here -- the ~150 kDa fragment
+from a ~280 kDa protein places the cut nowhere in particular. No `d`
+means no reach calculation, no occupancy estimate, no null model. NG2
+cannot enter this repository's geometry pipeline, and would not even if
+someone handed over the chain's position tomorrow.
+
+**The kinetic question gets sharper, because one chain is the
+minimum.** H2's strongest form comes from the ADAMTS5 result, where
+docking required **two** N-terminal GAG chains on versican. NG2 has one
+and is cleaved anyway. So either ADAMTS-4's docking does not need two
+chains, or it does not need chains at all on this substrate. **NG2 is
+the natural test of whether the two-chain requirement generalises**, and
+that test needs no geometry: incubate glycanated and chain-free NG2 with
+ADAMTS-4 and compare. Nobody has done it.
+
+**And a consequence for the therapy that nothing here anticipated.** If
+NG2 dominates the scar by protein mass but carries one CS chain, while
+lecticans carry three to over a hundred, then **the scar's CS-chain
+burden may still be dominated by lecticans even though its protein
+burden is not.** NG2's contribution to inhibition would then run mostly
+through its core and its signalling rather than through CS. That would
+mean ChABC does comparatively little to NG2 while ADAMTS-4 does a great
+deal -- the opposite of the division of labour assumed throughout this
+project. It is a counting exercise on chains per molecule times
+molecules per scar, and nothing here has attempted it.
+
+### Done when
+
+- the NG2 ADAMTS-4 cleavage site is mapped, by anyone, so `d` can be
+  computed; **or**
+- a documented search establishes it is unmapped, recorded here with the
+  terms used -- noting that G14's search failed because it used
+  matrix-biology vocabulary and the answer was in the developmental
+  neuroscience literature (METHODS.md 12)
+
+**Not done by** inferring a site from the ~150 kDa fragment size. That
+fragment's terminus is not even reported.
