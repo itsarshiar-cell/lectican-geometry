@@ -122,10 +122,26 @@ def peptide_extended_reach(n_residues):
     return EXTENDED_PEPTIDE_NM_PER_RESIDUE * n_residues
 
 
-def cs_chain_reach(n_disaccharides):
-    """End-to-end distance (nm) of a CS chain, as a worm-like chain."""
-    lc = CS_CONTOUR_PER_DISACCHARIDE_NM * n_disaccharides
-    return _wlc_end_to_end(CS_PERSISTENCE_NM, lc)
+def cs_chain_reach(n_disaccharides, persistence_nm=None,
+                   contour_per_disaccharide_nm=None):
+    """End-to-end distance (nm) of a CS chain, as a worm-like chain.
+
+    `persistence_nm` and `contour_per_disaccharide_nm` default to the
+    sourced values (`CS_PERSISTENCE_NM`, `CS_CONTOUR_PER_DISACCHARIDE_NM`),
+    so every call that omits them returns exactly what it did before.
+    They exist so a caller can sweep the published ranges --
+    `CS_PERSISTENCE_RANGE_NM`, `CS_CONTOUR_RANGE_NM` -- without
+    reimplementing the worm-like chain.
+
+    **Added 2026-12-14.** `coverage.segment_density` had been accepting
+    both as keywords and silently discarding them, because this function
+    did not take them: the result was a flat, fabricated insensitivity to
+    persistence length. Taking them here is what makes that sweep real.
+    """
+    lp = CS_PERSISTENCE_NM if persistence_nm is None else persistence_nm
+    rise = (CS_CONTOUR_PER_DISACCHARIDE_NM if contour_per_disaccharide_nm
+            is None else contour_per_disaccharide_nm)
+    return _wlc_end_to_end(lp, rise * n_disaccharides)
 
 
 def extended_bound_is_informative(separation_residues, n_disaccharides):
