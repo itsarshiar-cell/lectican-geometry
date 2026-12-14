@@ -47,6 +47,12 @@ jobs:
       - name: Cleavage motif scanner (asserts its own 0/5 recall)
         run: python tests/test_cleavage_motif.py
 
+      - name: Occupancy model (UNVERIFIED -- bounds and refusals only)
+        run: python tests/test_coverage.py
+
+      - name: Kinetics model (UNVERIFIED -- nesting, shapes, arm 5)
+        run: python tests/test_kinetics.py
+
       - name: Analysis runs clean
         run: python src/run_all.py
 
