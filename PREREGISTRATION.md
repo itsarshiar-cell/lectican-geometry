@@ -118,14 +118,29 @@ registered is a split:
 
 | Substrate | Registered prediction | Basis |
 | --- | --- | --- |
-| **Brevican** | **H1 -- increase** | `d` = 18, the tightest separation in the scan; bond and site in one disordered span, so a chain has no room to do anything but obstruct |
+| **Brevican** | **H2 -- decrease** (amended 2026-12-13; was H1 -- increase) | Miwa 2006 shows ADAMTS-4 itself requires CS at aggrecan's CS-2 site, with two independent routes to CS-deficient substrate and MMP-13 as a CS-independent control. The original H1 basis -- `d` = 18, one disordered span -- is unchanged but was never evidence of *sign*, and `null_model.py` since showed d = 18 is not closer than chance (G13) |
 | **Versican V1** | **H2 -- decrease** | Foulcer 2014 for ADAMTS5 at this bond; and ADAMTS-4 is *more* ancillary-domain-dependent than ADAMTS5, not less (section 3a) |
 | **Versican V3** | **no change** | no GAG domains |
 
-Registering opposite signs on two substrates is a harder commitment than
-one global sign, because no single outcome satisfies both. A result
-where both go the same way falsifies half of this registration whichever
-way it goes.
+**This registration got easier to satisfy on 2026-12-13, and that is
+recorded rather than hidden.** It previously registered opposite signs
+on the two chain-bearing substrates -- a harder commitment, because no
+single outcome could satisfy both. Both now predict a decrease, so one
+outcome satisfies the whole panel.
+
+That weakening was accepted because the alternative was worse:
+registering a direction nobody in this project still believes, purely
+because disagreement makes the commitment look stronger, would be
+gaming the form of pre-registration against its purpose.
+
+**What would restore the strength**, and is not registered here because
+it has not been costed: the stripping-series shape. Varying how much
+chain is removed before ADAMTS-4 is added gives three distinguishable
+curves -- flat, rising, falling -- so a shape prediction has three
+outcomes rather than two, and only one satisfies it. See
+`figures/interval_shapes.png` and `src/kinetics.py`. It needs dishes at
+several stripping levels and a calibration run first, so it is a costing
+decision, not a free upgrade.
 
 **H1 and H2 are not mutually exclusive within one substrate.** H2's
 geometry is a window -- an annulus the ancillary domain must fall inside
@@ -472,6 +487,7 @@ null result. Writing them down in advance is the point of the exercise.
 | 2026-12-01 | Restructured section 3: registered per-substrate predictions (H1 brevican, H2 V1); V1 became a gating positive control rather than a second primary arm | H2 is already shown for ADAMTS5 at the V1 bond, so V1's value is as an assay gate; brevican is the only substrate where no chain-removal experiment has been run with any protease. Also recorded that H1 and H2 are not mutually exclusive within one substrate |
 | 2026-12-01 | Section 5 readout tightened to bond-specific | ADAMTS-4 cuts versican at additional sites (GAPS.md G12), so a fragment-size readout could mistake one cut for another |
 | 2026-12-01 | Section 9: stub composition corrected; chondroitinase AC added as an arm; longer stub variants pre-committed | The ChABC stub is 4 linkage sugars + 1 CS disaccharide, not 3 CS disaccharides. AC leaves a stub that reaches neither linker bound, so it is the cleaner stub-length control -- but it cleaves less chain, so it is an extra arm, not a replacement. See METHODS.md 5b |
+| 2026-12-13 | **Brevican's registered prediction amended from H1 (increase) to H2 (decrease).** Section 3 table and the commitment paragraph updated; the panel, readout and arms are unchanged | **No data have been collected, so this is a revision in light of reading, not of results.** Miwa, Gerken & Hering 2006 (https://doi.org/10.1016/j.matbio.2006.07.004) shows ADAMTS-4 itself requires CS at aggrecan's CS-2 site -- closing the ADAMTS5-to-ADAMTS-4 gap that METHODS.md 10 and section 3a both flagged as the thing this registration tests. The paper is from 2006 and was missed until 2026-12-13. H1's basis was proximity, which `null_model.py` has since shown is not closer than chance (G13), and `coverage.py` provisionally puts steric occlusion at brevican's bond at a few percent. The reasoning is set out in HYPOTHESES.md, "Weighing H1 against H2: the argument from aggrecan", with four conditions that would overturn it. **The first of those conditions is this very arm returning an increase, which would falsify the amended prediction and vindicate the original one -- that outcome stays on the record either way.** |
 | 2026-12-01 | **Versican V2 dropped; section 7 struck.** Panel is three arms: brevican, V1, V3 | V2 has no commercial source and no construct was funded. Two chain-bearing `d` points cannot distinguish a monotonic fall from a window, so the shape prediction was struck rather than weakened -- keeping it would have registered a claim no outcome could bear on. All three remaining substrates are obtainable |
 
 Amendments after signing are permitted but are logged here with the

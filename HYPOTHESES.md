@@ -145,7 +145,8 @@ extrapolating from ADAMTS5 to ADAMTS-4; there is a direct ADAMTS-4
 result, on a lectican, with two independent routes to the CS-deficient
 substrate and a negative control enzyme. Weigh H1 and H2 accordingly --
 H1's own basis is a proximity that `null_model.py` shows is not closer
-than chance (G13).
+than chance (G13), and an occupancy that `coverage.py` provisionally
+puts at a few percent on brevican.
 
 **What it predicts.** ChABC first makes cleavage **worse**. Exactly
 opposite to H1, with the same geometry as input.
@@ -272,13 +273,11 @@ fact -- the same discipline `null_model.py` used for G13.**
 | 1 | Removing CS reduces ADAMTS-4 cleavage of aggrecan at CS-2 | **Measured.** Miwa 2006, two independent routes to CS-deficient substrate, with MMP-13 as a CS-independent control enzyme. METHODS.md 10 |
 | 2 | Aggrecan's CS-2 site sits inside the chain-dense region | **Structural fact**, from where the site is, not from any model here |
 | 3 | Brevican carries ~3 chains against aggrecan's ~100+ | Reported counts, not measured occupancies (G4) |
+| 4 | Steric blocking at brevican's bond is small | **Model output, UNVERIFIED.** `coverage.py` gives 0.17-10.5%, and that model is crude by its own docstring |
 
-Premises 1 and 2 carry the argument. Premise 3 only makes it
-quantitative; the argument stands without it.
-
-A fourth premise -- that steric blocking at brevican's bond is small --
-is available from an occupancy model, and is **deliberately left out
-until that model is verified.** The argument does not need it.
+Premises 1 and 2 carry the argument. Premises 3 and 4 only make it
+quantitative; if 4 were withdrawn entirely the argument would still
+stand on 1 and 2.
 
 ### What else points the same way
 
@@ -296,8 +295,7 @@ until that model is verified.** The argument does not need it.
 ### What H1 has left
 
 - A chain that **can** reach the bond, 4.0x over (README, reach.py). But
-  reaching is not occupying, and nothing here has established that it
-  does occupy (G4).
+  reaching is not occupying, and the occupancy estimate is a few percent.
 - A separation of 18 residues that is **not closer than chance**,
   p ~ 0.38 under two independent nulls (G13).
 
@@ -306,8 +304,7 @@ until that model is verified.** The argument does not need it.
 Any one of these, and the argument fails:
 
 1. **The experiment gives the rising shape.** Arm 4 exceeding arm 6
-   exceeding arm 3 is H1's signature (see the discriminating
-   experiment below). If
+   exceeding arm 3 is H1's signature (`kinetics.arm_predictions`). If
    that is what the bench returns, this argument was wrong.
 2. **A published CS-obstruction result at an interglobular-position
    bond.** None was found, and the one case checked turned out to be

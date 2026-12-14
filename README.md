@@ -171,8 +171,14 @@ that close to an attachment site about 38% of the time. The proximity is
 positioned. See GAPS.md G13; the reach calculation is untouched, because
 reach is a claim about nanometres and stands either way.
 
-**Prediction: ChABC first should increase ADAMTS-4 cleavage of
-brevican.**
+**Prediction, amended 2026-12-13: ChABC first should *decrease*
+ADAMTS-4 cleavage of brevican.** This repository was built around the
+opposite prediction. Miwa 2006 shows ADAMTS-4 requires CS at aggrecan's
+CS-2 site, which closes the enzyme gap that made H2 look like a
+different protease's result; the geometry below is unchanged but was
+never evidence of *sign*. See PREREGISTRATION.md's amendment log and
+HYPOTHESES.md, "Weighing H1 against H2". The amendment was made before
+any data were collected.
 
 ### Every substrate, and why they are not equal evidence
 
