@@ -17,3 +17,12 @@ results/*.csv
 !results/aggrecan_human_sites.csv
 !results/d_profile.csv
 !results/null_model.csv
+
+# Working documents, deliberately not committed. These are written for
+# the authors rather than for the repository: a plain-language tour and
+# a poster-draft checklist. They quote repository results but are not
+# themselves project state, and they go stale faster than the files they
+# describe. Nothing tracked here may reference them -- a reference to a
+# file nobody else has is worse than no reference.
+PICTURE.md
+POSTER.md
