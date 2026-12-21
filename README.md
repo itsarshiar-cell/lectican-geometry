@@ -11,6 +11,33 @@ for combining the enzymes rests on simple additivity instead.
 This repository answers it the cheap way first: sequence analysis plus
 polymer arithmetic, before anyone touches a bench.
 
+## Where this stands, as of 2026-12-21
+
+**The computational phase is finished, and it answered less than it set
+out to.** That is the honest summary, and the rest of this file is the
+detail behind it.
+
+What the computation established: a chain can physically reach the bond,
+by about 4x, robustly across every published constant. What it cannot
+establish, and never could, is **whether the chains block cleavage or
+assist it** -- reach is a statement about nanometres and carries no sign.
+The founding expectation was that they block. That prediction was
+**inverted and re-registered on 2026-12-13**, before any data existed,
+and the repository now registers the opposite.
+
+Two results transfer to a bench, and both are about the experiment
+rather than about the protein: the spacing is **not** closer than chance
+(so no part of this is a claim about a selected arrangement), and one
+arm of the planned panel carries **provably zero** information and has
+been dropped.
+
+**So the live work is no longer computational.** It is getting a
+four-arm cleavage assay run by somebody with a bench. The instrument for
+that is `PREREGISTRATION-SHORT.md` -- one page, brevican only, design and
+analysis fixed in advance. `MAP.md` is the audit of what in here is
+load-bearing and what is not; read it before trusting the size of this
+repository as a signal of how much it has shown.
+
 ---
 
 ## What this code actually does
@@ -81,20 +108,42 @@ src/
                       and the residual ChABC/ChAC stub reach
   d_profile.py        every site vs every bond, not just the nearest
   null_model.py       is the observed separation closer than chance?
+  coverage.py         occupancy: not "can a chain reach" but "how often"
+                      -- crude by its own docstring, see UNVERIFIED.md
+  kinetics.py         the time axis reach.py lacks; H0/H1/H2 as one
+                      formula with a dial. No measured constant in it
+  cleavage_motif.py   does ADAMTS-4's recognition pattern appear in
+                      other CSPGs? Answer: 0/5 recall on the bonds this
+                      repository has mapped. A dead end, kept as one
   run_all.py          runs everything, writes results/
-tests/                five suites, all offline and deterministic
+  run_kinetics.py     same, for the kinetics model
+tests/                eight suites, all offline and deterministic
 results/              generated CSVs; the committed snapshots are
                       deliberate -- see results/README.md
+figures/              three figures and the scripts that regenerate
+                      them; every one labelled with what it is not
 METHODS.md            provenance: every URL, every constant, every doubt
-HYPOTHESES.md         competing claims (H0-H3), constraints (C1-C2),
-                      and the experiment that would discriminate them
-PREREGISTRATION.md    DRAFT -- the three-arm panel (brevican, versican V1,
-                      versican V3), frozen endpoint and decision rules;
-                      section 6 and section 10 items block signing
+HYPOTHESES.md         competing claims (H0-H3), constraints (C1-C2), the
+                      therapy claim (HT) and six routes to it, and the
+                      experiment that would discriminate them
+PREREGISTRATION.md    the full three-arm panel (brevican, versican V1,
+                      versican V3). Items 4 and 5 are now closed; what
+                      still blocks signing needs a lab or a person
+PREREGISTRATION-SHORT.md
+                      **the sendable version** -- brevican only, four
+                      arms, one page, replicates and analysis fixed
+MAP.md                which modules are load-bearing and which are not.
+                      Read this before trusting the size of the tree
+TIMELINE.md           what blocks what, each item marked [code],
+                      [read], [lab] or [people]
+PICTURE.md            the plain-language tour, no jargon; section 7 is
+                      the therapy claim and the six ways it could hold
 STRUCTURE.md          ADAMTS-4 and ChABC architecture, only the parts
                       the geometry and the stub argument depend on
 AIMS.md               what is being worked on now
 GAPS.md               what is missing, and what was already searched for
+UNVERIFIED.md         what is provisional and must not be cited as a
+                      finding until it is verified or removed
 ```
 
 Adding a protein means adding a dict entry and a FASTA file. No code
@@ -308,15 +357,56 @@ conclusion here:
   hypotheses remain registered -- the experiment reads a shape, and H1 is
   one of the shapes it can return. See HYPOTHESES.md H1, "Why it was
   demoted".
-- **Substrate coverage (C1) -- WITHDRAWN 2026-12-13, it was false.**
-  This said NG2/CSPG4 dominates the scar and ADAMTS-4 cannot cleave it,
-  capping the achievable effect. **ADAMTS-4 cleaves NG2** -- *Adamts4*
-  knockout impedes NG2 proteolysis in OPCs (Jiang 2023, METHODS.md 12)
-  -- and it degrades phosphacan and neurocan too (Tauchi 2012,
-  METHODS.md 11). Every CSPG in the scar table is a substrate. The
-  reasoning behind C1 was architectural, never experimental, and it was
-  wrong three times over. The therapy's reach is far wider than this
-  repository has been claiming.
+- **Substrate coverage (C1) -- corrected 2026-12-13.** This said NG2/CSPG4
+  dominates the scar and ADAMTS-4 cannot cleave it, capping the
+  achievable effect. The reasoning -- "not a lectican, so not a
+  substrate" -- is invalid, and it was already falsified inside
+  Tauchi 2012, the paper this project's brevican result rests on:
+  ADAMTS-4 degrades phosphacan and neurocan there. NG2 has never been
+  checked either way (G14). The ceiling may be real, but **no member of
+  it is currently verified.** See METHODS.md 11.
+
+### Two findings from 2026-12-21, neither of them a measurement
+
+- **Are the two enzymes redundant? Probably not, and the molecule's own
+  layout is the reason.** The receptors that read CSPGs -- PTPsigma,
+  NgR1, NgR3 -- bind the **chains**, not the core, so ChABC destroys
+  what they read. Brevican is held on the cell surface by **the
+  C-terminal end of its core protein** (Yamada 1997), and **every
+  candidate chain site in this repository -- Ser418, Ser575, Ser587,
+  Ser615 -- sits on the far side of the cut from G1**, as does that
+  anchor. So ADAMTS-4's cleavage sheds the chain-free G1 end and leaves
+  the chains still pinned to the cell. The two enzymes are doing
+  different jobs, and core cleavage does not do ChABC's for it.
+  **This is an inference across two papers plus this repository's own
+  site positions -- a falsifiable prediction, not a result.** The
+  experiment that would settle it, assaying receptor binding on the
+  released fragment, has never been done for any lectican. See
+  PICTURE.md 7.
+- **The bond-cut-to-function step has one piece of evidence now.**
+  Cleavage at Glu395-Ser396 -- this project's bond, rat numbering -- is
+  **required** for neurons to form new dendritic protrusions; blocking
+  it leaves early plasticity intact and stops the protrusions appearing
+  (*EMBO Reports* 2025). Every page here had been assuming that cutting
+  this bond does something, and that assumption is still mostly an
+  assumption -- but it is no longer only that. Caveats: the proteases
+  were identified with inhibitors rather than genetics, and the authors'
+  suggestion that the offcut is itself an active signal is explicitly
+  speculative.
+
+### What would stop the experiment before it starts
+
+- **The neoepitope antibody may not read human brevican.** Published
+  antibodies are raised against EAMESE (mouse); the fragment is called
+  G1-AVESE (rat). Cross-reactivity at human Glu400 is **unconfirmed**,
+  and it is the readout the whole design depends on. If it fails, the
+  substrate becomes rat brevican, which gives the same d = 18
+  independently.
+- **The commercial lot may carry no chains.** R&D 4009-BC is validated
+  for hyaluronan binding, which reports on G1 and says nothing about CS
+  substitution. The glycanation gate exists for this, and confirming it
+  with the vendor costs nothing and protects the largest line item in
+  the budget.
 
 ---
 
