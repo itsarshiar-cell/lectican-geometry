@@ -342,6 +342,8 @@ falsification conditions, is the only way to stop that happening -- and
 if the experiment returns H1's signature, this section stays exactly
 where it is as the record of a prediction that failed.
 
+A plain-language version of this argument, for readers who want the
+shape before the sourcing, is in PICTURE.md 6.
 
 ## H3 -- Regulated occupancy (speculative, flagged as such)
 

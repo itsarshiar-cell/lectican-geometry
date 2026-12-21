@@ -618,7 +618,8 @@ CS results point the same way -- toward chains assisting ADAMTS-4 -- and
 the IGD result is a competition effect between two different glycans.
 
 **Consequence: the site-specificity escape for H1 is weaker than it was
-stated to be.** If a genuine CS-blocks-at-the-IGD result exists, it is in
+stated to be, and the argument in PICTURE.md 6 is correspondingly
+stronger.** If a genuine CS-blocks-at-the-IGD result exists, it is in
 some other paper and has not been found.
 
 
