@@ -19,10 +19,21 @@ results/*.csv
 !results/null_model.csv
 
 # Working documents, deliberately not committed. These are written for
-# the authors rather than for the repository: a plain-language tour and
-# a poster-draft checklist. They quote repository results but are not
-# themselves project state, and they go stale faster than the files they
-# describe. Nothing tracked here may reference them -- a reference to a
-# file nobody else has is worse than no reference.
-PICTURE.md
+# the authors rather than for the repository, they quote repository
+# results but are not themselves project state, and they go stale faster
+# than the files they describe. Nothing tracked here may reference them
+# -- a reference to a file nobody else has is worse than no reference.
 POSTER.md
+
+# PICTURE.md was on that list until 2026-12-21 and is now tracked. It
+# stopped being a restatement of other files: section 7 records the
+# topology argument for HT-b and the EMBO Reports result at our bond,
+# neither of which appears anywhere else in the repository. HYPOTHESES.md
+# and METHODS.md both reference its section 6, so under the rule above
+# the choice was to delete those references or to track the file. Tracked
+# wins because the plain-language tour is the version a reader outside
+# this project can actually use. To reverse: re-add PICTURE.md here,
+# `git rm --cached PICTURE.md`, and strip the two references.
+
+# Outreach correspondence drafts: author-facing, same reasoning as POSTER.md.
+OUTREACH.md
