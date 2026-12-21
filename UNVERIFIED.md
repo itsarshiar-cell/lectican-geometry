@@ -72,11 +72,31 @@ Sweep the gap between the two enzymes and plot ADAMTS-4 cleavage:
 
 Distinct at every `r` from 0.25 to 4 (`tests/test_kinetics.py` 4), judged
 on the endpoints. So the experiment can discriminate without anyone
-knowing k1 or k2 -- **but only where enough chain has been removed.**
-Allowing for the unknown rate ratio, the H1 and H2 predictions overlap
-below about 29% of chain stripped and separate only above it.
-`figures/make_interval_shapes.py` computes that crossover and marks it on
-the figure. Measurements taken in the overlap region are wasted.
+knowing k1 or k2 -- **but only outside a blind window.**
+
+**Corrected 2026-12-14.** This section previously said the H1 and H2
+predictions overlap below about 29% stripped and separate only above
+it. They do not overlap anywhere: at 9.5% stripped H1 is 0.34-0.43 and
+H2 is 1.06-1.24. Near 29% both bands cross *through 1* and swap order,
+which is what the old test -- `min(H1) <= max(H2)`, a test for "H1
+entirely above H2" -- was detecting. `blind_window` in
+`figures/make_interval_shapes.py` now reports the **three-way margin**:
+the closest any two of the three bands get, in units of the reference
+arm, so it is directly comparable to assay precision once somebody
+specifies one. At the reference settings some pair is within 5% between
+**14.8% and 36.9% stripped**; every pair stays 10% apart past **46.2%**
+and 20% apart past **58.5%**. In the middle of the range the binding
+pair is **H2 against H0**, not H1 against H2, which is why an
+H1-vs-H2 test put the limit in the wrong place.
+
+**The window is not a constant.** `make_interval_shapes.py --sweep`
+moves it with the two chosen constants: `t_observe` 0.3 gives 5.8-19.7%,
+0.7 gives 14.8-36.9%, 1.0 gives 16.5-47.3%, and 1.5 flattens every curve
+so that no stripping level discriminates at all. At coupling strength
+0.5 nothing separates below 57.7%; at 0.25, nothing anywhere. Neither
+constant has been measured, so the window's position is itself
+unverified, and the experiment's power depends on an effect size nobody
+has bounded.
 
 **One design decision carries this**, and it is recorded in
 `arm_predictions`: ADAMTS-4 gets the same exposure in every arm
