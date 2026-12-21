@@ -357,14 +357,15 @@ conclusion here:
   hypotheses remain registered -- the experiment reads a shape, and H1 is
   one of the shapes it can return. See HYPOTHESES.md H1, "Why it was
   demoted".
-- **Substrate coverage (C1) -- corrected 2026-12-13.** This said NG2/CSPG4
-  dominates the scar and ADAMTS-4 cannot cleave it, capping the
-  achievable effect. The reasoning -- "not a lectican, so not a
-  substrate" -- is invalid, and it was already falsified inside
-  Tauchi 2012, the paper this project's brevican result rests on:
-  ADAMTS-4 degrades phosphacan and neurocan there. NG2 has never been
-  checked either way (G14). The ceiling may be real, but **no member of
-  it is currently verified.** See METHODS.md 11.
+- **Substrate coverage (C1) -- WITHDRAWN 2026-12-13, it was false.**
+  This said NG2/CSPG4 dominates the scar and ADAMTS-4 cannot cleave it,
+  capping the achievable effect. **ADAMTS-4 cleaves NG2** -- *Adamts4*
+  knockout impedes NG2 proteolysis in OPCs (Jiang 2023, METHODS.md 12)
+  -- and it degrades phosphacan and neurocan too (Tauchi 2012,
+  METHODS.md 11). Every CSPG in the scar table is a substrate. The
+  reasoning behind C1 was architectural, never experimental, and it was
+  wrong three times over. The therapy's reach is far wider than this
+  repository has been claiming.
 
 ### Two findings from 2026-12-21, neither of them a measurement
 

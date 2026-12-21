@@ -649,9 +649,12 @@ False because phosphacan, listed here as unreachable, is degraded by
 ADAMTS-4 in Tauchi 2012 -- the same paper this project's brevican result
 comes from. Neurocan likewise.
 
-**NG2 itself has never been checked.** It is G14. So the ceiling may
-well be real and large, since NG2 is the most abundant scar CSPG by
-these reports -- but as of today **not one molecule has been shown to be
+**NG2 has since been checked, and it is a substrate too.** *Adamts4*
+knockout impedes NG2 proteolysis in OPCs (Jiang 2023, METHODS.md 12),
+which closed G14 on the same day this entry was first written and
+removed the ceiling's last candidate member. NG2 is the most abundant
+scar CSPG by these reports, so its being reachable widens the therapy's
+scope instead of capping it. **Not one molecule has been shown to be
 outside ADAMTS-4's reach**, and this constraint must not be quoted as
 though one had.
 
