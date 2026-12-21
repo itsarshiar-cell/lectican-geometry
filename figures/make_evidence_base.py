@@ -58,11 +58,11 @@ NICE = {"brevican_human": "Brevican", "versican_v1_human": "Versican V1",
         "aggrecan_human": "Aggrecan"}
 
 REGIME = {
-    "extended":   {"label": "conservative", "color": "#1F6FB4",
-                   "marker": "o", "ms": 17, "mfc": "#1F6FB4", "z": 5},
-    "coil":       {"label": "model-dependent", "color": "#C8651B",
+    "extended":   {"label": "conservative", "color": "#0B4F4A",
+                   "marker": "o", "ms": 17, "mfc": "#0B4F4A", "z": 5},
+    "coil":       {"label": "model-dependent", "color": "#E2574C",
                    "marker": "o", "ms": 11, "mfc": "none", "z": 4},
-    "NO_VERDICT": {"label": "no verdict", "color": "#AFAFAF",
+    "NO_VERDICT": {"label": "no verdict", "color": "#9CC3BD",
                    "marker": "x", "ms": 9, "mfc": "none", "z": 3},
 }
 
@@ -138,8 +138,8 @@ def draw(rows, nulls, out):
     ax1.set_xlabel("Residues between site and cut")
     ax1.set_title("Three conservative pairs, one curated", x=0.0)
     ax1.annotate("Ser418\nd = 18", xy=(18, len(ORDER) - 1.32),
-                 xytext=(12.8, 1.35), fontsize=23, color="#1F6FB4", ha="left",
-                 arrowprops=dict(arrowstyle="->", color="#1F6FB4", lw=2.2))
+                 xytext=(12.8, 1.35), fontsize=23, color="#0B4F4A", ha="left",
+                 arrowprops=dict(arrowstyle="->", color="#0B4F4A", lw=2.2))
     handles = [Line2D([], [], ls="none", marker=v["marker"], ms=min(v["ms"], 13),
                       color=v["color"], mfc=v["mfc"], mew=2.4,
                       label="%s (%d)" % (v["label"],
@@ -150,23 +150,23 @@ def draw(rows, nulls, out):
                fontsize=21, bbox_to_anchor=(0.5, 1.015))
 
     bins = range(0, 150, 4)
-    ax2.hist(nulls["bond"], bins=bins, color="#8A8A8A", alpha=0.55,
+    ax2.hist(nulls["bond"], bins=bins, color="#CFE3DF", alpha=0.55,
              label="random bond position", zorder=2)
     ax2.hist(nulls["sites"], bins=bins, histtype="step", lw=3.0,
-             color="#3A3A3A", label="random site positions", zorder=3)
-    ax2.axvline(nulls["observed"], color="#1F6FB4", lw=4.0, zorder=5)
+             color="#10211F", label="random site positions", zorder=3)
+    ax2.axvline(nulls["observed"], color="#0B4F4A", lw=4.0, zorder=5)
     ax2.set_xlabel("Residues between site and cut")
     ax2.set_ylabel("Random draws")
     ax2.set_title("Brevican's 18 is not unusual", x=0.0)
     ax2.set_xlim(0, 148)
     ax2.annotate("observed d = 18", xy=(19, 1000), xytext=(31, 1340),
-                 fontsize=24, color="#1F6FB4",
-                 arrowprops=dict(arrowstyle="->", color="#1F6FB4", lw=2.2))
+                 fontsize=24, color="#0B4F4A",
+                 arrowprops=dict(arrowstyle="->", color="#0B4F4A", lw=2.2))
     ax2.text(0.97, 0.46,
              "p = %.2f and %.2f\nacross the two nulls"
              % (nulls["summary_bond"]["p_empirical"],
                 nulls["summary_sites"]["p_empirical"]),
-             transform=ax2.transAxes, fontsize=25, color="#3A3A3A",
+             transform=ax2.transAxes, fontsize=25, color="#10211F",
              ha="right", va="top")
     ax2.legend(loc="upper right", frameon=False, handletextpad=0.5,
                borderpad=0.2, fontsize=23)
