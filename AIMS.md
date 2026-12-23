@@ -283,7 +283,7 @@ Recorded so they are not picked up by accident:
 - **The chain-count series** (Foulcer V-2GAG / V-5GAG, see
   `PREREGISTRATION.md` 3a). The better instrument for H1 vs H2, but it
   needs constructs from another lab.
-- **HT-a to HT-f** (`HYPOTHESES.md`). Logged today, none modelled. HT-d
+- **HT-a to HT-g** (`HYPOTHESES.md`). Logged today, none modelled. HT-d
   (transport) is the one most likely to matter and the furthest from
   this repository's methods.
 - **Neurocan** (G1). Still blocked on a mapped cleavage site.

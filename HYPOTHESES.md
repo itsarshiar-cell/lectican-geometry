@@ -396,7 +396,7 @@ outgrowth, or another functional assay, on the resulting matrix. Nothing
 in this repository measures function, and the inference from "bond cut"
 to "inhibition reduced" is assumed at every step without being stated.
 
-### HT-a to HT-f -- mechanisms that produce a combined effect without any geometry
+### HT-a to HT-g -- mechanisms that produce a combined effect without any geometry
 
 The important consequence: **HT can hold even if H2 wins.** These routes
 require no per-molecule shielding at all, and several require no
@@ -444,8 +444,36 @@ geometry whatsoever. None of them were in this repository before
   4S/6S ratio and on CS-E content, which shift after injury. ChABC
   removes all of it, so benefit per chain removed is not constant, and
   it moves with the **C2** time course.
+- **HT-g -- The enzyme as a signal.** ADAMTS-4 may extend neurites
+  *without cleaving anything*, by engaging a cell-surface protein and
+  activating ERK. **Weak, and weaker than its restatement suggests.**
+  Source: Hamel et al., "Multimodal signaling by the ADAMTSs promotes
+  neurite extension," *Exp Neurol* 2008;210:428-440 (PMC2614334), where
+  a catalytic-domain point mutant E362Q increased neurite length.
+  **Three limits, read in the primary 2026-12-23:**
+  (i) the paper never demonstrates E362Q is catalytically dead --
+  inactivity is asserted and cited to Gao 2004, and the paper's only
+  cleavage assay tested wild-type enzyme;
+  (ii) the mutant experiment is a **single neuronal culture**, its
+  replicate's data not shown ("A single independent neuronal culture was
+  utilized", Fig 4 legend);
+  (iii) **no ERK measurement was made with the mutant at all** -- the
+  entire MAP-kinase link rests on purified wild-type protein.
+  **And the limit that matters most: the mutant was tested only on
+  poly-L-lysine/laminin, never on a CSPG-inhibitory substrate.** The
+  authors concede "at least on an artificial laminin substrate"; their
+  CS-substrate data are "preliminary, unpublished" and not shown.
+  Mohamedi et al. 2020, *Biomolecules* 10:403, nonetheless restates the
+  claim without hedging: "this proteolytic activity toward proteoglycans
+  seems to not be necessary to stimulate neurite extension in cultured
+  neurons."
+  **Consequence, stated so it is not over-read in either direction:**
+  HT-g does **not** undermine the stage 1 cleavage readout, because the
+  condition under which it would -- CSPG inhibition present -- has never
+  been tested. It is directly testable with a catalytically dead control
+  in the stage 2 outgrowth design, and that is where it belongs.
 
-**Status: HT-a to HT-f are logged, none are modelled, none are tested.**
+**Status: HT-a to HT-g are logged, none are modelled, none are tested.**
 They are recorded because the project had been treating "shielding
 versus docking" as an exhaustive account of how the two enzymes could
 interact, and it is not. HT-a and HT-d in particular are more likely to

@@ -690,6 +690,48 @@ DOI resolved 2026-12-13; no retraction or notice.
    inherited silently: the DEAE elution is given as 2 M NaCl in Methods
    and 1 M NaCl in Results.
 
+### The in vivo half of the same paper, recorded 2026-12-23
+
+This repository has used Tauchi 2012 only for its Figure 2 cleavage
+result. **The paper's other half is a therapeutic delivery experiment,
+and the project has been reasoning without it.**
+
+Tauchi infused ADAMTS-4 intrathecally into contused rat spinal cord and
+reported a BBB locomotor improvement with enhanced axonal sprouting.
+Secondary sources describe the improvement as comparable to ChABC
+infusion; that comparison has not been read in the primary and is
+flagged as unverified.
+
+**Why it matters here.** ADAMTS-4 is not only an endogenous enzyme whose
+absence changes outcomes. It has been delivered as an agent and reported
+to work. That is the premise the whole ordering question depends on, and
+until today it was assumed rather than cited.
+
+**The delivery path continued after 2012**, found 2026-12-23, none of it
+read in the primary:
+
+- **Lemarchant et al. 2014** -- tPA stimulates proteoglycan clearance via
+  ADAMTS-4 activation, with reported regeneration and functional
+  recovery. A second route: activate the endogenous enzyme rather than
+  infuse it.
+- **Lemarchant et al. 2016** -- anti-inflammatory effects of ADAMTS-4 in
+  mouse ischemic stroke.
+- **Griffin et al. 2020**, *Exp Neurol* -- astrocyte-selective
+  **AAV-ADAMTS4** gene therapy combined with hindlimb rehabilitation,
+  reported better than either alone.
+  https://www.biorxiv.org/content/10.1101/797696v1.full
+
+**No independent replication of Tauchi's in vivo result was found.** The
+field built on it rather than re-testing it. That is worth stating
+plainly, because the project's rationale rests on an unreplicated
+functional result.
+
+**A consequence for the ordering question, not yet resolved.** Griffin's
+delivery route is AAV, which gives sustained expression rather than a
+bolus. If that is the realistic delivery path, "which enzyme first"
+becomes "co-expression timing", which is a different question from the
+one `PREREGISTRATION.md` registers. Logged as an open framing issue.
+
 ### Consequences inside this repository
 
 - The **Phosphacan** row of the substrate table in `HYPOTHESES.md` was

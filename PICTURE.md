@@ -391,7 +391,7 @@ words, with no reference to how far a chain reaches.
 | **HT-d** -- getting in | ChABC makes the tissue less dense, so ADAMTS-4 can physically travel further into it | Logged, untested, and **a dish cannot see it.** This is the one most likely to dominate in real tissue |
 | **HT-e** -- the offcuts do things | The pieces cut off are biologically active in their own right, possibly helpfully, possibly not | Logged -- and now has a candidate, below |
 | **HT-f** -- not all chains are equal | How inhibitory a chain is depends on its sulfation pattern, and ChABC removes every pattern indiscriminately | Logged, untested |
-| **HT-g** -- the enzyme as a signal | ADAMTS-4 may lengthen neurites *without cutting anything*, by binding the cell surface and triggering a signal inside | **New, and weak.** One paper (Hamel 2008), never independently replicated |
+| **HT-g** -- the enzyme as a signal | ADAMTS-4 may lengthen neurites *without cutting anything*, by binding the cell surface and triggering a signal inside | **Weak, and the primary read 2026-12-23 makes it weaker.** Hamel 2008: single culture, laminin only, never on a CSPG substrate, and the mutant was never shown to be catalytically dead. A 2020 review restates it without hedging anyway. Does **not** undermine stage 1; testable in stage 2. See `HYPOTHESES.md` HT-g |
 
 ### HT-b: what brevican's own architecture says
 
